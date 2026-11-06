@@ -1,0 +1,6 @@
+{
+  "name": "IRON MIND",
+  "description": "Pure native Android app for discipline, growth, mindset, and progress. Built with Jetpack Compose, Room, and Hilt with full offline support and bilingual English & Bangla.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

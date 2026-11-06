@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">আইরন মাইন্ড</string>
+    <string name="tagline">শৃঙ্খলা। বৃদ্ধি। মানসিকতা। অগ্রগতি।</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_analytics">অ্যানালিটিক্স</string>
+    <string name="nav_rewards">রিওয়ার্ডস</string>
+    <string name="nav_profile">প্রোফাইল</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">হ্যালো, কমরেড!</string>
+    <string name="home_daily_line">আজকের দিনটি একটি নতুন পাতা। দৃঢ় সংকল্পের সাথে আপনার সাফল্য গড়ে তুলুন।</string>
+    <string name="home_todays_progress">আজকের অগ্রগতি</string>
+    <string name="home_item_daily_habits">দৈনিক অভ্যাসসমূহ</string>
+    <string name="home_item_focus_time">মনোযোগপূর্ণ কাজের সময়</string>
+    <string name="home_item_self_control">আত্মনিয়ন্ত্রণ পর্যালোচনা</string>
+    <string name="home_item_clean_today">আজ সংকল্পবদ্ধ ও অবিচল</string>
+    <string name="home_item_focus_done">%1$d / %2$d মিনিট</string>
+    <string name="home_item_habits_done">%1$d / %2$d সম্পন্ন</string>
+    <string name="home_quote">"ছোট ছোট পদক্ষেপই বড় পরিবর্তন আনে।"</string>
+
+    <!-- Quick Action 2x4 Grid -->
+    <string name="action_habits">অভ্যাসসমূহ</string>
+    <string name="action_focus_timer">ফোকাস টাইমার</string>
+    <string name="self_control_tracker_title">নোফ্যাপ ট্র্যাকার</string>
+    <string name="action_challenges">চ্যালেঞ্জ</string>
+    <string name="action_routine">রুটিন</string>
+    <string name="action_goals">লক্ষ্যসমূহ</string>
+    <string name="action_journal">জার্নাল</string>
+    <string name="action_learning">শেখা ও জ্ঞান</string>
+
+    <!-- Self-Control Tracker (STEP 4) -->
+    <string name="self_control_days_clean">%1$d দিন</string>
+    <string name="self_control_hours_mins">%1$dঘণ্টা %2$dমিনিট</string>
+    <string name="self_control_next_milestone">পরবর্তী মাইলফলক: %1$d দিন</string>
+    <string name="self_control_target">লক্ষ্য: %1$d দিন</string>
+    <string name="self_control_btn_emergency">আমার এখনই সাহায্য প্রয়োজন</string>
+    <string name="self_control_btn_log_urge">আবেগ/তাড়না রেকর্ড করুন</string>
+    <string name="self_control_btn_slipped">আমি বিচ্যুত হয়েছি</string>
+    <string name="self_control_benefits_title">আত্মনিয়ন্ত্রণের ব্যক্তিগত সুফলসমূহ</string>
+    <string name="self_control_benefits_hint">সংকল্পবদ্ধ থাকার কারণ যুক্ত করুন…</string>
+    <string name="self_control_btn_add_benefit">+ সুফল যোগ করুন</string>
+    <string name="self_control_urge_trend_title">তাড়নার প্রবণতা (গত ৭ দিন)</string>
+    <string name="self_control_history_title">সাম্প্রতিক প্রতিফলন রেকর্ড</string>
+    <string name="self_control_disclaimer">সেলফ-ম্যানেজমেন্ট টুল: এই ট্র্যাকারটি আত্ম-উন্নয়নের ব্যক্তিগত অনুশীলনের জন্য তৈরি, কোনো চিকিৎসা বা মানসিক থেরাপি নয়।</string>
+    <string name="self_control_target_label">আপনার লক্ষ্য নির্ধারণ:</string>
+
+    <!-- Log Urge Dialog -->
+    <string name="log_urge_title">তাড়না বা উত্তেজনা রেকর্ড</string>
+    <string name="log_urge_intensity_label">তীব্রতা (১–১০): %1$d</string>
+    <string name="log_urge_trigger_label">ট্রিগার (যেমন: একাকীত্ব, অবসাদ, মানসিক চাপ)</string>
+    <string name="log_urge_mood_label">মনের অবস্থা (যেমন: অস্থির, বিষণ্ণ)</string>
+    <string name="log_urge_note_label">নোট (ঐচ্ছিক প্রতিফলন)</string>
+    <string name="log_urge_save">সচেতনতার সাথে সংরক্ষণ</string>
+
+    <!-- "I Slipped" Non-Judgmental Reflection Flow -->
+    <string name="slip_dialog_title">অপরাধবোধহীন আত্ম-উপলব্ধি</string>
+    <string name="slip_dialog_intro">বিচ্যুতি অগ্রগতির অংশ। নিজেকে দোষারোপ না করে সততার সাথে উপলব্ধি করুন এবং শান্তভাবে নতুন সূচনা করুন।</string>
+    <string name="slip_question_what_happened">কোন পরিস্থিতি বা ট্রিগারের কারণে এটি ঘটল?</string>
+    <string name="slip_question_what_helps">পরবর্তীতে নিজেকে রক্ষা করতে কোন পদক্ষেপ নেবেন?</string>
+    <string name="slip_btn_start_again">ধৈর্যের সাথে পুনরায় শুরু করুন</string>
+
+    <!-- EMERGENCY URGE FLOW (Full-Screen Calm Sanctuary) -->
+    <string name="emergency_title">শান্ত আশ্রয়স্থল</string>
+    <string name="emergency_step_breathing">ধাপ ১: ৪-৭-৮ শ্বাসক্রিয়া</string>
+    <string name="emergency_step_timer">ধাপ ২: ১০ মিনিট বিরতি</string>
+    <string name="emergency_step_grounding">ধাপ ৩: ৫-৪-৩-২-১ পদ্ধতি</string>
+    <string name="emergency_step_distraction">ধাপ ৪: দৃষ্টি পরিবর্তন</string>
+    <string name="emergency_step_trusted">ধাপ ৫: যোগাযোগ</string>
+
+    <string name="emergency_breath_instruction">বৃত্তের সাথে শ্বাস নিন: নাক দিয়ে শ্বাস গ্রহণ করুন, কিছুক্ষণ ধরে রাখুন এবং ধীরে ছাড়ুন।</string>
+    <string name="emergency_breath_inhale">শ্বাস নিন…</string>
+    <string name="emergency_breath_hold">ধরে রাখুন…</string>
+    <string name="emergency_breath_exhale">ধীরে ধীরে ছাড়ুন…</string>
+
+    <string name="emergency_timer_headline">উত্তেজনা অতিক্রমের ১০ মিনিট টাইমার</string>
+    <string name="emergency_timer_desc">আবেগ সমুদ্রের ঢেউয়ের মতো আসে এবং শান্তভাবে অপেক্ষা করলে ১০-১৫ মিনিটের মধ্যে স্বাভাবিকভাবে মিলিয়ে যায়।</string>
+    <string name="emergency_timer_skip">পরবর্তী ধাপে যান</string>
+
+    <string name="emergency_grounding_headline">৫-৪-৩-২-১ মানসিক স্থিতিশীলতা</string>
+    <string name="emergency_grounding_5">আপনার চারপাশে দেখতে পান এমন ৫টি জিনিস</string>
+    <string name="emergency_grounding_4">শারীরিকভাবে অনুভব করতে পারেন এমন ৪টি অনুভূতি</string>
+    <string name="emergency_grounding_3">আশেপাশের ৩টি স্পষ্ট শব্দ</string>
+    <string name="emergency_grounding_2">২টি পরিচিত গন্ধ</string>
+    <string name="emergency_grounding_1">নিজের প্রতি শ্রদ্ধার ১টি সত্য উপলব্ধি</string>
+
+    <string name="emergency_distraction_headline">তাৎক্ষণিক শারীরিক পরিবর্তন</string>
+    <string name="emergency_distraction_1">• চোখে ও মুখে বরফশীতল পানির ঝাপটা দিন</string>
+    <string name="emergency_distraction_2">• সাথে সাথে ২০টি পুশ-আপ দিন</string>
+    <string name="emergency_distraction_3">• বাইরে গিয়ে ৫ মিনিট দ্রুত হাঁটুন</string>
+    <string name="emergency_distraction_4">• এক গ্লাস ঠান্ডা পানি পান করুন</string>
+
+    <string name="emergency_trusted_headline">বিশ্বস্ত মানুষের সাথে কথা বলুন</string>
+    <string name="emergency_trusted_desc">একজন বিশ্বস্ত বন্ধুর সাথে সংক্ষিপ্ত আলাপ মনের একাকীত্ব দূর করে।</string>
+    <string name="emergency_trusted_name_label">বিশ্বস্ত ব্যক্তির নাম</string>
+    <string name="emergency_trusted_phone_label">ফোন / হোয়াটসঅ্যাপ</string>
+    <string name="emergency_trusted_call_btn">কল করুন</string>
+
+    <string name="emergency_finish_headline">ধৈর্য ও আত্মবিজয়ের মুহূর্ত</string>
+    <string name="emergency_finish_desc">আপনি আবেগের কাছে নতি স্বীকার না করে সচেতনতা বেছে নিয়েছেন। আপনি নিজেকে নিয়ন্ত্রণ করেছেন।</string>
+    <string name="emergency_finish_btn">বিজয় সংরক্ষণ করে ফিরে যান</string>
+
+    <!-- Habits Screen -->
+    <string name="habits_screen_title">অভ্যাস ট্র্যাকার</string>
+    <string name="tab_today">আজ</string>
+    <string name="tab_this_week">এই সপ্তাহ</string>
+    <string name="tab_this_month">এই মাস</string>
+    <string name="habit_type_good">ভালো অভ্যাস</string>
+    <string name="habit_type_avoid">পরিত্যাজ্য অভ্যাস</string>
+    <string name="habit_add_new">নতুন অভ্যাস যোগ করুন</string>
+    <string name="habit_edit">অভ্যাস সম্পাদনা</string>
+    <string name="habit_name_label">অভ্যাসের নাম</string>
+    <string name="habit_name_hint">যেমন: সকালের ধ্যান, শরীরচর্চা</string>
+    <string name="habit_type_label">অভ্যাসের ধরন</string>
+    <string name="habit_schedule_label">সময়সূচী</string>
+    <string name="schedule_daily">প্রতিদিন</string>
+    <string name="schedule_weekdays">নির্দিষ্ট দিনসমূহ</string>
+    <string name="schedule_weekly">সাপ্তাহিক লক্ষ্য</string>
+    <string name="habit_grace_label">অনুমোদিত গ্রেস দিন</string>
+    <string name="habit_grace_desc">গ্রেস দিনের ভেতরে কোনো দিন বাদ পড়লে আপনার স্ট্রিক ভাঙবে না।</string>
+    <string name="habit_reminder_label">দৈনিক অনুস্মারক</string>
+    <string name="habit_btn_save">সংরক্ষণ করুন</string>
+    <string name="habit_btn_archive">আর্কাইভ করুন</string>
+    <string name="habit_btn_delete">মুছে ফেলুন</string>
+    <string name="habit_delete_confirm">আপনি কি এই অভ্যাস এবং এর সমস্ত ইতিহাস মুছে ফেলতে চান?</string>
+    <string name="habit_empty_title">এখনো কোনো অভ্যাস নেই</string>
+    <string name="habit_empty_message">আপনার চরিত্রের ভিত্তি গড়ে তুলুন। আপনার প্রথম অভ্যাসটি যোগ করতে + চাপুন।</string>
+    <string name="habit_streak_days">%1$d দিনের স্ট্রিক</string>
+    <string name="habit_grace_active">গ্রেস সক্রিয়</string>
+    <string name="habit_completion_rate">%1$d%% ধারাবাহিকতা</string>
+    <string name="habit_calendar_title">ক্যালেন্ডার ও ইতিহাস</string>
+
+    <!-- General / Placeholder -->
+    <string name="placeholder_feature_headline">%1$s</string>
+    <string name="placeholder_feature_desc">এই মডিউলটি ফোনের লোকাল ডেটাবেজে সংরক্ষিত থাকবে। পরবর্তী ধাপে আসছে।</string>
+    <string name="btn_back">ফিরে যান</string>
+    <string name="btn_cancel">বাতিল</string>
+    <string name="btn_confirm">নিশ্চিত করুন</string>
+    <string name="btn_skip">এড়িয়ে যান</string>
+    <string name="btn_next">পরবর্তী</string>
+    <string name="btn_get_started">আপনার যাত্রা শুরু করুন</string>
+
+    <!-- Onboarding -->
+    <string name="splash_loading">আপনার আশ্রয়স্থল প্রস্তুত হচ্ছে…</string>
+    <string name="onboarding_1_title">আইরন মাইন্ডে স্বাগতম</string>
+    <string name="onboarding_1_subtitle">শৃঙ্খলা। বৃদ্ধি। মানসিকতা। অগ্রগতি।</string>
+    <string name="onboarding_1_body">একটি সম্পূর্ণ অফলাইন ও নিভৃত আশ্রয়স্থল—যা আপনাকে অবিচল ইচ্ছাশক্তি, নিয়মিত রুটিন এবং আত্মনিয়ন্ত্রণ গড়ে তুলতে সাহায্য করবে।</string>
+    <string name="onboarding_2_title">আপনার লক্ষ্য নির্ধারণ করুন</string>
+    <string name="onboarding_2_subtitle">আপনি কোন ক্ষেত্রগুলোতে উন্নতি করতে চান?</string>
+    <string name="goal_discipline">শৃঙ্খলা (Discipline)</string>
+    <string name="goal_habits">অভ্যাস (Habits)</string>
+    <string name="goal_focus">মনোযোগ (Focus)</string>
+    <string name="goal_goals">লক্ষ্যসমূহ (Goals)</string>
+    <string name="goal_self_control">আত্মনিয়ন্ত্রণ (Self-control)</string>
+    <string name="goal_select_hint">আপনার লক্ষ্য অনুযায়ী সবকটি নির্বাচন করুন।</string>
+    <string name="onboarding_3_title">আপনার তথ্য শুধুমাত্র এই ফোনে সুরক্ষিত</string>
+    <string name="onboarding_3_warning_badge">জরুরি গোপনীয়তা বিজ্ঞপ্তি</string>
+    <string name="onboarding_3_body">আপনার সমস্ত অভ্যাস, প্রতিফলন এবং ট্র্যাকিং শুধুমাত্র এই ফোনের লোকাল রুম ডেটাবেজে সংরক্ষিত থাকে। কোনো ক্লাউড নেই, কোনো অ্যাকাউন্ট নেই এবং কোনো ব্যাকআপ নেই।\n\nযদি এই ফোনটি হারিয়ে যায় বা অ্যাপটি মুছে ফেলা হয়, তবে আপনার তথ্য আর কোনোভাবেই পুনরুদ্ধার করা সম্ভব হবে না।</string>
+    <string name="onboarding_3_checkbox">আমি বুঝতে পেরেছি যে সমস্ত ডেটা লোকাল এবং কোনো ব্যাকআপ নেই।</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">রিওয়ার্ডস</string>
+    <string name="rewards_coming_soon_badge">শীঘ্রই আসছে</string>
+    <string name="rewards_coming_soon_headline">মাইলফলক লয়্যালটি ও পুরষ্কার</string>
+    <string name="rewards_coming_soon_desc">ভবিষ্যতের জন্য আমরা একটি স্বতন্ত্র সেন্ট্রাল রিওয়ার্ড প্ল্যাটফর্ম তৈরি করছি। V1 সংস্করণে সমস্ত XP এবং ব্যাজ কেবলমাত্র অ্যাপের অভ্যন্তরীণ অনুপ্রেরণা হিসেবে কাজ করবে। কোনো লগইন বা নেটওয়ার্ক সংযোগের প্রয়োজন নেই।</string>
+
+    <!-- Analytics & Profile -->
+    <string name="analytics_placeholder_title">অ্যানালিটিক্স ও অন্তর্দৃষ্টি</string>
+    <string name="analytics_placeholder_subtitle">সাপ্তাহিক শৃঙ্খলার ধারাবাহিকতা এবং অগ্রগতির ধারা।</string>
+    <string name="analytics_empty_title">এখনো কোনো অ্যানালিটিক্স নেই</string>
+    <string name="analytics_empty_desc">দৈনিক অভ্যাস সম্পন্ন করার সাথে সাথে আপনার ধারাবাহিকতার চার্ট তৈরি হবে।</string>
+    <string name="profile_placeholder_title">কমরেড প্রোফাইল ও সেটিংস</string>
+    <string name="profile_guest_badge">গেস্ট মোড (১০০% অফলাইন)</string>
+    <string name="profile_replay_onboarding">অনবোর্ডিং আবার দেখুন</string>
+
+    <!-- Routine & Daily Planner (Step 5 - বাংলা) -->
+    <string name="routine_planner_title">রুটিন ও দৈনিক পরিকল্পনাকারী</string>
+    <string name="routine_tab_routines">রুটিনসমূহ</string>
+    <string name="routine_tab_planner">দৈনিক পরিকল্পনাকারী</string>
+    <string name="routine_tab_summary">দৈনিক সারসংক্ষেপ</string>
+    <string name="template_workday">কর্মদিবস</string>
+    <string name="template_study_day">পড়াশোনার দিন</string>
+    <string name="template_weekend">ছুটির দিন</string>
+    <string name="routine_morning_title">সকালের রুটিন</string>
+    <string name="routine_afternoon_title">দুপুরের মনোযোগ</string>
+    <string name="routine_night_title">রাতের প্রস্তুতি</string>
+    <string name="planner_tasks_headline">আজকের কাজের তালিকা</string>
+    <string name="planner_btn_add_task">+ কাজ যোগ করুন</string>
+    <string name="planner_empty_title">কোনো কাজ তালিকাভুক্ত নেই</string>
+    <string name="planner_empty_desc">মন শান্ত রাখুন। আজকের জন্য সুনির্দিষ্ট কাজের তালিকা তৈরি করুন।</string>
+    <string name="planner_dialog_add_title">অগ্রাধিকারমূলক কাজ তৈরি করুন</string>
+    <string name="routine_summary_headline">দৈনিক রুটিন সম্পন্নতার হার</string>
+
+    <!-- Goals (Step 5 - বাংলা) -->
+    <string name="goals_screen_title">লক্ষ্য ও দৃষ্টিভঙ্গি</string>
+    <string name="goals_tab_active">চলমান লক্ষ্যসমূহ</string>
+    <string name="goals_tab_archived">অর্জিত অভিজ্ঞতা ও জ্ঞান</string>
+    <string name="goals_btn_complete">লক্ষ্য সম্পন্ন করুন</string>
+    <string name="goals_empty_title">কোনো চলমান লক্ষ্য নেই</string>
+    <string name="goals_empty_desc">যেখানে দৃষ্টি থাকে, শক্তি সেখানেই প্রবাহিত হয়। আপনার প্রথম মাইলফলক নির্ধারণ করুন।</string>
+    <string name="goals_archive_empty_title">এখনো কোনো সম্পন্ন লক্ষ্য নেই</string>
+    <string name="goals_archive_empty_desc">মাইলফলকগুলো জয় করে আপনার সাফল্য ও অর্জিত শিক্ষাগুলো এখানে সংরক্ষণ করুন।</string>
+    <string name="goals_dialog_add_title">নতুন লক্ষ্য নির্ধারণ করুন</string>
+    <string name="goals_dialog_complete_title">লক্ষ্য অর্জিত হয়েছে!</string>
+    <string name="goals_lesson_placeholder">আপনি এই পথচলায় কী শিখলেন? কোন নিয়ম বা অভ্যাস এটি সম্ভব করেছে?</string>
+    <string name="goals_btn_archive_save">অভিজ্ঞতা সংরক্ষণ করুন</string>
+
+    <!-- Focus & Productivity (Step 6 - বাংলা) -->
+    <string name="focus_timer_title">ফোকাস টাইমার</string>
+    <string name="focus_break_mode">স্বল্প বিরতি</string>
+    <string name="focus_status_ready">পরিকল্পিত মনোযোগের জন্য প্রস্তুত</string>
+    <string name="focus_status_running">সেশন চলছে • কোনো বিভ্রান্তি নেই</string>
+    <string name="focus_status_paused">স্থগিত • শ্বাস নিন</string>
+    <string name="focus_btn_start">ফোকাস সেশন শুরু করুন</string>
+    <string name="focus_btn_pause">বিরতি</string>
+    <string name="focus_btn_resume">পুনরায় শুরু</string>
+    <string name="focus_btn_stop">থামান</string>
+    <string name="focus_btn_reset">রিসেট</string>
+    <string name="focus_weekly_target_title">সাপ্তাহিক মনোযোগের লক্ষ্য</string>
+    <string name="focus_stat_total_hours">মোট সময়</string>
+    <string name="focus_stat_recent_sessions">সেশন সংখ্যা</string>
+    <string name="focus_history_title">সাম্প্রতিক ফোকাস সেশনসমূহ</string>
+    <string name="focus_rating_dialog_title">মনোযোগের স্তর মূল্যায়ন</string>
+    <string name="focus_rating_dialog_desc">এই সময়ে আপনার মনোযোগ কতটা নিরবচ্ছিন্ন ছিল?</string>
+    <string name="focus_btn_save_rating">ডেটাবেজে সংরক্ষণ করুন</string>
+    <string name="focus_summary_title">সেশন সফলভাবে সমাপ্ত</string>
+    <string name="focus_summary_duration_label">সময়কাল</string>
+    <string name="focus_summary_category_label">ক্যাটাগরি</string>
+    <string name="focus_btn_take_break">৫ মিনিট বিরতি নিন</string>
+    <string name="focus_btn_done">সমাপ্ত</string>
+
+    <!-- Reminders & Notifications (Step 6 - বাংলা) -->
+    <string name="focus_reminder_settings_title">গোপনীয় অনুস্মারক</string>
+    <string name="reminder_privacy_notice">গোপনীয় বিজ্ঞপ্তি: ফোনের লক স্ক্রিনে কেবল নিরপেক্ষ ও ইতিবাচক বার্তা প্রদর্শিত হবে। কোনো ব্যক্তিগত সংবেদনশীল তথ্য বা শব্দ লক স্ক্রিনে দেখানো হবে না।</string>
+    <string name="reminder_quiet_hours_label">নীরব সময় (Do Not Disturb)</string>
+    <string name="reminder_module_habits">অভ্যাস স্মরণিকা</string>
+    <string name="reminder_module_routine">দৈনিক রুটিন স্মরণিকা</string>
+    <string name="reminder_module_focus">মনোযোগের সময় স্মরণিকা</string>
+    <string name="reminder_module_goals">লক্ষ্য পর্যালোচনা</string>
+    <string name="reminder_module_reflection">সন্ধ্যার আত্ম-উপলব্ধি</string>
+
+    <!-- Journal & Mood (Step 7 - বাংলা) -->
+    <string name="journal_screen_title">জার্নাল ও আত্ম-উপলব্ধি</string>
+    <string name="journal_medical_disclaimer">সতর্কতা: এটি আত্ম-উপলব্ধির মাধ্যম, কোনো চিকিৎসা বা ক্লিনিক্যাল মূল্যায়ন নয়।</string>
+    <string name="journal_tab_daily">দৈনিক ডায়েরি</string>
+    <string name="journal_tab_prompts">নির্দেশিত প্রশ্ন</string>
+    <string name="journal_tab_weekly">সাপ্তাহিক পর্যালোচনা</string>
+    <string name="journal_mood_checkin_title">বর্তমান মানসিক অবস্থা</string>
+    <string name="journal_gratitude_title">কৃতজ্ঞতা প্রকাশ</string>
+    <string name="journal_gratitude_placeholder">এমন ৩টি বিষয় যার জন্য আপনি আন্তরিকভাবে কৃতজ্ঞ...</string>
+    <string name="journal_affirmation_title">দৈনিক আত্মবিশ্বাস</string>
+    <string name="journal_affirmation_placeholder">আমি শৃঙ্খলাবদ্ধ, সহনশীল এবং আমার কাজের পূর্ণ নিয়ন্ত্রণে আছি।</string>
+    <string name="journal_entry_placeholder">সততার সাথে লিখুন। আপনার ভাবনা কেবল এই ফোনেই সংরক্ষিত থাকবে।</string>
+    <string name="journal_weekly_went_well">এই সপ্তাহে কোন বিষয়টি সবচেয়ে ভালো হয়েছে?</string>
+    <string name="journal_weekly_hard">কোন বিষয়টি কঠিন ছিল বা আপনার শৃঙ্খলার পরীক্ষা নিয়েছে?</string>
+    <string name="journal_weekly_next_step">আগামী সপ্তাহের জন্য আপনার অপরিবর্তনশীল লক্ষ্য কী?</string>
+    <string name="journal_btn_save">জার্নাল সংরক্ষণ করুন</string>
+    <string name="journal_btn_delete">এন্ট্রি মুছে ফেলুন</string>
+    <string name="journal_history_title">পূর্ববর্তী প্রতিফলনসমূহ</string>
+    <string name="journal_empty_title">এখনও কোনো প্রতিফলন নেই</string>
+    <string name="journal_empty_desc">মানসিক স্বচ্ছতা ও দৃঢ়তা অর্জনে আপনার প্রথম আত্ম-প্রতিফলন শুরু করুন।</string>
+
+    <!-- Challenges & Achievements (Step 7 - বাংলা) -->
+    <string name="challenges_screen_title">চ্যালেঞ্জ ও অর্জন</string>
+    <string name="challenges_level_label">লেভেল</string>
+    <string name="challenges_xp_label">XP</string>
+    <string name="challenges_next_level">পরবর্তী লেভেলে পৌঁছাতে</string>
+    <string name="challenges_active_section">চলমান চ্যালেঞ্জসমূহ</string>
+    <string name="challenges_templates_section">শৃঙ্খলার চ্যালেঞ্জসমূহ</string>
+    <string name="challenges_custom_title">কাস্টম চ্যালেঞ্জ তৈরি করুন</string>
+    <string name="challenges_btn_checkin">আজকের উপস্থিতি দিন (+30 XP)</string>
+    <string name="challenges_checked_in_today">আজকের উপস্থিতি সম্পন্ন</string>
+    <string name="challenges_badges_title">ব্যাজ ও দক্ষতা</string>
+    <string name="challenges_days_completed">দিন সম্পন্ন</string>
+
+    <!-- Progress & Analytics (Step 7 - বাংলা) -->
+    <string name="analytics_screen_title">শৃঙ্খলা বিশ্লেষণ</string>
+    <string name="analytics_chart_consistency">ধারাবাহিকতা ও বেগ</string>
+    <string name="analytics_metric_habit_rate">অভ্যাসের ধারাবাহিকতা</string>
+    <string name="analytics_metric_focus_time">মোট গভীর মনোযোগ</string>
+    <string name="analytics_metric_goal_progress">লক্ষ্য অগ্রগতির হার</string>
+    <string name="analytics_metric_total_xp">মোট অর্জিত XP</string>
+    <string name="analytics_heatmap_title">দৈনিক সক্রিয়তা হিটম্যাপ</string>
+    <string name="analytics_heatmap_desc">গাঢ় সোনালী রঙ উচ্চ সক্রিয়তা ও শৃঙ্খলা নির্দেশ করে</string>
+    <string name="analytics_privacy_note">জিরো ক্লাউড: সমস্ত বিশ্লেষণ সম্পূর্ণ স্থানীয়ভাবে আপনার ডিভাইসে সংরক্ষিত ও গণনাকৃত।</string>
+
+    <!-- Learning & Knowledge Center (Step 8 - বাংলা) -->
+    <string name="learning_screen_title">জ্ঞান ও আত্মবিকাশ</string>
+    <string name="learning_subtitle">শৃঙ্খলা ও বৃদ্ধির সংক্ষিপ্ত কার্যকরী দিকনির্দেশনা</string>
+    <string name="learning_tab_all">সকল পাঠ</string>
+    <string name="learning_tab_bookmarks">সংরক্ষিত</string>
+    <string name="learning_tab_completed">সম্পন্ন</string>
+    <string name="learning_category_all">সকল</string>
+    <string name="learning_category_discipline">শৃঙ্খলা</string>
+    <string name="learning_category_habit">অভ্যাস গঠন</string>
+    <string name="learning_category_focus">মনোযোগ</string>
+    <string name="learning_category_productivity">উৎপাদনশীলতা</string>
+    <string name="learning_category_mindset">মনোভাব</string>
+    <string name="learning_search_placeholder">পাঠ বা মূল ধারণা অনুসন্ধান করুন...</string>
+    <string name="learning_stat_completed">সম্পন্ন</string>
+    <string name="learning_stat_total">২০টি পাঠ</string>
+    <string name="learning_card_exercise_label">বাস্তব অনুশীলন</string>
+    <string name="learning_card_min_read">%d মিনিট পাঠ</string>
+    <string name="learning_btn_mark_completed">সম্পন্ন হিসেবে চিহ্নিত করুন (+25 XP)</string>
+    <string name="learning_btn_completed">সম্পন্ন (+25 XP অর্জিত)</string>
+    <string name="learning_btn_bookmark">সংরক্ষণ</string>
+    <string name="learning_btn_bookmarked">সংরক্ষিত</string>
+    <string name="learning_empty_title">কোনো পাঠ পাওয়া যায়নি</string>
+    <string name="learning_empty_desc">আপনার অনুসন্ধান বা ক্যাটাগরি ফিল্টার পরিবর্তন করে দেখুন।</string>
+    <string name="learning_disclaimer">বাস্তব ও ব্যবহারিক নির্দেশনা। এটি কোনো চিকিৎসা বা ক্লিনিক্যাল পরামর্শ নয়।</string>
+    <string name="learning_xp_awarded">+25 XP অর্জিত! আপনার দৃঢ় মানসিকতা গড়ে তুলুন।</string>
+
+    <!-- Profile & Settings (Step 9 - বাংলা) -->
+    <string name="profile_title">কমরেড</string>
+    <string name="profile_level_format">লেভেল %1$d</string>
+    <string name="profile_xp_format">%1$d / %2$d XP</string>
+    <string name="profile_menu_goals">আমার লক্ষ্যসমূহ</string>
+    <string name="profile_menu_settings">সেটিংস</string>
+    <string name="profile_menu_notifications">গোপনীয় অনুস্মারক</string>
+    <string name="profile_menu_learning">জ্ঞান ও আত্মবিকাশ</string>
+    <string name="profile_menu_about">অ্যাপ সম্পর্কে</string>
+    <string name="profile_menu_share">অ্যাপ শেয়ার করুন</string>
+    <string name="profile_menu_privacy">গোপনীয়তা নীতি</string>
+    <string name="profile_menu_terms">ব্যবহারের শর্তাবলী</string>
+    <string name="profile_menu_help">সহায়তা ও মতামত</string>
+    <string name="profile_badge_tier_label">বর্তমান শৃঙ্খলার স্তর</string>
+    <string name="profile_celebration_title">কমরেড, আপনি %1$s স্তরে পৌঁছেছেন!</string>
+    <string name="profile_celebration_desc">আপনার অবিচল ধারাবাহিকতা আপনার চরিত্রকে নতুন এক উচ্চতায় নিয়ে গেছে। দৃঢ় থাকুন।</string>
+    <string name="profile_btn_continue">এগিয়ে চলুন</string>
+    <string name="profile_avatar_change">অ্যাভাটার পরিবর্তন</string>
+    <string name="profile_avatar_reset">ডিফল্ট লোগো</string>
+
+    <!-- Settings (Step 9 - বাংলা) -->
+    <string name="settings_screen_title">সেটিংস</string>
+    <string name="settings_section_general">সাধারণ পছন্দসমূহ</string>
+    <string name="settings_language_label">ভাষা / Language</string>
+    <string name="settings_language_en">English (ইংরেজি)</string>
+    <string name="settings_language_bn">বাংলা (Bengali)</string>
+    <string name="settings_theme_label">থিম</string>
+    <string name="settings_theme_dark">আইরন ডার্ক (ডিফল্ট)</string>
+    <string name="settings_accessibility_label">অভিগম্যতা</string>
+    <string name="settings_font_size">ফন্ট সাইজ</string>
+    <string name="settings_font_normal">সাধারণ</string>
+    <string name="settings_font_large">বড়</string>
+    <string name="settings_section_privacy">গোপনীয়তা ও নিরাপত্তা</string>
+    <string name="settings_app_lock">বায়োমেট্রিক অ্যাপ লক</string>
+    <string name="settings_app_lock_desc">অ্যাপ খুলতে ফিঙ্গারপ্রিন্ট, ফেস বা পিন আবশ্যক করুন</string>
+    <string name="settings_flag_secure">স্ক্রিনশট ও সাম্প্রতিক অ্যাপ সুরক্ষা</string>
+    <string name="settings_flag_secure_desc">FLAG_SECURE সক্রিয় করে স্ক্রিনশট ব্লক এবং অ্যাপ প্রিভিউ লুকায়</string>
+    <string name="settings_hide_notifications">বিজ্ঞপ্তির বিষয়বস্তু আড়াল করুন</string>
+    <string name="settings_hide_notifications_desc">লক স্ক্রিনে কেবল নিরপেক্ষ ও ইতিবাচক বার্তা দেখাবে</string>
+    <string name="settings_autolock">অটো-লক সময়সীমা</string>
+    <string name="settings_autolock_immediate">তাত্ক্ষণিকভাবে</string>
+    <string name="settings_autolock_1min">১ মিনিট পর</string>
+    <string name="settings_autolock_5min">৫ মিনিট পর</string>
+    <string name="settings_local_data_notice">আপনার সমস্ত ডেটা কেবল এই ফোনেই সংরক্ষিত। কোনো ব্যাকআপ নেই। ফোন হারিয়ে গেলে বা অ্যাপ মুছে ফেললে ডেটা আর পুনরুদ্ধার করা যাবে না।</string>
+    <string name="settings_btn_delete_all">সমস্ত লোকাল ডেটা মুছে ফেলুন</string>
+    <string name="settings_delete_confirm_title_1">সমস্ত ডেটা মুছে ফেলবেন?</string>
+    <string name="settings_delete_confirm_msg_1">এটি আপনার সমস্ত অভ্যাস, স্ট্রিক, ফোকাস লগ, ডায়েরি, লক্ষ্য এবং XP স্থায়ীভাবে মুছে দেবে। এটি আর ফেরত পাওয়া যাবে না।</string>
+    <string name="settings_delete_confirm_title_2">চূড়ান্ত নিশ্চয়তা</string>
+    <string name="settings_delete_confirm_msg_2">আপনি কি নিশ্চিত? এই ফোনের সমস্ত রেকর্ড স্থায়ীভাবে অপসারিত হবে।</string>
+    <string name="settings_btn_confirm_delete">স্থায়ীভাবে সব মুছে ফেলুন</string>
+    <string name="settings_about_title">আইরন মাইন্ড সম্পর্কে</string>
+    <string name="settings_about_body">আইরন মাইন্ড একটি ১০০% অফলাইন, অতিথি-বান্ধব শৃঙ্খলার মাধ্যম। কোনো ক্লাউড সিঙ্ক নেই এবং কোনো ট্র্যাকার নেই। আপনার মানসিক শক্তি ও দৃঢ়তা বৃদ্ধির জন্য তৈরি।\n\nসংস্করণ ১.০.০ (বিল্ড ৯)</string>
+    <string name="settings_privacy_policy_title">গোপনীয়তা নীতি</string>
+    <string name="settings_privacy_policy_body">১০০% ডিভাইসে সীমাবদ্ধ গোপনীয়তা:\n১. কোনো ডেটা সংগ্রহ বা টেলিমেট্রি নেই।\n২. সমস্ত তথ্য কেবল ফোনের লোকাল স্টোরেজে সংরক্ষিত থাকে।\n৩. কোনো ক্লাউড ব্যাকআপ বা এক্সপোর্ট নেই।\n৪. বায়োমেট্রিক তথ্য অ্যান্ড্রয়েডের নিজস্ব হার্ডওয়্যার দ্বারা সুরক্ষিত থাকে এবং অ্যাপ কখনো তা পায় না।</string>
+    <string name="settings_terms_title">ব্যবহারের শর্তাবলী</string>
+    <string name="settings_terms_body">আইরন মাইন্ড ব্যক্তিগত অনুপ্রেরণা ও শৃঙ্খলার একটি সহায়ক মাধ্যম। এটি কোনো চিকিৎসা বা ক্লিনিক্যাল পরামর্শ প্রদান করে না। আপনার ডেটার সম্পূর্ণ নিয়ন্ত্রণ আপনার হাতে।</string>
+    <string name="settings_feedback_title">সহায়তা ও মতামত</string>
+    <string name="settings_feedback_body">আইরন মাইন্ড বিভ্রান্তিমুক্ত থাকার জন্য তৈরি। যেহেতু কোনো ইন্টারনেট ট্র্যাকার বা ব্যাকএন্ড নেই, আপনার আত্ম-উপলব্ধি সম্পূর্ণ ব্যক্তিগত থাকে।</string>
+
+    <!-- Terms of Service Full Screen (বাংলা) -->
+    <string name="terms_title">ব্যবহারের শর্তাবলী</string>
+    <string name="terms_purpose_title">১. উদ্দেশ্য</string>
+    <string name="terms_purpose_body">IRON MIND একটি আত্ম-উন্নয়ন, অভ্যাস ট্র্যাকিং এবং ব্যক্তিগত শৃঙ্খলা গঠনের সহায়ক মাধ্যম। এটি কোনো চিকিৎসা, মনস্তাত্ত্বিক, মনোরোগ বা ক্লিনিক্যাল পরামর্শ কিংবা চিকিৎসা প্রদান করে না। আপনার যদি চিকিৎসা বা মানসিক স্বাস্থ্য সহায়তার প্রয়োজন হয়, তবে সর্বদা একজন যোগ্য পেশাদার চিকিৎসকের পরামর্শ নিন।</string>
+    <string name="terms_data_title">২. আপনার ডেটা</string>
+    <string name="terms_data_body">আপনার সমস্ত অভ্যাস, আত্ম-উপলব্ধি, ডায়েরি এন্ট্রি, টাইমার, স্ট্রিক এবং লক্ষ্যসমূহ শুধুমাত্র আপনার ডিভাইসের অফলাইন লোকাল স্টোরেজে সংরক্ষিত থাকে। আপনি আপনার ডেটার একমাত্র মালিক। এখানে কোনো ক্লাউড সিঙ্ক, রিমোট ব্যাকআপ বা রিকভারি সুবিধা নেই। অ্যাপটি আনইনস্টল করলে বা ফোন হারিয়ে গেলে সমস্ত ডেটা স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="terms_privacy_design_title">৩. গোপনীয়তা-বান্ধব ডিজাইন</string>
+    <string name="terms_privacy_design_body">IRON MIND তৈরি করা হয়েছে সম্পূর্ণ বিভ্রান্তিমুক্ত ও নিরাপদ আত্মউন্নয়নের জন্য। এতে কোনো ইন্টারনেট ট্র্যাকার বা বহিরাগত সার্ভার না থাকায় আপনার ব্যক্তিগত চিন্তা ও তথ্য শতভাগ গোপন থাকে।</string>
+    <string name="terms_ads_title">৪. বিজ্ঞাপন</string>
+    <string name="terms_ads_body">অ্যাপটির ক্রমাগত রক্ষণাবেক্ষণের জন্য নির্দিষ্ট কিছু স্ক্রিনে অনাকাঙ্ক্ষিত নয় এমন বিজ্ঞাপন দেখানো হতে পারে। তবে সংবেদনশীল আত্মনিয়ন্ত্রণ বা জরুরি মুহূর্তের স্ক্রিনে কখনো বিজ্ঞাপন প্রদর্শিত হবে না।</string>
+    <string name="terms_acceptable_use_title">৫. গ্রহণযোগ্য ব্যবহার</string>
+    <string name="terms_acceptable_use_body">আপনি ব্যক্তিগত উন্নয়ন ও সৎ উদ্দেশ্যে আইনসম্মতভাবে এই অ্যাপ ব্যবহারের সম্মতি প্রদান করছেন। অ্যাপটির অফলাইন কার্যপদ্ধতি রিভার্স ইঞ্জিনিয়ার বা অপব্যবহার করার চেষ্টা করা নিষিদ্ধ।</string>
+    <string name="terms_liability_title">৬. দায়বদ্ধতার সীমাবদ্ধতা</string>
+    <string name="terms_liability_body">IRON MIND কোনো প্রকার ওয়্যারেন্টি ছাড়া সম্পূর্ণ \"যেমন আছে\" (AS IS) এবং \"যেমন পাওয়া যায়\" (AS AVAILABLE) ভিত্তিতে প্রদান করা হয়েছে। অ্যাপ ব্যবহারের ফলে সৃষ্ট কোনো ডেটা হারানো বা পরোক্ষ ক্ষতির জন্য ডেভেলপাররা দায়ী থাকবে না।</string>
+    <string name="terms_changes_title">৭. শর্তাবলীর পরিবর্তন</string>
+    <string name="terms_changes_body">আমরা প্রয়োজনে এই ব্যবহারের শর্তাবলী পরিবর্তন বা পরিমার্জন করার অধিকার সংরক্ষণ করি। অ্যাপটির নতুন সংস্করণে প্রকাশিত হওয়া মাত্রই যে কোনো পরিবর্তন কার্যকর হবে।</string>
+
+    <!-- Privacy Policy Full Screen (বাংলা) -->
+    <string name="privacy_title">গোপনীয়তা নীতি</string>
+    <string name="privacy_collect_title">১. আমরা কী সংগ্রহ করি</string>
+    <string name="privacy_collect_body">কিছুই না। IRON MIND ব্যবহারের জন্য কোনো অ্যাকাউন্ট, রেজিস্ট্রেশন, ইমেইল বা ফোন নম্বরের প্রয়োজন নেই। আমরা কোনো ব্যবহারকারী ট্র্যাকিং, ক্র্যাশ অ্যানালিটিক্স বা টেলিমেট্রি ব্যবহার করি না।</string>
+    <string name="privacy_storage_title">২. আপনার ডেটা কোথায় থাকে</string>
+    <string name="privacy_storage_body">আপনার ডেটা সম্পূর্ণরূপে আপনার নিজস্ব স্মার্টফোনের লোকাল স্টোরেজে থাকে। কোনো ক্লাউড সার্ভার, বহিরাগত ডাটাবেস, ব্যাকআপ বা রিস্টোর সুবিধা নেই।</string>
+    <string name="privacy_notifications_title">৩. বিজ্ঞপ্তি ও রিমাইন্ডার</string>
+    <string name="privacy_notifications_body">সমস্ত রিমাইন্ডার আপনার ডিভাইসের অ্যান্ড্রয়েড সিস্টেমের মাধ্যমে স্থানীয়ভাবে নির্ধারিত হয়। লক স্ক্রিনে প্রদর্শিত বিজ্ঞপ্তিগুলোতে নিরপেক্ষ ও শালীন ভাষা ব্যবহৃত হয়, যাতে আপনার সংবেদনশীল কোনো ব্যক্তিগত তথ্য প্রকাশ্যে না আসে।</string>
+    <string name="privacy_biometrics_title">৪. বায়োমেট্রিক নিরাপত্তা</string>
+    <string name="privacy_biometrics_body">অ্যাপ লক কার্যক্রমে অ্যান্ড্রয়েডের নিজস্ব হার্ডওয়্যার সমর্থিত BiometricPrompt ব্যবহার করা হয়। আপনার আঙ্গুলের ছাপ বা ফেস ডেটা কখনো এই অ্যাপ পড়তে, দেখতে বা সংরক্ষণ করতে পারে না।</string>
+    <string name="privacy_ads_title">৫. বিজ্ঞাপন</string>
+    <string name="privacy_ads_body">অ্যাপটি সম্পূর্ণ বিনামূল্যে ব্যবহারযোগ্য এবং এতে গুগল অ্যাডমবের মাধ্যমে সাধারণ (নন-পারসোনালাইজড) বিজ্ঞাপন দেখানো হতে পারে। আপনার কোনো অভ্যাস, জার্নাল, মেজাজ বা আত্মনিয়ন্ত্রণ সংক্রান্ত তথ্য বিজ্ঞাপনদাতাদের সাথে শেয়ার করা হয় না। গুগল তার নিজস্ব নীতি অনুসারে ডিভাইস বা বিজ্ঞাপন শনাক্তকারী প্রক্রিয়াজাত করতে পারে।</string>
+    <string name="privacy_delete_title">৬. আপনার ডেটা মুছে ফেলা</string>
+    <string name="privacy_delete_body">আপনার ডেটার উপর আপনার পূর্ণ নিয়ন্ত্রণ রয়েছে। সেটিংস -> \'সমস্ত লোকাল ডেটা মুছে ফেলুন\' অপশন দিয়ে অথবা অ্যাপটি সরাসরি আনইনস্টল করে আপনি যেকোনো সময় আপনার সমস্ত তথ্য স্থায়ীভাবে মুছে ফেলতে পারেন।</string>
+    <string name="privacy_children_title">৭. শিশুদের সুরক্ষা</string>
+    <string name="privacy_children_body">এই অ্যাপটি ১৩ বছরের কম বয়সী শিশুদের জন্য তৈরি নয়। আমরা সচেতনভাবে শিশুদের ব্যক্তিগত তথ্য সংগ্রহ করি না।</string>
+    <string name="privacy_future_title">৮. ভবিষ্যতের সুবিধা</string>
+    <string name="privacy_future_body">ভবিষ্যতে যদি ঐচ্ছিক রিওয়ার্ড বা লয়্যালটি লগইন সুবিধা যুক্ত করা হয়, তবে শুধুমাত্র প্রয়োজনীয় অ্যাকাউন্ট ও রিওয়ার্ড সংক্রান্ত তথ্য সংরক্ষিত হবে—কখনো কোনো ব্যক্তিগত অভ্যাস বা অ্যাপের অভ্যন্তরীণ ডেটা নয়। এমন কোনো পরিবর্তনের আগে এই নীতি হালনাগাদ করা হবে।</string>
+    <string name="privacy_changes_title">৯. নীতির পরিবর্তন</string>
+    <string name="privacy_changes_body">গোপনীয়তা নীতিতে যেকোনো পরিবর্তন বা পরিমার্জন অ্যাপটির পরবর্তী আপডেটে সরাসরি প্রকাশ করা হবে।</string>
+    <string name="privacy_contact_title">১০. যোগাযোগ</string>
+    <string name="privacy_contact_body">অফিসিয়াল যোগাযোগ, কমিউনিটি বা সহায়তার জন্য আমাদের অফিসিয়াল চ্যানেলে যুক্ত হোন:</string>
+    <string name="privacy_contact_telegram_label">টেলিগ্রাম</string>
+    <string name="privacy_contact_telegram_handle">t.me/gz_holdings</string>
+    <string name="privacy_contact_facebook_label">ফেসবুক</string>
+    <string name="privacy_contact_facebook_handle">facebook.com/gazihltd</string>
+
+    <!-- Level Tiers (বাংলা) -->
+    <string name="tier_iron">লৌহ</string>
+    <string name="tier_steel">ইস্পাত</string>
+    <string name="tier_silver">রৌপ্য</string>
+    <string name="tier_gold">স্বর্ণ</string>
+    <string name="tier_diamond">হীরক</string>
+
+    <!-- Additional UI Strings (বাংলা) -->
+    <string name="common_close">বন্ধ করুন</string>
+    <string name="common_cancel">বাতিল</string>
+    <string name="challenges_name_label">চ্যালেঞ্জের নাম</string>
+    <string name="challenges_duration_label">লক্ষ্য সময়কাল (দিন)</string>
+    <string name="goals_title_placeholder">লক্ষ্যের শিরোনাম...</string>
+    <string name="goals_category_placeholder">ক্যাটাগরি (যেমন: ফিটনেস, মানসিকতা, পড়াশোনা)</string>
+    <string name="goals_timeframe_horizon">সময়সীমার দিগন্ত:</string>
+    <string name="goals_milestones_steps">মাইলফলক / ধাপসমূহ:</string>
+    <string name="goals_milestone_1">মাইলফলক ১...</string>
+    <string name="goals_milestone_2">মাইলফলক ২ (ঐচ্ছিক)...</string>
+    <string name="goals_add_milestone">মাইলফলক যোগ করুন</string>
+    <string name="goals_milestone_title_placeholder">মাইলফলকের শিরোনাম...</string>
+    <string name="journal_victories_placeholder">সাফল্য, নিয়মিত অভ্যাস, গভীর মনোযোগ...</string>
+    <string name="journal_lapses_placeholder">বিচ্যুতি, অলসতা, বাধার জায়গা...</string>
+    <string name="journal_adjustment_placeholder">অবিলম্বে বাস্তবায়নের জন্য একটি সমন্বয়...</string>
+    <string name="profile_pick_gallery">গ্যালারি থেকে নির্বাচন করুন</string>
+    <string name="routine_add_item_title">%1$s রুটিনে যোগ করুন</string>
+    <string name="routine_item_name_placeholder">যেমন: ৫০০ মিলি ঠান্ডা জল, অঙ্গভঙ্গি পরীক্ষা</string>
+    <string name="routine_duration_placeholder">সময়কাল (মিনিট)</string>
+    <string name="routine_task_title_placeholder">কাজের শিরোনাম...</string>
+    <string name="routine_priority_level">অগ্রাধিকার স্তর:</string>
+    <string name="routine_daily_recurring_task">দৈনিক পুনরাবৃত্তিমূলক কাজ</string>
+    <string name="priority_high">উচ্চ</string>
+    <string name="priority_med">মাঝারি</string>
+    <string name="priority_low">নিম্ন</string>
+    <string name="self_control_benefit_placeholder">যেমন: অধিক শক্তি, স্বচ্ছ মন</string>
+    <string name="self_control_support_contact_title">বিশ্বস্ত সহায়ক ব্যক্তি</string>
+    <string name="self_control_contact_name_placeholder">ব্যক্তির নাম</string>
+    <string name="self_control_phone_number_placeholder">ফোন নম্বর</string>
+    <string name="settings_pure_dark">পিউর ডার্ক</string>
+    <string name="settings_proceed_final_check">চূড়ান্ত পদক্ষেপে এগিয়ে যান</string>
+
+    <!-- Rewards & Actions (Profile & Home Customization - বাংলা) -->
+    <string name="profile_menu_rewards">রিওয়ার্ড</string>
+    <string name="badge_coming_soon">শীঘ্রই আসছে</string>
+    <string name="profile_menu_actions">অ্যাকশনসমূহ</string>
+    <string name="actions_title">অ্যাকশন কাস্টমাইজ করুন</string>
+    <string name="actions_subtitle">হোম ড্যাশবোর্ডে কোন টুলগুলো দেখাবে তা নির্বাচন ও সাজিয়ে নিন। কোনো টুল লুকালে কোনো ডেটা মুছে যায় না।</string>
+    <string name="actions_shown_on_home">হোমে প্রদর্শিত</string>
+    <string name="actions_hidden_from_home">হোম থেকে লুকানো</string>
+    <string name="actions_tap_to_open">ফিচারটি খুলতে ট্যাপ করুন</string>
+    <string name="actions_reset_default">ডিফল্ট লেআউটে রিসেট করুন</string>
+    <string name="home_actions_empty_title">কোনো কুইক অ্যাকশন নেই</string>
+    <string name="home_actions_empty_desc">কোনো কুইক অ্যাকশন নির্বাচিত নেই। প্রোফাইল -> অ্যাকশনসমূহ থেকে যোগ করুন</string>
+    <string name="home_btn_customize_actions">অ্যাকশন সাজান</string>
+    <string name="actions_quick_header">কুইক অ্যাকশনসমূহ</string>
+    <string name="actions_customize_btn">কাস্টমাইজ</string>
+</resources>

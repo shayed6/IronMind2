@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- IRON MIND: Absolute local-only privacy. No cloud backup or device-to-device data migration. -->
+    <cloud-backup>
+        <exclude path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude path="." />
+    </device-transfer>
+</data-extraction-rules>

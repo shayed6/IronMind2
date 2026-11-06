@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Gold Theme for Iron Mind (Material 3 custom dark) -->
+    <style name="Theme.IronMind" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#0A0A0A</item>
+        <item name="android:navigationBarColor">#16161A</item>
+        <item name="android:windowBackground">#0A0A0A</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

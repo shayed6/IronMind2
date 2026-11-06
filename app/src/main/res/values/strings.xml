@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IRON MIND</string>
+    <string name="tagline">Discipline. Growth. Mindset. Progress.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_rewards">Rewards</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">Hello, Comrade!</string>
+    <string name="home_daily_line">Today is an unwritten page. Build your legacy with deliberate action.</string>
+    <string name="home_todays_progress">Today\'s Progress</string>
+    <string name="home_item_daily_habits">Daily Habits</string>
+    <string name="home_item_focus_time">Focus Time</string>
+    <string name="home_item_self_control">Self-control check</string>
+    <string name="home_item_clean_today">Clean &amp; Grounded today</string>
+    <string name="home_item_focus_done">%1$d / %2$d min</string>
+    <string name="home_item_habits_done">%1$d / %2$d completed</string>
+    <string name="home_quote">"Small steps make big changes."</string>
+
+    <!-- Quick Action 2x4 Grid -->
+    <string name="action_habits">Habits</string>
+    <string name="action_focus_timer">Focus Timer</string>
+    <string name="self_control_tracker_title">NoFap Tracker</string>
+    <string name="action_challenges">Challenges</string>
+    <string name="action_routine">Routine</string>
+    <string name="action_goals">Goals</string>
+    <string name="action_journal">Journal</string>
+    <string name="action_learning">Learning</string>
+
+    <!-- Self-Control Tracker (STEP 4) -->
+    <string name="self_control_days_clean">%1$d Days</string>
+    <string name="self_control_hours_mins">%1$dh %2$dm</string>
+    <string name="self_control_next_milestone">Next Milestone: %1$d Days</string>
+    <string name="self_control_target">Target: %1$d Days</string>
+    <string name="self_control_btn_emergency">I need help now</string>
+    <string name="self_control_btn_log_urge">Log Urge</string>
+    <string name="self_control_btn_slipped">I slipped</string>
+    <string name="self_control_benefits_title">Personal Benefits of Restraint</string>
+    <string name="self_control_benefits_hint">Add your personal reasons for staying committed…</string>
+    <string name="self_control_btn_add_benefit">+ Add Benefit</string>
+    <string name="self_control_urge_trend_title">Urge Trend (Past 7 Days)</string>
+    <string name="self_control_history_title">Recent Reflection Log</string>
+    <string name="self_control_disclaimer">Self-Management Tool: This tracker is a personal reflective exercise designed for self-discipline, not medical or psychological therapy.</string>
+    <string name="self_control_target_label">Your Goal Commitment:</string>
+
+    <!-- Log Urge Dialog -->
+    <string name="log_urge_title">Log Passing Urge</string>
+    <string name="log_urge_intensity_label">Intensity (1–10): %1$d</string>
+    <string name="log_urge_trigger_label">Trigger (e.g. Boredom, Fatigue, Stress)</string>
+    <string name="log_urge_mood_label">Mood (e.g. Restless, Anxious, Lonely)</string>
+    <string name="log_urge_note_label">Notes (Optional reflection)</string>
+    <string name="log_urge_save">Log with Awareness</string>
+
+    <!-- "I Slipped" Non-Judgmental Reflection Flow -->
+    <string name="slip_dialog_title">Non-Judgmental Reflection</string>
+    <string name="slip_dialog_intro">Setbacks are data, not character flaws. Speak kindly to yourself, learn with honesty, and begin again.</string>
+    <string name="slip_question_what_happened">What sequence of events or triggers occurred?</string>
+    <string name="slip_question_what_helps">What will protect and support you next time?</string>
+    <string name="slip_btn_start_again">Start Again with Grace</string>
+
+    <!-- EMERGENCY URGE FLOW (Full-Screen Calm Sanctuary) -->
+    <string name="emergency_title">Calm Sanctuary</string>
+    <string name="emergency_step_breathing">Step 1: 4-7-8 Breath</string>
+    <string name="emergency_step_timer">Step 2: 10-Min Delay</string>
+    <string name="emergency_step_grounding">Step 3: 5-4-3-2-1</string>
+    <string name="emergency_step_distraction">Step 4: Distraction</string>
+    <string name="emergency_step_trusted">Step 5: Connection</string>
+
+    <string name="emergency_breath_instruction">Breathe with the circle: Inhale through nose, hold calmly, exhale slowly.</string>
+    <string name="emergency_breath_inhale">Inhale…</string>
+    <string name="emergency_breath_hold">Hold breath…</string>
+    <string name="emergency_breath_exhale">Slow exhale…</string>
+
+    <string name="emergency_timer_headline">Urge-Surfing Delay Timer</string>
+    <string name="emergency_timer_desc">Urges peak like waves. Neurochemical impulses naturally soften within 10 to 15 minutes of non-reaction.</string>
+    <string name="emergency_timer_skip">Skip to Grounding</string>
+
+    <string name="emergency_grounding_headline">5-4-3-2-1 Sensory Reset</string>
+    <string name="emergency_grounding_5">5 things you can visually see around you</string>
+    <string name="emergency_grounding_4">4 physical sensations (feet on floor, shirt on back)</string>
+    <string name="emergency_grounding_3">3 distinct sounds in your environment</string>
+    <string name="emergency_grounding_2">2 scents you can detect</string>
+    <string name="emergency_grounding_1">1 deep truth you respect about yourself</string>
+
+    <string name="emergency_distraction_headline">Immediate Physical Circuit</string>
+    <string name="emergency_distraction_1">• Splash ice-cold water onto your eyes and temples</string>
+    <string name="emergency_distraction_2">• Drop and complete 20 rapid pushups</string>
+    <string name="emergency_distraction_3">• Step outside and walk briskly for 5 minutes</string>
+    <string name="emergency_distraction_4">• Drink a full glass of cold water</string>
+
+    <string name="emergency_trusted_headline">Reach Out to Support</string>
+    <string name="emergency_trusted_desc">Speaking to a grounded friend or mentor breaks the echo chamber of an urge.</string>
+    <string name="emergency_trusted_name_label">Trusted Contact Name</string>
+    <string name="emergency_trusted_phone_label">Phone / WhatsApp</string>
+    <string name="emergency_trusted_call_btn">Call Support</string>
+
+    <string name="emergency_finish_headline">Urge Weathered with Fortitude</string>
+    <string name="emergency_finish_desc">You chose awareness over impulse. You paused, grounded your body, and stood firm. Your character has grown stronger.</string>
+    <string name="emergency_finish_btn">Log Victory &amp; Return</string>
+
+    <!-- Habits Screen -->
+    <string name="habits_screen_title">Habit Tracker</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_this_week">This Week</string>
+    <string name="tab_this_month">This Month</string>
+    <string name="habit_type_good">Good Habit</string>
+    <string name="habit_type_avoid">Avoid Habit</string>
+    <string name="habit_add_new">Add Habit</string>
+    <string name="habit_edit">Edit Habit</string>
+    <string name="habit_name_label">Habit Name</string>
+    <string name="habit_name_hint">e.g., Morning Meditation, Cold Shower</string>
+    <string name="habit_type_label">Habit Type</string>
+    <string name="habit_schedule_label">Schedule</string>
+    <string name="schedule_daily">Daily</string>
+    <string name="schedule_weekdays">Selected Weekdays</string>
+    <string name="schedule_weekly">Weekly Target</string>
+    <string name="habit_grace_label">Allowed Grace Days</string>
+    <string name="habit_grace_desc">Missed days within grace won\'t break your streak.</string>
+    <string name="habit_reminder_label">Daily Reminder</string>
+    <string name="habit_btn_save">Save Habit</string>
+    <string name="habit_btn_archive">Archive</string>
+    <string name="habit_btn_delete">Delete</string>
+    <string name="habit_delete_confirm">Delete this habit and all its history?</string>
+    <string name="habit_empty_title">No Habits Yet</string>
+    <string name="habit_empty_message">Form the bedrock of your character. Tap + to add your first daily habit.</string>
+    <string name="habit_streak_days">%1$d Day Streak</string>
+    <string name="habit_grace_active">Grace Active</string>
+    <string name="habit_completion_rate">%1$d%% Consistency</string>
+    <string name="habit_calendar_title">Activity History</string>
+
+    <!-- General / Placeholder -->
+    <string name="placeholder_feature_headline">%1$s</string>
+    <string name="placeholder_feature_desc">This module connects cleanly to your local Room database. Upcoming in the next step.</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_skip">Skip</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_get_started">Begin Your Journey</string>
+
+    <!-- Onboarding -->
+    <string name="splash_loading">Initializing your sanctuary…</string>
+    <string name="onboarding_1_title">Welcome to IRON MIND</string>
+    <string name="onboarding_1_subtitle">Discipline. Growth. Mindset. Progress.</string>
+    <string name="onboarding_1_body">A quiet, privacy-first sanctuary designed to build iron willpower, steady daily routines, and self-mastery without distractions.</string>
+    <string name="onboarding_2_title">Set Your Goals</string>
+    <string name="onboarding_2_subtitle">What areas do you want to improve?</string>
+    <string name="goal_discipline">Discipline</string>
+    <string name="goal_habits">Habits</string>
+    <string name="goal_focus">Focus</string>
+    <string name="goal_goals">Goals</string>
+    <string name="goal_self_control">Self-control</string>
+    <string name="goal_select_hint">Select all that align with your personal quest.</string>
+    <string name="onboarding_3_title">Your Data Stays on Your Phone</string>
+    <string name="onboarding_3_warning_badge">IMPORTANT PRIVACY NOTICE</string>
+    <string name="onboarding_3_body">All your habits, reflections, and trackers live exclusively inside this phone\'s local Room database. There is no cloud, no account, and no backup.\n\nIf this phone is lost, broken, or the app is uninstalled, your data cannot be recovered.</string>
+    <string name="onboarding_3_checkbox">I understand that all data is local-only and there is no backup.</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Rewards</string>
+    <string name="rewards_coming_soon_badge">COMING SOON</string>
+    <string name="rewards_coming_soon_headline">Milestone Loyalty &amp; Rewards</string>
+    <string name="rewards_coming_soon_desc">We are architecting a separate central loyalty platform for future updates. In V1, XP, levels, and badges are strictly in-app motivational milestones. No login, coin logic, or network calls are required.</string>
+
+    <!-- Analytics & Profile -->
+    <string name="analytics_placeholder_title">Analytics &amp; Insights</string>
+    <string name="analytics_placeholder_subtitle">Weekly discipline consistency and trend analysis.</string>
+    <string name="analytics_empty_title">No Analytics Yet</string>
+    <string name="analytics_empty_desc">Consistency charts and progress trends will populate as you complete your daily habits.</string>
+    <string name="profile_placeholder_title">Warrior Profile &amp; Settings</string>
+    <string name="profile_guest_badge">Guest Mode (100% Offline)</string>
+    <string name="profile_replay_onboarding">Review Onboarding Walkthrough</string>
+
+    <!-- Routine & Daily Planner (Step 5) -->
+    <string name="routine_planner_title">Routine &amp; Daily Planner</string>
+    <string name="routine_tab_routines">Routines</string>
+    <string name="routine_tab_planner">Daily Planner</string>
+    <string name="routine_tab_summary">Daily Summary</string>
+    <string name="template_workday">Workday</string>
+    <string name="template_study_day">Study Day</string>
+    <string name="template_weekend">Weekend</string>
+    <string name="routine_morning_title">Morning Ritual</string>
+    <string name="routine_afternoon_title">Afternoon Focus</string>
+    <string name="routine_night_title">Night Wind-down</string>
+    <string name="planner_tasks_headline">Today\'s Action Checklist</string>
+    <string name="planner_btn_add_task">+ Add Task</string>
+    <string name="planner_empty_title">No Tasks Scheduled</string>
+    <string name="planner_empty_desc">Clear your head. Add deliberate tasks to conquer today.</string>
+    <string name="planner_dialog_add_title">Create Priority Task</string>
+    <string name="routine_summary_headline">Daily Ritual Completion</string>
+
+    <!-- Goals (Step 5) -->
+    <string name="goals_screen_title">Goals &amp; Vision</string>
+    <string name="goals_tab_active">Active Goals</string>
+    <string name="goals_tab_archived">Archived Wisdom</string>
+    <string name="goals_btn_complete">Complete Goal</string>
+    <string name="goals_empty_title">No Active Goals</string>
+    <string name="goals_empty_desc">Where focus goes, energy flows. Tap + to set your first milestone.</string>
+    <string name="goals_archive_empty_title">No Completed Goals Yet</string>
+    <string name="goals_archive_empty_desc">Conquer your milestones to archive your achievements and lessons learned.</string>
+    <string name="goals_dialog_add_title">Forge a New Goal</string>
+    <string name="goals_dialog_complete_title">Goal Accomplished!</string>
+    <string name="goals_lesson_placeholder">What did you learn? What habits or systems made this possible?</string>
+    <string name="goals_btn_archive_save">Archive &amp; Save Wisdom</string>
+
+    <!-- Focus & Productivity (Step 6) -->
+    <string name="focus_timer_title">Focus Timer</string>
+    <string name="focus_break_mode">RECHARGE BREAK</string>
+    <string name="focus_status_ready">Ready for deliberate effort</string>
+    <string name="focus_status_running">Session active • Zero distraction</string>
+    <string name="focus_status_paused">Paused • Regather breath</string>
+    <string name="focus_btn_start">Begin Focus Session</string>
+    <string name="focus_btn_pause">Pause</string>
+    <string name="focus_btn_resume">Resume</string>
+    <string name="focus_btn_stop">Stop</string>
+    <string name="focus_btn_reset">Reset</string>
+    <string name="focus_weekly_target_title">Weekly Focus Target</string>
+    <string name="focus_stat_total_hours">Total Focus</string>
+    <string name="focus_stat_recent_sessions">Sessions</string>
+    <string name="focus_history_title">Recent Focus Sessions</string>
+    <string name="focus_rating_dialog_title">Rate Session Focus</string>
+    <string name="focus_rating_dialog_desc">How undivided and deep was your attention during this block?</string>
+    <string name="focus_btn_save_rating">Save to Room Database</string>
+    <string name="focus_summary_title">Session Conquered</string>
+    <string name="focus_summary_duration_label">Duration</string>
+    <string name="focus_summary_category_label">Category</string>
+    <string name="focus_btn_take_break">Take 5m Break</string>
+    <string name="focus_btn_done">Finish</string>
+
+    <!-- Reminders & Notifications (Step 6) -->
+    <string name="focus_reminder_settings_title">Discreet Reminders</string>
+    <string name="reminder_privacy_notice">DISCREET NOTIFICATIONS: All lock screen alerts use stoic, neutral wording. Sensitive personal words (like urge or habit details) will never appear on public screens.</string>
+    <string name="reminder_quiet_hours_label">Quiet Hours (Do Not Disturb)</string>
+    <string name="reminder_module_habits">Habit Alignment</string>
+    <string name="reminder_module_routine">Routine Rituals</string>
+    <string name="reminder_module_focus">Focus Window Prompt</string>
+    <string name="reminder_module_goals">Goal Midday Review</string>
+    <string name="reminder_module_reflection">Evening Reflection</string>
+
+    <!-- Journal & Mood (Step 7) -->
+    <string name="journal_screen_title">Journal &amp; Reflection</string>
+    <string name="journal_medical_disclaimer">Note: This is self-reflection, not medical assessment.</string>
+    <string name="journal_tab_daily">Daily Log</string>
+    <string name="journal_tab_prompts">Guided Prompt</string>
+    <string name="journal_tab_weekly">Weekly Review</string>
+    <string name="journal_mood_checkin_title">Current State &amp; Mood</string>
+    <string name="journal_gratitude_title">Gratitude Anchor</string>
+    <string name="journal_gratitude_placeholder">3 things you are genuinely grateful for right now...</string>
+    <string name="journal_affirmation_title">Daily Affirmation</string>
+    <string name="journal_affirmation_placeholder">I am disciplined, resilient, and in full command of my mind.</string>
+    <string name="journal_entry_placeholder">Write honestly. Your reflections stay entirely on this phone.</string>
+    <string name="journal_weekly_went_well">What went exceptionally well this week?</string>
+    <string name="journal_weekly_hard">What was difficult or tested your discipline?</string>
+    <string name="journal_weekly_next_step">What is your single non-negotiable adjustment for next week?</string>
+    <string name="journal_btn_save">Save Journal Entry</string>
+    <string name="journal_btn_delete">Delete Entry</string>
+    <string name="journal_history_title">Past Reflections</string>
+    <string name="journal_empty_title">No Reflections Yet</string>
+    <string name="journal_empty_desc">Begin your first daily reflection to build mental clarity and stoic resilience.</string>
+
+    <!-- Challenges & Achievements (Step 7) -->
+    <string name="challenges_screen_title">Challenges &amp; Rank</string>
+    <string name="challenges_level_label">Level</string>
+    <string name="challenges_xp_label">XP</string>
+    <string name="challenges_next_level">to next level</string>
+    <string name="challenges_active_section">Active Challenges</string>
+    <string name="challenges_templates_section">Discipline Challenges</string>
+    <string name="challenges_custom_title">Forge Custom Challenge</string>
+    <string name="challenges_btn_checkin">Check-in for Today (+30 XP)</string>
+    <string name="challenges_checked_in_today">Checked in for Today</string>
+    <string name="challenges_badges_title">Badges &amp; Mastery</string>
+    <string name="challenges_days_completed">days completed</string>
+
+    <!-- Progress & Analytics (Step 7) -->
+    <string name="analytics_screen_title">Discipline Analytics</string>
+    <string name="analytics_chart_consistency">Consistency &amp; Velocity</string>
+    <string name="analytics_metric_habit_rate">Habit Consistency</string>
+    <string name="analytics_metric_focus_time">Total Focus Depth</string>
+    <string name="analytics_metric_goal_progress">Goals Velocity</string>
+    <string name="analytics_metric_total_xp">Total XP Earned</string>
+    <string name="analytics_heatmap_title">Consistency Heatmap</string>
+    <string name="analytics_heatmap_desc">Darker gold indicates higher discipline density</string>
+    <string name="analytics_privacy_note">Zero Cloud Sync: All progress calculations are computed locally on your device.</string>
+
+    <!-- Learning & Knowledge Center (Step 8) -->
+    <string name="learning_screen_title">Knowledge &amp; Mastery</string>
+    <string name="learning_subtitle">Bite-sized mental frameworks for discipline &amp; growth</string>
+    <string name="learning_tab_all">All Lessons</string>
+    <string name="learning_tab_bookmarks">Saved</string>
+    <string name="learning_tab_completed">Completed</string>
+    <string name="learning_category_all">All</string>
+    <string name="learning_category_discipline">Discipline</string>
+    <string name="learning_category_habit">Habit formation</string>
+    <string name="learning_category_focus">Focus</string>
+    <string name="learning_category_productivity">Productivity</string>
+    <string name="learning_category_mindset">Mindset</string>
+    <string name="learning_search_placeholder">Search lessons or mental models...</string>
+    <string name="learning_stat_completed">Completed</string>
+    <string name="learning_stat_total">20 Lessons</string>
+    <string name="learning_card_exercise_label">Practical Exercise</string>
+    <string name="learning_card_min_read">%d min read</string>
+    <string name="learning_btn_mark_completed">Mark as Completed (+25 XP)</string>
+    <string name="learning_btn_completed">Completed (+25 XP Earned)</string>
+    <string name="learning_btn_bookmark">Save</string>
+    <string name="learning_btn_bookmarked">Saved</string>
+    <string name="learning_empty_title">No Lessons Found</string>
+    <string name="learning_empty_desc">Try adjusting your search query or category filter.</string>
+    <string name="learning_disclaimer">Factual and practical guidance. Not intended as medical or clinical advice.</string>
+    <string name="learning_xp_awarded">+25 XP Earned! Keep building your iron mind.</string>
+
+    <!-- Profile & Settings (Step 9) -->
+    <string name="profile_title">Comrade</string>
+    <string name="profile_level_format">Level %1$d</string>
+    <string name="profile_xp_format">%1$d / %2$d XP</string>
+    <string name="profile_menu_goals">My Goals</string>
+    <string name="profile_menu_settings">Settings</string>
+    <string name="profile_menu_notifications">Discreet Reminders</string>
+    <string name="profile_menu_learning">Knowledge &amp; Mastery</string>
+    <string name="profile_menu_about">About App</string>
+    <string name="profile_menu_share">Share App</string>
+    <string name="profile_menu_privacy">Privacy Policy</string>
+    <string name="profile_menu_terms">Terms of Service</string>
+    <string name="profile_menu_help">Help &amp; Feedback</string>
+    <string name="profile_badge_tier_label">Current Discipline Tier</string>
+    <string name="profile_celebration_title">Comrade, you reached %1$s!</string>
+    <string name="profile_celebration_desc">Your unrelenting consistency has forged a new level of character. Stand tall.</string>
+    <string name="profile_btn_continue">Continue Forward</string>
+    <string name="profile_avatar_change">Change Avatar</string>
+    <string name="profile_avatar_reset">Default Logo</string>
+
+    <!-- Settings (Step 9) -->
+    <string name="settings_screen_title">Settings</string>
+    <string name="settings_section_general">Preferences</string>
+    <string name="settings_language_label">Language / ভাষা</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_bn">বাংলা (Bengali)</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_dark">Iron Dark (Default)</string>
+    <string name="settings_accessibility_label">Accessibility</string>
+    <string name="settings_font_size">Font Size</string>
+    <string name="settings_font_normal">Standard</string>
+    <string name="settings_font_large">Enlarged</string>
+    <string name="settings_section_privacy">Privacy &amp; Security</string>
+    <string name="settings_app_lock">Biometric App Lock</string>
+    <string name="settings_app_lock_desc">Require fingerprint, face, or device PIN to open app</string>
+    <string name="settings_flag_secure">Shield Screen &amp; Recent Apps</string>
+    <string name="settings_flag_secure_desc">Enables FLAG_SECURE to block screenshots and hide preview in task switcher</string>
+    <string name="settings_hide_notifications">Mask Notification Content</string>
+    <string name="settings_hide_notifications_desc">Show only neutral stoic prompts on lock screen</string>
+    <string name="settings_autolock">Auto-Lock Timeout</string>
+    <string name="settings_autolock_immediate">Immediately</string>
+    <string name="settings_autolock_1min">After 1 minute</string>
+    <string name="settings_autolock_5min">After 5 minutes</string>
+    <string name="settings_local_data_notice">Your data exists only on this phone. There is no backup. If you lose the phone or delete the app, the data cannot be recovered.</string>
+    <string name="settings_btn_delete_all">Delete ALL Local Data</string>
+    <string name="settings_delete_confirm_title_1">Delete All Data?</string>
+    <string name="settings_delete_confirm_msg_1">This will erase all your habits, streaks, focus logs, journals, goals, and XP. This cannot be undone.</string>
+    <string name="settings_delete_confirm_title_2">Final Confirmation</string>
+    <string name="settings_delete_confirm_msg_2">Are you absolutely certain? All your progress will be wiped permanently from this phone.</string>
+    <string name="settings_btn_confirm_delete">Permanently Wipe Everything</string>
+    <string name="settings_about_title">About IRON MIND</string>
+    <string name="settings_about_body">IRON MIND is an offline-first, guest-only discipline and self-improvement sanctuary. No accounts, no cloud sync, and zero trackers. Built for stoic progress and unyielding personal growth.\n\nVersion 1.0.0 (Build 9)</string>
+    <string name="settings_privacy_policy_title">Privacy Policy</string>
+    <string name="settings_privacy_policy_body">100% On-Device Privacy:\n1. Zero data collection or telemetry.\n2. All records stay strictly in your local phone storage.\n3. There is no cloud database, no backup, and no restore.\n4. Biometric data is evaluated only by Android hardware security and never accessed by this app.</string>
+    <string name="settings_terms_title">Terms of Service</string>
+    <string name="settings_terms_body">IRON MIND is provided as a self-improvement motivation utility for personal discipline. It does not provide medical, psychological, or clinical treatment advice. You retain 100% control and ownership of your local device data.</string>
+    <string name="settings_feedback_title">Help &amp; Feedback</string>
+    <string name="settings_feedback_body">IRON MIND is engineered for distraction-free resilience. Since there is no internet tracker or external backend, your reflections remain completely private.</string>
+
+    <!-- Terms of Service Full Screen -->
+    <string name="terms_title">Terms of Service</string>
+    <string name="terms_purpose_title">1. Purpose</string>
+    <string name="terms_purpose_body">IRON MIND is a self-improvement, habit tracking, and personal discipline tool. It does not provide medical, psychological, psychiatric, or clinical advice or treatment. If you require medical or mental health support, always consult a qualified healthcare professional.</string>
+    <string name="terms_data_title">2. Your Data</string>
+    <string name="terms_data_body">All your habits, reflections, journal entries, timers, streaks, and goals are stored exclusively in local offline storage on your device. You own your data completely. There is no cloud sync, remote backup, or recovery service. Deleting the application or losing your phone permanently deletes all data.</string>
+    <string name="terms_privacy_design_title">3. Privacy-Focused Design</string>
+    <string name="terms_privacy_design_body">IRON MIND is engineered for distraction-free resilience. Since there is no internet tracker or external backend, your reflections remain completely private.</string>
+    <string name="terms_ads_title">4. Advertisements</string>
+    <string name="terms_ads_body">The application may show non-intrusive advertisements in selected screens to support ongoing maintenance. Ads are never displayed during sensitive self-control or emergency urge moments.</string>
+    <string name="terms_acceptable_use_title">5. Acceptable Use</string>
+    <string name="terms_acceptable_use_body">You agree to use IRON MIND strictly for lawful personal growth and self-betterment. You may not reverse-engineer, exploit, or tamper with the app\'s offline operation.</string>
+    <string name="terms_liability_title">6. Limitation of Liability</string>
+    <string name="terms_liability_body">IRON MIND is provided on an \"AS IS\" and \"AS AVAILABLE\" basis without warranties of any kind. Under no circumstances shall the developers be held liable for any loss of data, personal decisions, or indirect damages arising from the use of the app.</string>
+    <string name="terms_changes_title">7. Changes to Terms</string>
+    <string name="terms_changes_body">We reserve the right to revise or update these Terms of Service. Any changes will take effect upon the release of an updated application version.</string>
+
+    <!-- Privacy Policy Full Screen -->
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_collect_title">1. What We Collect</string>
+    <string name="privacy_collect_body">Nothing. IRON MIND does not require an account, registration, email address, or phone number. We do not employ user analytics, crash reporting trackers, or behavioral telemetry.</string>
+    <string name="privacy_storage_title">2. Where Your Data Lives</string>
+    <string name="privacy_storage_body">Your data lives strictly in local storage on your physical smartphone. There is no cloud backend, remote database, server backup, or remote restore capability.</string>
+    <string name="privacy_notifications_title">3. Notifications</string>
+    <string name="privacy_notifications_body">All reminders are scheduled locally on your device via standard Android system services. Reminder notifications display neutral, discreet text without sensitive habits, urge details, or personal contents on your lock screen.</string>
+    <string name="privacy_biometrics_title">4. Biometrics</string>
+    <string name="privacy_biometrics_body">App lock authentication is performed exclusively by Android\'s hardware-backed BiometricPrompt system. Biometric credentials, fingerprints, or face data are never read, stored, or accessed by this application.</string>
+    <string name="privacy_ads_title">5. Advertisements</string>
+    <string name="privacy_ads_body">The app is free and may show non-personalized ads through Google AdMob. No habit, journal, mood, streak, or self-control data is ever shared with advertisers. Google may process device and advertising identifiers under its own privacy policy.</string>
+    <string name="privacy_delete_title">6. Deleting Your Data</string>
+    <string name="privacy_delete_body">You have absolute control over your records. You can wipe all stored data at any time via Settings -> Delete ALL Local Data, or by simply uninstalling the application from your device.</string>
+    <string name="privacy_children_title">7. Children</string>
+    <string name="privacy_children_body">This application is not directed toward children under 13 years of age. We do not knowingly collect or solicit personal information from children.</string>
+    <string name="privacy_future_title">8. Future Features</string>
+    <string name="privacy_future_body">If optional rewards or loyalty login features are introduced in future releases, only essential account and reward identifiers will be processed—never personal reflections, habits, or self-control entries. This privacy policy will be updated prior to any such addition.</string>
+    <string name="privacy_changes_title">9. Changes to This Policy</string>
+    <string name="privacy_changes_body">Any revisions to this Privacy Policy will be published directly within the application in subsequent updates.</string>
+    <string name="privacy_contact_title">10. Contact</string>
+    <string name="privacy_contact_body">For official inquiries, community discussions, or support, connect with us through our official channels:</string>
+    <string name="privacy_contact_telegram_label">Telegram</string>
+    <string name="privacy_contact_telegram_handle">t.me/gz_holdings</string>
+    <string name="privacy_contact_facebook_label">Facebook</string>
+    <string name="privacy_contact_facebook_handle">facebook.com/gazihltd</string>
+
+    <!-- Level Tiers -->
+    <string name="tier_iron">Iron</string>
+    <string name="tier_steel">Steel</string>
+    <string name="tier_silver">Silver</string>
+    <string name="tier_gold">Gold</string>
+    <string name="tier_diamond">Diamond</string>
+
+    <!-- Additional UI Strings -->
+    <string name="common_close">Close</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="challenges_name_label">Challenge Name</string>
+    <string name="challenges_duration_label">Target Duration (Days)</string>
+    <string name="goals_title_placeholder">Goal Title...</string>
+    <string name="goals_category_placeholder">Category (e.g. Fitness, Mindset, Study)</string>
+    <string name="goals_timeframe_horizon">Timeframe Horizon:</string>
+    <string name="goals_milestones_steps">Milestones / Steps:</string>
+    <string name="goals_milestone_1">Milestone 1...</string>
+    <string name="goals_milestone_2">Milestone 2 (optional)...</string>
+    <string name="goals_add_milestone">Add Milestone</string>
+    <string name="goals_milestone_title_placeholder">Milestone title...</string>
+    <string name="journal_victories_placeholder">Victories, consistent habits, focus...</string>
+    <string name="journal_lapses_placeholder">Lapses, lethargy, friction points...</string>
+    <string name="journal_adjustment_placeholder">One single adjustment to execute immediately...</string>
+    <string name="profile_pick_gallery">Pick from Gallery</string>
+    <string name="routine_add_item_title">Add Item to %1$s Routine</string>
+    <string name="routine_item_name_placeholder">e.g. 500ml cold water, posture check</string>
+    <string name="routine_duration_placeholder">Duration (minutes)</string>
+    <string name="routine_task_title_placeholder">Task title...</string>
+    <string name="routine_priority_level">Priority Level:</string>
+    <string name="routine_daily_recurring_task">Daily Recurring Task</string>
+    <string name="priority_high">HIGH</string>
+    <string name="priority_med">MED</string>
+    <string name="priority_low">LOW</string>
+    <string name="self_control_benefit_placeholder">e.g. Higher energy, clearer mind</string>
+    <string name="self_control_support_contact_title">Trusted Support Contact</string>
+    <string name="self_control_contact_name_placeholder">Contact Name</string>
+    <string name="self_control_phone_number_placeholder">Phone Number</string>
+    <string name="settings_pure_dark">Pure Dark</string>
+    <string name="settings_proceed_final_check">Proceed to Final Check</string>
+
+    <!-- Rewards & Actions (Profile & Home Customization) -->
+    <string name="profile_menu_rewards">Rewards</string>
+    <string name="badge_coming_soon">Coming soon</string>
+    <string name="profile_menu_actions">Actions</string>
+    <string name="actions_title">Customize Actions</string>
+    <string name="actions_subtitle">Choose which tools appear on your Home dashboard and reorder them. Hiding a tool never deletes any data.</string>
+    <string name="actions_shown_on_home">Shown on Home</string>
+    <string name="actions_hidden_from_home">Hidden from Home</string>
+    <string name="actions_tap_to_open">Tap tool to open feature directly</string>
+    <string name="actions_reset_default">Reset to Default Layout</string>
+    <string name="home_actions_empty_title">No Quick Actions</string>
+    <string name="home_actions_empty_desc">No quick actions. Add them from Profile -> Actions</string>
+    <string name="home_btn_customize_actions">Customize Actions</string>
+    <string name="actions_quick_header">QUICK ACTIONS</string>
+    <string name="actions_customize_btn">Customize</string>
+</resources>
