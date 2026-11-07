@@ -85,6 +85,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Privacy-first Google AdMob UMP Consent & SDK Initialization
+        com.ironmind.app.util.IronAdManager.requestConsentAndInit(this)
+
         setContent {
             IronMindTheme {
                 Surface(

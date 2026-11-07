@@ -157,8 +157,8 @@
     <string name="goal_select_hint">Select all that align with your personal quest.</string>
     <string name="onboarding_3_title">Your Data Stays on Your Phone</string>
     <string name="onboarding_3_warning_badge">IMPORTANT PRIVACY NOTICE</string>
-    <string name="onboarding_3_body">All your habits, reflections, and trackers live exclusively inside this phone\'s local Room database. There is no cloud, no account, and no backup.\n\nIf this phone is lost, broken, or the app is uninstalled, your data cannot be recovered.</string>
-    <string name="onboarding_3_checkbox">I understand that all data is local-only and there is no backup.</string>
+    <string name="onboarding_3_body">Your habits, journal, mood, reflections, and trackers are stored only on your phone and never sent to us or to advertisers.\n\nThe app shows non-personalized ads via Google AdMob, which uses the internet and may process device/advertising identifiers under Google\'s policy.\n\nSince records remain local, if this phone is lost or the app is uninstalled, your data cannot be recovered.</string>
+    <string name="onboarding_3_checkbox">I understand that personal data is stored on this phone and there is no cloud backup.</string>
 
     <!-- Rewards Screen -->
     <string name="rewards_title">Rewards</string>
@@ -363,26 +363,26 @@
     <string name="settings_delete_confirm_msg_2">Are you absolutely certain? All your progress will be wiped permanently from this phone.</string>
     <string name="settings_btn_confirm_delete">Permanently Wipe Everything</string>
     <string name="settings_about_title">About IRON MIND</string>
-    <string name="settings_about_body">IRON MIND is an offline-first, guest-only discipline and self-improvement sanctuary. No accounts, no cloud sync, and zero trackers. Built for stoic progress and unyielding personal growth.\n\nVersion 1.0.0 (Build 9)</string>
+    <string name="settings_about_body">IRON MIND is a self-improvement and discipline companion. Your habits, reflections, journal entries, and self-control data are stored only on your phone and are never sent to us or to advertisers. The app displays non-personalized ads via Google AdMob, which uses the internet and may process device/advertising identifiers under Google\'s privacy policy.\n\nVersion 1.0.0</string>
     <string name="settings_privacy_policy_title">Privacy Policy</string>
-    <string name="settings_privacy_policy_body">100% On-Device Privacy:\n1. Zero data collection or telemetry.\n2. All records stay strictly in your local phone storage.\n3. There is no cloud database, no backup, and no restore.\n4. Biometric data is evaluated only by Android hardware security and never accessed by this app.</string>
+    <string name="settings_privacy_policy_body">Your Privacy Matters:\n1. Your habits, journal, mood, and trackers are stored only on your phone and never sent to us or to advertisers.\n2. The app shows non-personalized ads via Google AdMob, which uses the internet and may process device/advertising identifiers under Google\'s policy.\n3. There is no remote account or cloud database; deleting the app or wiping data removes your records.\n4. Biometric authentication is handled strictly by Android system security.</string>
     <string name="settings_terms_title">Terms of Service</string>
-    <string name="settings_terms_body">IRON MIND is provided as a self-improvement motivation utility for personal discipline. It does not provide medical, psychological, or clinical treatment advice. You retain 100% control and ownership of your local device data.</string>
-    <string name="settings_feedback_title">Help &amp; Feedback</string>
-    <string name="settings_feedback_body">IRON MIND is engineered for distraction-free resilience. Since there is no internet tracker or external backend, your reflections remain completely private.</string>
+    <string name="settings_terms_body">IRON MIND is provided as a self-improvement motivation utility for personal discipline. It does not provide medical, psychological, or clinical treatment advice. Your personal records are kept on your phone, while non-personalized ads are served through Google AdMob.</string>
+    <string name="settings_feedback_title">Privacy-Focused Design</string>
+    <string name="settings_feedback_body">IRON MIND is engineered for distraction-free resilience. Your habits, journal, mood, and trackers are stored only on your phone and never sent to us or to advertisers. Non-personalized ads via Google AdMob may process device identifiers under Google\'s policy.</string>
 
     <!-- Terms of Service Full Screen -->
     <string name="terms_title">Terms of Service</string>
     <string name="terms_purpose_title">1. Purpose</string>
     <string name="terms_purpose_body">IRON MIND is a self-improvement, habit tracking, and personal discipline tool. It does not provide medical, psychological, psychiatric, or clinical advice or treatment. If you require medical or mental health support, always consult a qualified healthcare professional.</string>
     <string name="terms_data_title">2. Your Data</string>
-    <string name="terms_data_body">All your habits, reflections, journal entries, timers, streaks, and goals are stored exclusively in local offline storage on your device. You own your data completely. There is no cloud sync, remote backup, or recovery service. Deleting the application or losing your phone permanently deletes all data.</string>
+    <string name="terms_data_body">Your habits, journal, mood, reflections, timers, streaks, and goals are stored only on your phone and never sent to us or to advertisers. You own your data completely. There is no cloud sync, remote backup, or recovery service. Deleting the application or losing your phone permanently deletes all data.</string>
     <string name="terms_privacy_design_title">3. Privacy-Focused Design</string>
-    <string name="terms_privacy_design_body">IRON MIND is engineered for distraction-free resilience. Since there is no internet tracker or external backend, your reflections remain completely private.</string>
+    <string name="terms_privacy_design_body">IRON MIND is engineered for distraction-free resilience. Your habits, journal, mood, and trackers remain stored only on your phone and are never sent to us or to advertisers.</string>
     <string name="terms_ads_title">4. Advertisements</string>
-    <string name="terms_ads_body">The application may show non-intrusive advertisements in selected screens to support ongoing maintenance. Ads are never displayed during sensitive self-control or emergency urge moments.</string>
+    <string name="terms_ads_body">The app shows non-personalized ads via Google AdMob in selected screens to support development. Google AdMob uses the internet and may process device/advertising identifiers under Google\'s policy. Ads are never displayed during sensitive self-control or emergency urge moments.</string>
     <string name="terms_acceptable_use_title">5. Acceptable Use</string>
-    <string name="terms_acceptable_use_body">You agree to use IRON MIND strictly for lawful personal growth and self-betterment. You may not reverse-engineer, exploit, or tamper with the app\'s offline operation.</string>
+    <string name="terms_acceptable_use_body">You agree to use IRON MIND strictly for lawful personal growth and self-betterment. You may not reverse-engineer, exploit, or tamper with the application.</string>
     <string name="terms_liability_title">6. Limitation of Liability</string>
     <string name="terms_liability_body">IRON MIND is provided on an \"AS IS\" and \"AS AVAILABLE\" basis without warranties of any kind. Under no circumstances shall the developers be held liable for any loss of data, personal decisions, or indirect damages arising from the use of the app.</string>
     <string name="terms_changes_title">7. Changes to Terms</string>
@@ -391,19 +391,19 @@
     <!-- Privacy Policy Full Screen -->
     <string name="privacy_title">Privacy Policy</string>
     <string name="privacy_collect_title">1. What We Collect</string>
-    <string name="privacy_collect_body">Nothing. IRON MIND does not require an account, registration, email address, or phone number. We do not employ user analytics, crash reporting trackers, or behavioral telemetry.</string>
+    <string name="privacy_collect_body">No user account or personal profile is required. We do not collect your name, email address, habits, journal, mood, or reflections. Your habits, journal, mood, and trackers are stored only on your phone and are never sent to us or to advertisers. The app displays non-personalized ads via Google AdMob, which uses the internet and may process device and advertising identifiers under Google\'s privacy policy.</string>
     <string name="privacy_storage_title">2. Where Your Data Lives</string>
-    <string name="privacy_storage_body">Your data lives strictly in local storage on your physical smartphone. There is no cloud backend, remote database, server backup, or remote restore capability.</string>
+    <string name="privacy_storage_body">Your habits, journal entries, mood records, and self-control trackers are stored only on your phone in local storage. There is no cloud backend, server database, remote backup, or restore service.</string>
     <string name="privacy_notifications_title">3. Notifications</string>
     <string name="privacy_notifications_body">All reminders are scheduled locally on your device via standard Android system services. Reminder notifications display neutral, discreet text without sensitive habits, urge details, or personal contents on your lock screen.</string>
     <string name="privacy_biometrics_title">4. Biometrics</string>
     <string name="privacy_biometrics_body">App lock authentication is performed exclusively by Android\'s hardware-backed BiometricPrompt system. Biometric credentials, fingerprints, or face data are never read, stored, or accessed by this application.</string>
     <string name="privacy_ads_title">5. Advertisements</string>
-    <string name="privacy_ads_body">The app is free and may show non-personalized ads through Google AdMob. No habit, journal, mood, streak, or self-control data is ever shared with advertisers. Google may process device and advertising identifiers under its own privacy policy.</string>
+    <string name="privacy_ads_body">The app is free and displays non-personalized ads through Google AdMob, which uses internet connectivity and may process device/advertising identifiers under Google\'s privacy policy. No habit, journal, mood, streak, or self-control data is ever shared with advertisers.</string>
     <string name="privacy_delete_title">6. Deleting Your Data</string>
-    <string name="privacy_delete_body">You have absolute control over your records. You can wipe all stored data at any time via Settings -> Delete ALL Local Data, or by simply uninstalling the application from your device.</string>
+    <string name="privacy_delete_body">You have full control over your records. You can wipe all stored data at any time via Settings -> Reset &amp; Wipe All Data, or by uninstalling the application from your device.</string>
     <string name="privacy_children_title">7. Children</string>
-    <string name="privacy_children_body">This application is not directed toward children under 13 years of age. We do not knowingly collect or solicit personal information from children.</string>
+    <string name="privacy_children_body">This application is directed to general audiences aged 13 and older. It is not intended for children under 13.</string>
     <string name="privacy_future_title">8. Future Features</string>
     <string name="privacy_future_body">If optional rewards or loyalty login features are introduced in future releases, only essential account and reward identifiers will be processed—never personal reflections, habits, or self-control entries. This privacy policy will be updated prior to any such addition.</string>
     <string name="privacy_changes_title">9. Changes to This Policy</string>

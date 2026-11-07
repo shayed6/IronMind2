@@ -286,6 +286,13 @@ fun AnalyticsScreen(
                     )
                 }
             }
+
+            // AdSlot below the report
+            item {
+                com.ironmind.app.ui.components.AdSlot(
+                    modifier = Modifier.padding(top = 8.dp, bottom = 16.dp)
+                )
+            }
         }
     }
 }

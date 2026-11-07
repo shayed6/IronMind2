@@ -127,6 +127,13 @@ fun HabitTrackerScreen(
                             onClick = { selectedHabitForDetail = item }
                         )
                     }
+
+                    // AdSlot below the habit list (only visible when viewing list, not while creating/completing)
+                    item {
+                        com.ironmind.app.ui.components.AdSlot(
+                            modifier = Modifier.padding(top = 10.dp, bottom = 16.dp)
+                        )
+                    }
                 }
             }
         }
