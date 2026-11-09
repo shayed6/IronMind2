@@ -38,7 +38,16 @@ class UserPreferencesDataStore @Inject constructor(
         val DISCREET_NOTIFICATIONS = booleanPreferencesKey("discreet_notifications")
         val HIDE_FROM_RECENTS = booleanPreferencesKey("hide_from_recents")
         val HOME_QUICK_ACTIONS = stringPreferencesKey("home_quick_actions")
+        val APP_THEME = stringPreferencesKey("app_theme") // "DARK", "LIGHT", "SYSTEM"
     }
+
+    val appTheme: Flow<String> = context.dataStore.data
+        .catch { exception ->
+            if (exception is IOException) emit(emptyPreferences()) else throw exception
+        }
+        .map { preferences ->
+            preferences[PreferencesKeys.APP_THEME] ?: "DARK"
+        }
 
     val homeQuickActions: Flow<List<String>> = context.dataStore.data
         .catch { exception ->
@@ -74,7 +83,7 @@ class UserPreferencesDataStore @Inject constructor(
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences ->
-            preferences[PreferencesKeys.ONBOARDING_COMPLETED] ?: false
+            preferences[PreferencesKeys.ONBOARDING_COMPLETED] == true
         }
 
     val selectedFocusAreas: Flow<Set<String>> = context.dataStore.data
@@ -106,6 +115,12 @@ class UserPreferencesDataStore @Inject constructor(
     suspend fun setHideFromRecentApps(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.HIDE_FROM_RECENTS] = enabled
+        }
+    }
+
+    suspend fun setAppTheme(theme: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.APP_THEME] = theme
         }
     }
 

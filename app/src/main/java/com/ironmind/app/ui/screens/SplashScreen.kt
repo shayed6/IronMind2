@@ -27,7 +27,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun SplashScreen(
-    isOnboardingCompleted: Boolean,
+    isOnboardingCompleted: Boolean?,
     onNavigateNext: (destination: String) -> Unit
 ) {
     var startAnimation by remember { mutableStateOf(false) }
@@ -42,10 +42,17 @@ fun SplashScreen(
         label = "splash_scale"
     )
 
+    // Wait for minimum splash animation duration (1200ms) AND confirmed non-null onboarding status
+    val currentOnboardingState by rememberUpdatedState(isOnboardingCompleted)
+
     LaunchedEffect(key1 = true) {
         startAnimation = true
-        delay(1600)
-        if (isOnboardingCompleted) {
+        delay(1200)
+        // If DataStore is still loading, wait until it emits a non-null boolean
+        while (currentOnboardingState == null) {
+            delay(50)
+        }
+        if (currentOnboardingState == true) {
             onNavigateNext("main")
         } else {
             onNavigateNext("onboarding")

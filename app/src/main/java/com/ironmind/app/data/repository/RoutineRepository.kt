@@ -71,51 +71,6 @@ class RoutineRepositoryImpl @Inject constructor(
                             name = name
                         )
                     )
-
-                    // Seed default items for Workday Morning, Afternoon, Night
-                    if (preset == RoutinePreset.WORKDAY) {
-                        when (period) {
-                            RoutinePeriod.MORNING -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Drink 500ml cold water", orderIndex = 0, durationMinutes = 2))
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "5-min box breathing & sunlight", orderIndex = 1, durationMinutes = 5))
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Identify #1 most important task", orderIndex = 2, durationMinutes = 5))
-                            }
-                            RoutinePeriod.AFTERNOON -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "10-minute posture & screen break", orderIndex = 0, durationMinutes = 10))
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Hydration & protein fuel check", orderIndex = 1, durationMinutes = 5))
-                            }
-                            RoutinePeriod.NIGHT -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Screen curfew 45m before sleep", orderIndex = 0, durationMinutes = 45))
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Review wins & plan tomorrow", orderIndex = 1, durationMinutes = 10))
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Cool room & dark sanctuary prep", orderIndex = 2, durationMinutes = 5))
-                            }
-                        }
-                    } else if (preset == RoutinePreset.STUDY_DAY) {
-                        when (period) {
-                            RoutinePeriod.MORNING -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Review flashcards / spaced repetition", orderIndex = 0, durationMinutes = 15))
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Set study goals & eliminate distractions", orderIndex = 1, durationMinutes = 5))
-                            }
-                            RoutinePeriod.AFTERNOON -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Feynman technique concept recap", orderIndex = 0, durationMinutes = 20))
-                            }
-                            RoutinePeriod.NIGHT -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Organize notes & clear study desk", orderIndex = 0, durationMinutes = 10))
-                            }
-                        }
-                    } else if (preset == RoutinePreset.WEEKEND) {
-                        when (period) {
-                            RoutinePeriod.MORNING -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Outdoor walk or vigorous workout", orderIndex = 0, durationMinutes = 45))
-                            }
-                            RoutinePeriod.AFTERNOON -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Pursue creative project / hobby", orderIndex = 0, durationMinutes = 60))
-                            }
-                            RoutinePeriod.NIGHT -> {
-                                routineDao.upsertRoutineItem(RoutineItemEntity(templateId = templateId, title = "Weekly review & calendar prep", orderIndex = 0, durationMinutes = 20))
-                            }
-                        }
-                    }
                 }
             }
         }

@@ -11,8 +11,14 @@
 
     <!-- Home Dashboard -->
     <string name="home_greeting">Hello, Comrade!</string>
+    <string name="home_greeting_morning">Good morning, Comrade</string>
+    <string name="home_greeting_afternoon">Good afternoon, Comrade</string>
+    <string name="home_greeting_evening">Good evening, Comrade</string>
+    <string name="home_title_today">Today</string>
+    <string name="home_future_day_hint">Future days are view-only</string>
+    <string name="home_selected_day_habits">Habits for %1$s</string>
     <string name="home_daily_line">Today is an unwritten page. Build your legacy with deliberate action.</string>
-    <string name="home_todays_progress">Today\'s Progress</string>
+    <string name="home_todays_progress">Day Progress</string>
     <string name="home_item_daily_habits">Daily Habits</string>
     <string name="home_item_focus_time">Focus Time</string>
     <string name="home_item_self_control">Self-control check</string>
@@ -32,6 +38,9 @@
     <string name="action_learning">Learning</string>
 
     <!-- Self-Control Tracker (STEP 4) -->
+    <string name="self_control_empty_title">No Active Commitment</string>
+    <string name="self_control_empty_desc">Take command of your willpower. Choose to begin your journey of self-discipline today.</string>
+    <string name="self_control_btn_start_commitment">Start New Commitment</string>
     <string name="self_control_days_clean">%1$d Days</string>
     <string name="self_control_hours_mins">%1$dh %2$dm</string>
     <string name="self_control_next_milestone">Next Milestone: %1$d Days</string>
@@ -339,7 +348,10 @@
     <string name="settings_language_en">English</string>
     <string name="settings_language_bn">বাংলা (Bengali)</string>
     <string name="settings_theme_label">Theme</string>
-    <string name="settings_theme_dark">Iron Dark (Default)</string>
+    <string name="settings_theme_dark">Dark (Black)</string>
+    <string name="settings_theme_light">Light (White)</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_dialog_title">Choose Theme</string>
     <string name="settings_accessibility_label">Accessibility</string>
     <string name="settings_font_size">Font Size</string>
     <string name="settings_font_normal">Standard</string>

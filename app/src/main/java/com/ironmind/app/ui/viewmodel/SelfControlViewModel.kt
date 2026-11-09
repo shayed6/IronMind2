@@ -46,11 +46,29 @@ class SelfControlViewModel @Inject constructor(
     private fun loadData() {
         viewModelScope.launch {
             repository.getActiveCommitment().collect { commitment ->
-                val activeCommitment = commitment ?: createDefaultCommitment()
-                val events = repository.getEvents(activeCommitment.id).first()
+                if (commitment == null) {
+                    _uiState.update {
+                        SelfControlUiState(
+                            commitment = null,
+                            daysClean = 0,
+                            hoursClean = 0,
+                            minutesClean = 0,
+                            targetDays = 30,
+                            nextMilestoneDays = 7,
+                            progressToMilestone = 0f,
+                            encouragingLine = "Begin your path of self-command. Every journey starts with a commitment.",
+                            benefits = emptyList(),
+                            recentEvents = emptyList(),
+                            urgeTrendPast7Days = List(7) { 0 },
+                            isLoading = false
+                        )
+                    }
+                    return@collect
+                }
 
+                val events = repository.getEvents(commitment.id).first()
                 val now = LocalDateTime.now()
-                val duration = Duration.between(activeCommitment.startDate, now).coerceAtLeast(Duration.ZERO)
+                val duration = Duration.between(commitment.startDate, now).coerceAtLeast(Duration.ZERO)
                 val days = duration.toDays()
                 val hours = duration.toHours() % 24
                 val minutes = duration.toMinutes() % 60
@@ -74,7 +92,7 @@ class SelfControlViewModel @Inject constructor(
                     else -> "The first steps take the most courage. Ground yourself in the present."
                 }
 
-                val benefitsList = activeCommitment.userBenefits
+                val benefitsList = commitment.userBenefits
                     .split(",")
                     .map { it.trim() }
                     .filter { it.isNotBlank() }
@@ -90,17 +108,17 @@ class SelfControlViewModel @Inject constructor(
 
                 _uiState.update {
                     it.copy(
-                        commitment = activeCommitment,
+                        commitment = commitment,
                         daysClean = days,
                         hoursClean = hours,
                         minutesClean = minutes,
-                        targetDays = activeCommitment.targetDays,
+                        targetDays = commitment.targetDays,
                         nextMilestoneDays = nextMilestone,
                         progressToMilestone = progressToMilestone,
                         encouragingLine = encouragingLine,
                         benefits = benefitsList,
-                        trustedContactName = activeCommitment.trustedContactName,
-                        trustedContactPhone = activeCommitment.trustedContactPhone,
+                        trustedContactName = commitment.trustedContactName,
+                        trustedContactPhone = commitment.trustedContactPhone,
                         recentEvents = events,
                         urgeTrendPast7Days = urgeCounts,
                         isLoading = false
@@ -110,14 +128,15 @@ class SelfControlViewModel @Inject constructor(
         }
     }
 
-    private suspend fun createDefaultCommitment(): SelfControlCommitmentEntity {
-        val newCommitment = SelfControlCommitmentEntity(
-            title = "NoFap Tracker",
-            startDate = LocalDateTime.now().minusDays(4).minusHours(6),
-            targetDays = 30
-        )
-        val id = repository.saveCommitment(newCommitment)
-        return newCommitment.copy(id = id)
+    fun startNewCommitment(targetDays: Int = 30) {
+        viewModelScope.launch {
+            val newCommitment = SelfControlCommitmentEntity(
+                title = "NoFap Tracker",
+                startDate = LocalDateTime.now(),
+                targetDays = targetDays
+            )
+            repository.saveCommitment(newCommitment)
+        }
     }
 
     fun setTargetDays(days: Int) {

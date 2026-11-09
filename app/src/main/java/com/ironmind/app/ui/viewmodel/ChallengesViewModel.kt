@@ -22,12 +22,12 @@ data class ChallengeTemplate(
 data class ChallengesUiState(
     val activeChallenges: List<ChallengeEntity> = emptyList(),
     val badges: List<BadgeEntity> = emptyList(),
-    val userStats: UserStatsEntity = UserStatsEntity(id = "guest_stats", xp = 850, level = 6),
-    val totalXp: Int = 850,
-    val currentLevel: Int = 6,
-    val xpText: String = "Level 6 • 850 XP",
-    val levelProgressRatio: Float = 0.65f,
-    val xpForNextLevel: Int = 350,
+    val userStats: UserStatsEntity = UserStatsEntity(id = "guest_stats", xp = 0, level = 1),
+    val totalXp: Int = 0,
+    val currentLevel: Int = 1,
+    val xpText: String = "Level 1 • 0 XP",
+    val levelProgressRatio: Float = 0f,
+    val xpForNextLevel: Int = 100,
     val showCreateDialog: Boolean = false,
     val templates: List<ChallengeTemplate> = listOf(
         ChallengeTemplate("7-Day Iron Kickstart", 7, "Establish foundation. Zero excuses."),
@@ -57,7 +57,7 @@ class ChallengesViewModel @Inject constructor(
                 challengeRepository.getAllBadges(),
                 challengeRepository.getUserStats()
             ) { challenges, badges, stats ->
-                val xp = stats?.xp ?: 850
+                val xp = stats?.xp ?: 0
                 val level = XpRules.calculateLevel(xp)
                 val progressRatio = XpRules.getProgressRatio(xp)
                 val (currentInLevel, neededInLevel) = XpRules.getLevelProgress(xp)

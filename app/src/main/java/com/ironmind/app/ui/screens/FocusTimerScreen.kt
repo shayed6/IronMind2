@@ -45,7 +45,8 @@ fun FocusTimerScreen(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundDark),
+            .background(MaterialTheme.colorScheme.background),
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.focus_timer_title),
@@ -56,7 +57,7 @@ fun FocusTimerScreen(
                         Icon(
                             imageVector = Icons.Default.Notifications,
                             contentDescription = stringResource(R.string.focus_reminder_settings_title),
-                            tint = PrimaryGold
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -89,7 +90,7 @@ fun FocusTimerScreen(
                                     text = "“${uiState.quote}”",
                                     style = MaterialTheme.typography.bodyMedium.copy(
                                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                                        color = TextSecondary,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         lineHeight = 20.sp
                                     )
                                 )
@@ -97,7 +98,7 @@ fun FocusTimerScreen(
                                 Text(
                                     text = "— WARRIOR CODE",
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        color = PrimaryGold,
+                                        color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 1.sp
                                     )
@@ -114,7 +115,7 @@ fun FocusTimerScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(SurfaceDark)
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .padding(4.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -124,7 +125,7 @@ fun FocusTimerScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(if (isSelected) PrimaryGold else Color.Transparent)
+                                        .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent)
                                         .clickable { viewModel.selectPreset(preset) }
                                         .padding(vertical = 10.dp),
                                     contentAlignment = Alignment.Center
@@ -132,7 +133,7 @@ fun FocusTimerScreen(
                                     Text(
                                         text = preset.displayName,
                                         style = MaterialTheme.typography.labelMedium.copy(
-                                            color = if (isSelected) BackgroundDark else TextSecondary,
+                                            color = if (isSelected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                         )
                                     )
@@ -152,10 +153,10 @@ fun FocusTimerScreen(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(20.dp))
-                                        .background(if (isSelected) PrimaryGold.copy(alpha = 0.15f) else SurfaceDark)
+                                        .background(if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                                         .border(
                                             width = 1.dp,
-                                            color = if (isSelected) PrimaryGold else SurfaceBorder,
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                                             shape = RoundedCornerShape(20.dp)
                                         )
                                         .clickable { viewModel.selectCategory(category) }
@@ -164,7 +165,7 @@ fun FocusTimerScreen(
                                     Text(
                                         text = category,
                                         style = MaterialTheme.typography.bodySmall.copy(
-                                            color = if (isSelected) PrimaryGold else TextSecondary,
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                         )
                                     )
@@ -244,7 +245,7 @@ fun FocusTimerScreen(
                                 style = MaterialTheme.typography.displayLarge.copy(
                                     fontSize = 54.sp,
                                     fontWeight = FontWeight.Black,
-                                    color = TextPrimary,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     letterSpacing = 2.sp
                                 )
                             )
@@ -261,7 +262,7 @@ fun FocusTimerScreen(
                             Text(
                                 text = statusText,
                                 style = MaterialTheme.typography.bodySmall.copy(
-                                    color = if (uiState.isRunning) AccentGreen else TextMuted
+                                    color = if (uiState.isRunning) AccentGreen else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             )
                         }
@@ -282,13 +283,13 @@ fun FocusTimerScreen(
                                 modifier = Modifier
                                     .size(72.dp)
                                     .clip(CircleShape),
-                                colors = ButtonDefaults.buttonColors(containerColor = PrimaryGold),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                 contentPadding = PaddingValues(0.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.PlayArrow, // Toggle icon
                                     contentDescription = stringResource(R.string.focus_btn_pause),
-                                    tint = BackgroundDark,
+                                    tint = Color.Black,
                                     modifier = Modifier.size(36.dp)
                                 )
                             }
@@ -299,8 +300,8 @@ fun FocusTimerScreen(
                                 modifier = Modifier
                                     .size(52.dp)
                                     .clip(CircleShape)
-                                    .background(SurfaceDark)
-                                    .border(1.dp, SurfaceBorder, CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
@@ -315,13 +316,13 @@ fun FocusTimerScreen(
                                 modifier = Modifier
                                     .size(72.dp)
                                     .clip(CircleShape),
-                                colors = ButtonDefaults.buttonColors(containerColor = PrimaryGold),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                 contentPadding = PaddingValues(0.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.PlayArrow,
                                     contentDescription = stringResource(R.string.focus_btn_resume),
-                                    tint = BackgroundDark,
+                                    tint = Color.Black,
                                     modifier = Modifier.size(36.dp)
                                 )
                             }
@@ -332,13 +333,13 @@ fun FocusTimerScreen(
                                 modifier = Modifier
                                     .size(52.dp)
                                     .clip(CircleShape)
-                                    .background(SurfaceDark)
-                                    .border(1.dp, SurfaceBorder, CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
                                     contentDescription = stringResource(R.string.focus_btn_reset),
-                                    tint = TextSecondary
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         } else {
@@ -368,7 +369,7 @@ fun FocusTimerScreen(
                                 Text(
                                     text = "${uiState.weeklyMinutes} / ${uiState.weeklyTargetMinutes} min",
                                     style = MaterialTheme.typography.bodySmall.copy(
-                                        color = PrimaryGold,
+                                        color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
                                     )
                                 )
@@ -384,8 +385,8 @@ fun FocusTimerScreen(
                                     .fillMaxWidth()
                                     .height(8.dp)
                                     .clip(RoundedCornerShape(4.dp)),
-                                color = PrimaryGold,
-                                trackColor = SurfaceBorder
+                                color = MaterialTheme.colorScheme.primary,
+                                trackColor = MaterialTheme.colorScheme.outlineVariant
                             )
 
                             Spacer(modifier = Modifier.height(14.dp))
@@ -399,19 +400,19 @@ fun FocusTimerScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(SurfaceDark)
+                                        .background(MaterialTheme.colorScheme.surfaceVariant)
                                         .padding(12.dp)
                                 ) {
                                     Column {
                                         Text(
                                             text = stringResource(R.string.focus_stat_total_hours),
-                                            style = MaterialTheme.typography.labelSmall.copy(color = TextMuted)
+                                            style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
                                             text = String.format("%.1f hrs", uiState.totalFocusHours),
                                             style = MaterialTheme.typography.titleMedium.copy(
-                                                color = TextPrimary,
+                                                color = MaterialTheme.colorScheme.onSurface,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         )
@@ -422,19 +423,19 @@ fun FocusTimerScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(SurfaceDark)
+                                        .background(MaterialTheme.colorScheme.surfaceVariant)
                                         .padding(12.dp)
                                 ) {
                                     Column {
                                         Text(
                                             text = stringResource(R.string.focus_stat_recent_sessions),
-                                            style = MaterialTheme.typography.labelSmall.copy(color = TextMuted)
+                                            style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
                                             text = "${uiState.recentSessions.size} logged",
                                             style = MaterialTheme.typography.titleMedium.copy(
-                                                color = TextPrimary,
+                                                color = MaterialTheme.colorScheme.onSurface,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         )
@@ -555,14 +556,14 @@ fun FocusRatingDialog(
 
     AlertDialog(
         onDismissRequest = { /* Require rating submission */ },
-        containerColor = SurfaceDark,
+        containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 8.dp,
         title = {
             Text(
                 text = stringResource(R.string.focus_rating_dialog_title),
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    color = TextPrimary
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             )
         },
@@ -573,7 +574,7 @@ fun FocusRatingDialog(
             ) {
                 Text(
                     text = stringResource(R.string.focus_rating_dialog_desc),
-                    style = MaterialTheme.typography.bodySmall.copy(color = TextSecondary),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
                     textAlign = TextAlign.Center
                 )
 
@@ -592,7 +593,7 @@ fun FocusRatingDialog(
                             Icon(
                                 imageVector = if (star <= selectedRating) Icons.Default.Star else Icons.Default.Star,
                                 contentDescription = "$star stars",
-                                tint = if (star <= selectedRating) PrimaryGold else SurfaceBorder,
+                                tint = if (star <= selectedRating) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                                 modifier = Modifier.size(32.dp)
                             )
                         }
@@ -619,14 +620,14 @@ fun FocusSessionSummaryDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceDark,
+        containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 8.dp,
         title = {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Icon(
                     imageVector = Icons.Default.CheckCircle,
                     contentDescription = null,
-                    tint = PrimaryGold,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(48.dp)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -634,7 +635,7 @@ fun FocusSessionSummaryDialog(
                     text = stringResource(R.string.focus_summary_title),
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold,
-                        color = TextPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 )
             }
@@ -649,7 +650,7 @@ fun FocusSessionSummaryDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(BackgroundDark)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(12.dp)
                 ) {
                     Row(
@@ -659,26 +660,26 @@ fun FocusSessionSummaryDialog(
                         Column {
                             Text(
                                 text = stringResource(R.string.focus_summary_duration_label),
-                                style = MaterialTheme.typography.labelSmall.copy(color = TextMuted)
+                                style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                             Text(
                                 text = "${summary.actualMinutes} Minutes",
                                 style = MaterialTheme.typography.bodyLarge.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = PrimaryGold
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             )
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
                                 text = stringResource(R.string.focus_summary_category_label),
-                                style = MaterialTheme.typography.labelSmall.copy(color = TextMuted)
+                                style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                             Text(
                                 text = summary.category,
                                 style = MaterialTheme.typography.bodyLarge.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = TextPrimary
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                         }
@@ -689,7 +690,7 @@ fun FocusSessionSummaryDialog(
                 Text(
                     text = "“Deep deliberate attention is the foundational currency of self-mastery.”",
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = TextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                     ),
                     textAlign = TextAlign.Center,
@@ -736,14 +737,14 @@ fun ReminderSettingsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceDark,
+        containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 8.dp,
         title = {
             Text(
                 text = stringResource(R.string.focus_reminder_settings_title),
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    color = TextPrimary
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             )
         },
@@ -757,13 +758,13 @@ fun ReminderSettingsDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(PrimaryGold.copy(alpha = 0.1f))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
                         .padding(10.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.reminder_privacy_notice),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            color = PrimaryGold,
+                            color = MaterialTheme.colorScheme.primary,
                             lineHeight = 16.sp
                         )
                     )
@@ -782,7 +783,7 @@ fun ReminderSettingsDialog(
                         )
                         Text(
                             text = "22:00 – 07:00 (No interruptions)",
-                            style = MaterialTheme.typography.labelSmall.copy(color = TextMuted)
+                            style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                     }
                     Switch(
@@ -791,11 +792,11 @@ fun ReminderSettingsDialog(
                             quietHoursEnabled = it
                             prefs.isQuietHoursEnabled = it
                         },
-                        colors = SwitchDefaults.colors(checkedThumbColor = PrimaryGold)
+                        colors = SwitchDefaults.colors(checkedThumbColor = MaterialTheme.colorScheme.primary)
                     )
                 }
 
-                Divider(color = SurfaceBorder)
+                Divider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 // Per-module toggles
                 ModuleReminderRow("Daily Habits", habitsEnabled) {
@@ -845,12 +846,12 @@ private fun ModuleReminderRow(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodySmall.copy(color = TextSecondary)
+            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
         )
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(checkedThumbColor = PrimaryGold)
+            colors = SwitchDefaults.colors(checkedThumbColor = MaterialTheme.colorScheme.primary)
         )
     }
 }

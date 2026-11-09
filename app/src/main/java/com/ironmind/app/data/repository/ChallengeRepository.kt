@@ -116,7 +116,7 @@ class ChallengeRepositoryImpl @Inject constructor(
                     code = "FIRST_STEP",
                     title = "First Step",
                     description = "Commenced the discipline journey with your first log.",
-                    unlockedAt = System.currentTimeMillis(), // Initial award
+                    unlockedAt = null,
                     requiredLevel = 1
                 ),
                 BadgeEntity(
@@ -160,7 +160,7 @@ class ChallengeRepositoryImpl @Inject constructor(
             // Ensure stats entity exists
             val stats = userStatsDao.getUserStats().firstOrNull()
             if (stats == null) {
-                userStatsDao.upsertUserStats(UserStatsEntity(id = "guest_stats", xp = 50, level = 1))
+                userStatsDao.upsertUserStats(UserStatsEntity(id = "guest_stats", xp = 0, level = 1))
             }
         }
     }

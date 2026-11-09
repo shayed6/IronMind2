@@ -70,17 +70,17 @@ class AnalyticsRepositoryImpl @Inject constructor(
             @Suppress("UNCHECKED_CAST")
             val journals = args[5] as List<JournalEntryEntity>
 
-            // Habit consistency
+            // Habit consistency - strictly from real logs (0f when no logs exist)
             val totalLogs = logs.size
             val doneLogs = logs.count { it.status == HabitLogStatus.DONE }
-            val habitConsistency = if (totalLogs > 0) doneLogs.toFloat() / totalLogs.toFloat() else 0.78f
+            val habitConsistency = if (totalLogs > 0) doneLogs.toFloat() / totalLogs.toFloat() else 0f
 
-            // Goal completion
+            // Goal completion - strictly from real goals (0f when no goals exist)
             val totalGoals = goals.size
             val completedGoals = goals.count { it.completed }
-            val goalRate = if (totalGoals > 0) completedGoals.toFloat() / totalGoals.toFloat() else 0.65f
+            val goalRate = if (totalGoals > 0) completedGoals.toFloat() / totalGoals.toFloat() else 0f
 
-            // Daily consistency for bar chart (last min(days, 14) data points for clean rendering)
+            // Daily consistency for bar chart (strictly 0f if no logs for that day)
             val chartDayCount = if (range.days <= 14) range.days else 14
             val barData = (0 until chartDayCount).map { i ->
                 val date = today.minusDays((chartDayCount - 1 - i).toLong())
@@ -89,13 +89,12 @@ class AnalyticsRepositoryImpl @Inject constructor(
                 val score = if (dayLogs.isNotEmpty()) {
                     dayDone.toFloat() / dayLogs.size.toFloat()
                 } else {
-                    // Fallback baseline for prototype demonstration
-                    0.4f + ((date.dayOfMonth * 7) % 55) / 100f
+                    0f
                 }
                 Pair(date, score)
             }
 
-            // Calendar heatmap (last 28 days grid)
+            // Calendar heatmap (strictly based on real habit and journal logs)
             val heatmap = (0 until 28).map { i ->
                 val date = today.minusDays((27 - i).toLong())
                 val hasHabitDone = logs.any { it.date == date && it.status == HabitLogStatus.DONE }
@@ -104,14 +103,26 @@ class AnalyticsRepositoryImpl @Inject constructor(
                     hasHabitDone && hasJournal -> 4
                     hasHabitDone -> 3
                     hasJournal -> 2
-                    (date.dayOfMonth % 3 == 0) -> 1
                     else -> 0
                 }
                 Pair(date, intensity)
             }
 
-            val totalXp = stats?.xp ?: 350
-            val focusMins = if (focusMinutes > 0) focusMinutes else 145
+            val totalXp = stats?.xp ?: 0
+            val focusMins = focusMinutes
+
+            // Calculate current streak from consecutive days with habit completions up to today
+            var streak = 0
+            var checkDate = today
+            while (true) {
+                val hasDone = logs.any { it.date == checkDate && it.status == HabitLogStatus.DONE }
+                if (hasDone) {
+                    streak++
+                    checkDate = checkDate.minusDays(1)
+                } else {
+                    break
+                }
+            }
 
             AnalyticsSummary(
                 range = range,
@@ -120,7 +131,7 @@ class AnalyticsRepositoryImpl @Inject constructor(
                 totalFocusHours = focusMins / 60f,
                 goalCompletionRate = goalRate,
                 totalXpEarned = totalXp,
-                currentStreakDays = 12,
+                currentStreakDays = streak,
                 challengesCompletedCount = completedChallenges,
                 dailyConsistencyScores = barData,
                 heatmapDays = heatmap

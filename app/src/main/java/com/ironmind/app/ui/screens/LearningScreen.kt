@@ -544,14 +544,10 @@ fun LessonDetailDialog(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // Practical Exercise Box
-                Card(
+                IronCard(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceDark),
-                    shape = RoundedCornerShape(12.dp),
-                    border = CardDefaults.outlinedCardBorder().copy(
-                        brush = androidx.compose.ui.graphics.SolidColor(PrimaryGold.copy(alpha = 0.4f)),
-                        width = 1.dp
-                    )
+                    shape = RoundedCornerShape(16.dp),
+                    hasGoldGlow = true
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
                         Row(

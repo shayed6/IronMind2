@@ -184,17 +184,11 @@ fun HabitCardItem(
     val habit = item.habit
     val streak = item.streakResult
 
-    Card(
+    IronCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (item.isDoneToday) SurfaceDark.copy(alpha = 0.6f) else SurfaceDark
-        ),
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            if (item.isDoneToday) SuccessGreen.copy(alpha = 0.4f) else SurfaceVariantDark
-        )
+        hasGoldGlow = item.isDoneToday
     ) {
         Row(
             modifier = Modifier

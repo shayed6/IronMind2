@@ -35,6 +35,7 @@ fun SettingsScreen(
 
     var showFirstConfirmDelete by remember { mutableStateOf(false) }
     var showSecondConfirmDelete by remember { mutableStateOf(false) }
+    var showThemeDialog by remember { mutableStateOf(false) }
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -46,7 +47,7 @@ fun SettingsScreen(
     }
 
     Scaffold(
-        containerColor = BackgroundDark,
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             AppTopBar(
@@ -120,30 +121,49 @@ fun SettingsScreen(
 
                     Divider(color = BorderGoldMuted.copy(alpha = 0.5f))
 
-                    // Theme Display (Iron Dark default)
+                    // Theme Selector (Dark / Light / System default)
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showThemeDialog = true },
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column {
                             Text(
                                 text = stringResource(R.string.settings_theme_label),
-                                style = MaterialTheme.typography.titleSmall.copy(color = TextWhite, fontWeight = FontWeight.Bold)
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    fontWeight = FontWeight.Bold
+                                )
                             )
+                            val themeSubtitle = when (uiState.appTheme) {
+                                "LIGHT" -> stringResource(R.string.settings_theme_light)
+                                "SYSTEM" -> stringResource(R.string.settings_theme_system)
+                                else -> stringResource(R.string.settings_theme_dark)
+                            }
                             Text(
-                                text = stringResource(R.string.settings_theme_dark),
-                                style = MaterialTheme.typography.bodySmall.copy(color = TextMuted)
+                                text = themeSubtitle,
+                                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
 
                         Box(
                             modifier = Modifier
-                                .background(PrimaryGold.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
-                                .border(1.dp, PrimaryGold.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
-                            Text(stringResource(R.string.settings_pure_dark), color = PrimaryGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                text = when (uiState.appTheme) {
+                                    "LIGHT" -> stringResource(R.string.settings_theme_light)
+                                    "SYSTEM" -> stringResource(R.string.settings_theme_system)
+                                    else -> stringResource(R.string.settings_theme_dark)
+                                },
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
 
@@ -335,82 +355,120 @@ fun SettingsScreen(
             }
 
             // Visible Permanent Privacy Callout
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1408)),
-                border = CardDefaults.outlinedCardBorder().copy(
-                    brush = androidx.compose.ui.graphics.SolidColor(PrimaryGold.copy(alpha = 0.5f)),
-                    width = 1.dp
-                ),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Icon(
-                        Icons.Default.Shield,
-                        contentDescription = null,
-                        tint = PrimaryGold,
-                        modifier = Modifier.size(24.dp)
+            val isDarkTheme = MaterialTheme.colorScheme.background != BgGradientStartLight
+            WarningNoticeCard {
+                Text(
+                    text = stringResource(R.string.settings_local_data_notice),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = if (isDarkTheme) Color(0xFFFEE685) else WarningCardTextLight,
+                        lineHeight = 18.sp,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
                     )
-                    Text(
-                        text = stringResource(R.string.settings_local_data_notice),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = Color(0xFFFEE685),
-                            lineHeight = 18.sp,
-                            fontSize = 12.sp
-                        )
-                    )
-                }
+                )
             }
 
             // Danger Zone: Wipe All Local Data
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF200E10)),
-                border = CardDefaults.outlinedCardBorder().copy(
-                    brush = androidx.compose.ui.graphics.SolidColor(Color(0xFFE74C3C).copy(alpha = 0.4f)),
-                    width = 1.dp
-                ),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+            DangerZoneCard {
+                Text(
+                    text = "Data Sovereignty & Reset",
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        color = if (isDarkTheme) Color(0xFFFF6B6B) else DangerCardTextLight,
+                        fontWeight = FontWeight.Bold
+                    )
+                )
+                Text(
+                    text = "Permanent reset: purge all Room database tables, remove logs and preferences, and restore initial guest state.",
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = if (isDarkTheme) TextMuted else DangerCardTextLight.copy(alpha = 0.85f),
+                        fontSize = 11.sp
+                    )
+                )
+                Button(
+                    onClick = { showFirstConfirmDelete = true },
+                    colors = ButtonDefaults.buttonColors(containerColor = if (isDarkTheme) Color(0xFF991B1B) else Color(0xFFDC2626)),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
+                    Icon(Icons.Default.DeleteForever, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Data Sovereignty & Reset",
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            color = Color(0xFFFF6B6B),
-                            fontWeight = FontWeight.Bold
-                        )
+                        text = stringResource(R.string.settings_btn_delete_all),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                        color = Color.White
                     )
-                    Text(
-                        text = "Permanent reset: purge all Room database tables, remove logs and preferences, and restore initial guest state.",
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = TextMuted,
-                            fontSize = 11.sp
-                        )
-                    )
-                    Button(
-                        onClick = { showFirstConfirmDelete = true },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF991B1B)),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.settings_btn_delete_all),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp
-                        )
-                    }
                 }
             }
 
+
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+
+    // Theme Selection Dialog (Dark / Light / System default)
+    if (showThemeDialog) {
+        AlertDialog(
+            onDismissRequest = { showThemeDialog = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = {
+                Text(
+                    text = stringResource(R.string.settings_theme_dialog_title),
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val themes = listOf(
+                        "DARK" to stringResource(R.string.settings_theme_dark),
+                        "LIGHT" to stringResource(R.string.settings_theme_light),
+                        "SYSTEM" to stringResource(R.string.settings_theme_system)
+                    )
+                    themes.forEach { (key, label) ->
+                        val isSelected = uiState.appTheme == key
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                                    else Color.Transparent
+                                )
+                                .clickable {
+                                    viewModel.setAppTheme(key)
+                                    showThemeDialog = false
+                                }
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                )
+                            )
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showThemeDialog = false }) {
+                    Text(stringResource(R.string.btn_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        )
     }
 
     // Step 1 Delete Confirmation Dialog

@@ -37,10 +37,14 @@ fun AnalyticsScreen(
     val uiState by viewModel.uiState.collectAsState()
     val summary = uiState.summary
 
+    val outlineColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+    val primaryGoldColor = MaterialTheme.colorScheme.primary
+    val emptyCellColor = MaterialTheme.colorScheme.surfaceVariant
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundDark)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         AppTopBar(
             title = stringResource(R.string.analytics_screen_title),
@@ -60,7 +64,7 @@ fun AnalyticsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(SurfaceDark)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -70,14 +74,14 @@ fun AnalyticsScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) PrimaryGold else Color.Transparent)
+                                .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent)
                                 .clickable { viewModel.setRange(range) }
                                 .padding(vertical = 8.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = range.label,
-                                color = if (isSelected) BackgroundDark else TextSecondary,
+                                color = if (isSelected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 fontSize = 12.sp
                             )
@@ -97,19 +101,19 @@ fun AnalyticsScreen(
                         Column {
                             Text(
                                 text = stringResource(R.string.analytics_chart_consistency),
-                                color = TextPrimary,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
                             Text(
                                 text = "Daily discipline score • Range: ${uiState.selectedRange.label}",
-                                color = TextSecondary,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 11.sp
                             )
                         }
                         Text(
-                            text = "${((summary?.habitConsistencyRate ?: 0.85f) * 100).toInt()}% Avg",
-                            color = PrimaryGold,
+                            text = "${((summary?.habitConsistencyRate ?: 0f) * 100).toInt()}% Avg",
+                            color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
@@ -132,24 +136,26 @@ fun AnalyticsScreen(
 
                             // Draw subtle grid line at 50%
                             drawLine(
-                                color = Color(0xFF26262B),
+                                color = outlineColor,
                                 start = Offset(0f, totalHeight * 0.5f),
                                 end = Offset(totalWidth, totalHeight * 0.5f),
                                 strokeWidth = 1.dp.toPx()
                             )
 
                             dataPoints.forEachIndexed { index, pair ->
-                                val score = pair.second.coerceIn(0.1f, 1.0f)
+                                val score = pair.second.coerceIn(0.0f, 1.0f)
                                 val barHeight = totalHeight * score
                                 val left = index * (barWidth + spacing)
                                 val top = totalHeight - barHeight
 
-                                drawRoundRect(
-                                    color = PrimaryGold,
-                                    topLeft = Offset(left, top),
-                                    size = Size(barWidth, barHeight),
-                                    cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
-                                )
+                                if (barHeight > 0f) {
+                                    drawRoundRect(
+                                        color = primaryGoldColor,
+                                        topLeft = Offset(left, top),
+                                        size = Size(barWidth, barHeight),
+                                        cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                                    )
+                                }
                             }
                         }
                     }
@@ -164,12 +170,12 @@ fun AnalyticsScreen(
                         val formatter = DateTimeFormatter.ofPattern("MMM d")
                         Text(
                             text = firstDate?.format(formatter) ?: "",
-                            color = TextSecondary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 10.sp
                         )
                         Text(
                             text = lastDate?.format(formatter) ?: "Today",
-                            color = TextSecondary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 10.sp
                         )
                     }
@@ -185,12 +191,12 @@ fun AnalyticsScreen(
                     ) {
                         StatTile(
                             title = stringResource(R.string.analytics_metric_habit_rate),
-                            value = "${((summary?.habitConsistencyRate ?: 0.85f) * 100).toInt()}%",
+                            value = "${((summary?.habitConsistencyRate ?: 0f) * 100).toInt()}%",
                             modifier = Modifier.weight(1f)
                         )
                         StatTile(
                             title = stringResource(R.string.analytics_metric_focus_time),
-                            value = "${String.format("%.1f", summary?.totalFocusHours ?: 3.5f)}h",
+                            value = "${String.format("%.1f", summary?.totalFocusHours ?: 0f)}h",
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -200,12 +206,12 @@ fun AnalyticsScreen(
                     ) {
                         StatTile(
                             title = stringResource(R.string.analytics_metric_goal_progress),
-                            value = "${((summary?.goalCompletionRate ?: 0.70f) * 100).toInt()}%",
+                            value = "${((summary?.goalCompletionRate ?: 0f) * 100).toInt()}%",
                             modifier = Modifier.weight(1f)
                         )
                         StatTile(
                             title = stringResource(R.string.analytics_metric_total_xp),
-                            value = "${summary?.totalXpEarned ?: 850} XP",
+                            value = "${summary?.totalXpEarned ?: 0} XP",
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -217,13 +223,13 @@ fun AnalyticsScreen(
                 IronCard {
                     Text(
                         text = stringResource(R.string.analytics_heatmap_title),
-                        color = TextPrimary,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp
                     )
                     Text(
                         text = stringResource(R.string.analytics_heatmap_desc),
-                        color = TextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp
                     )
 
@@ -239,11 +245,11 @@ fun AnalyticsScreen(
                             ) {
                                 week.forEach { (_, intensity) ->
                                     val cellColor = when (intensity) {
-                                        4 -> PrimaryGold
-                                        3 -> PrimaryGold.copy(alpha = 0.75f)
-                                        2 -> PrimaryGold.copy(alpha = 0.50f)
-                                        1 -> PrimaryGold.copy(alpha = 0.25f)
-                                        else -> Color(0xFF222228)
+                                        4 -> primaryGoldColor
+                                        3 -> primaryGoldColor.copy(alpha = 0.75f)
+                                        2 -> primaryGoldColor.copy(alpha = 0.50f)
+                                        1 -> primaryGoldColor.copy(alpha = 0.25f)
+                                        else -> emptyCellColor
                                     }
                                     Box(
                                         modifier = Modifier
@@ -251,7 +257,7 @@ fun AnalyticsScreen(
                                             .aspectRatio(1f)
                                             .clip(RoundedCornerShape(4.dp))
                                             .background(cellColor)
-                                            .border(1.dp, Color(0xFF2A2B32), RoundedCornerShape(4.dp))
+                                            .border(1.dp, outlineColor, RoundedCornerShape(4.dp))
                                     )
                                 }
                             }
@@ -266,21 +272,21 @@ fun AnalyticsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF18181D))
-                        .border(1.dp, Color(0xFF26262C), RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+                        .border(1.dp, outlineColor, RoundedCornerShape(8.dp))
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         imageVector = Icons.Default.Shield,
                         contentDescription = null,
-                        tint = PrimaryGold,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(R.string.analytics_privacy_note),
-                        color = TextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 10.sp,
                         lineHeight = 14.sp
                     )

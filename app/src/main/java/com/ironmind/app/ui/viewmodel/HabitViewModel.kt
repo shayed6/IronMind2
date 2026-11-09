@@ -55,11 +55,6 @@ class HabitViewModel @Inject constructor(
                     _uiState.update { it.copy(isLoading = false, errorMessage = error.message) }
                 }
                 .collect { habitsList ->
-                    if (habitsList.isEmpty()) {
-                        // Seed default foundation habits on first run if empty
-                        seedDefaultHabitsIfEmpty()
-                    }
-
                     // Build UI models for each habit
                     val uiModels = habitsList.map { habit ->
                         val logs = habitRepository.getLogsForHabit(habit.id).first()
@@ -84,16 +79,6 @@ class HabitViewModel @Inject constructor(
                     }
                 }
         }
-    }
-
-    private suspend fun seedDefaultHabitsIfEmpty() {
-        val defaults = listOf(
-            HabitEntity(name = "Morning Mindfulness", icon = "lotus", type = HabitType.GOOD, graceDaysAllowed = 1),
-            HabitEntity(name = "Cold Shower / Willpower", icon = "water", type = HabitType.GOOD, graceDaysAllowed = 1),
-            HabitEntity(name = "Read 10 Pages", icon = "book", type = HabitType.GOOD, graceDaysAllowed = 0),
-            HabitEntity(name = "Deep Focus (No Distractions)", icon = "brain", type = HabitType.GOOD, graceDaysAllowed = 1)
-        )
-        defaults.forEach { habitRepository.createHabit(it) }
     }
 
     fun selectTab(tab: HabitTab) {

@@ -21,12 +21,12 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 data class ProfileUiState(
-    val xp: Int = 850,
-    val level: Int = 6,
-    val xpInLevel: Int = 50,
-    val xpThreshold: Int = 350,
-    val progressRatio: Float = 0.65f,
-    val currentTier: LevelTier = LevelBadgeRules.getTierForLevel(6),
+    val xp: Int = 0,
+    val level: Int = 1,
+    val xpInLevel: Int = 0,
+    val xpThreshold: Int = 100,
+    val progressRatio: Float = 0f,
+    val currentTier: LevelTier = LevelBadgeRules.getTierForLevel(1),
     val celebrationTier: LevelTier? = null,
     val avatarUri: String? = null,
     val isBiometricLockEnabled: Boolean = false,
@@ -35,6 +35,7 @@ data class ProfileUiState(
     val autoLockTimeout: String = "IMMEDIATE", // IMMEDIATE, 1MIN, 5MIN
     val selectedLanguage: String = "en",
     val fontSize: String = "NORMAL", // NORMAL, LARGE
+    val appTheme: String = "DARK", // DARK, LIGHT, SYSTEM
     val isDeleteDataInProgress: Boolean = false,
     val dataWipedSuccessfully: Boolean = false
 )
@@ -43,7 +44,8 @@ data class ProfileUiState(
 class ProfileViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val userStatsDao: UserStatsDao,
-    private val appDatabase: AppDatabase
+    private val appDatabase: AppDatabase,
+    private val userPreferencesDataStore: com.ironmind.app.data.local.datastore.UserPreferencesDataStore
 ) : ViewModel() {
 
     private val prefs: SharedPreferences =
@@ -55,6 +57,15 @@ class ProfileViewModel @Inject constructor(
     init {
         loadPreferences()
         observeUserStats()
+        observeAppTheme()
+    }
+
+    private fun observeAppTheme() {
+        viewModelScope.launch {
+            userPreferencesDataStore.appTheme.collect { theme ->
+                _uiState.update { it.copy(appTheme = theme) }
+            }
+        }
     }
 
     private fun loadPreferences() {
@@ -87,7 +98,7 @@ class ProfileViewModel @Inject constructor(
     private fun observeUserStats() {
         viewModelScope.launch {
             userStatsDao.getUserStats().collect { stats ->
-                val xp = stats?.xp ?: 850
+                val xp = stats?.xp ?: 0
                 val level = stats?.level ?: XpRules.calculateLevel(xp)
                 val (currentXpInLevel, maxLevelXp) = XpRules.getLevelProgress(xp)
                 val ratio = XpRules.getProgressRatio(xp)
@@ -162,6 +173,13 @@ class ProfileViewModel @Inject constructor(
         _uiState.update { it.copy(fontSize = size) }
     }
 
+    fun setAppTheme(theme: String) {
+        viewModelScope.launch {
+            userPreferencesDataStore.setAppTheme(theme)
+            _uiState.update { it.copy(appTheme = theme) }
+        }
+    }
+
     fun wipeAllLocalData() {
         viewModelScope.launch {
             _uiState.update { it.copy(isDeleteDataInProgress = true) }
@@ -170,9 +188,9 @@ class ProfileViewModel @Inject constructor(
                     // Purge every local database table
                     appDatabase.clearAllTables()
 
-                    // Reset SharedPreferences
+                    // Reset SharedPreferences and DataStore
                     prefs.edit().clear().apply()
-                    context.getSharedPreferences("iron_mind_prefs", Context.MODE_PRIVATE).edit().clear().apply()
+                    userPreferencesDataStore.clearPreferences()
 
                     // Re-seed clean guest user stats
                     userStatsDao.upsertUserStats(UserStatsEntity(id = "guest_stats", xp = 0, level = 1))

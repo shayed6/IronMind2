@@ -89,16 +89,17 @@ class MainActivity : AppCompatActivity() {
         com.ironmind.app.util.IronAdManager.requestConsentAndInit(this)
 
         setContent {
-            IronMindTheme {
+            val appTheme by userPreferencesDataStore.appTheme.collectAsState(initial = "DARK")
+            IronMindTheme(appThemeSetting = appTheme) {
                 Surface(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(BackgroundDark),
-                    color = BackgroundDark
+                        .background(MaterialTheme.colorScheme.background),
+                    color = MaterialTheme.colorScheme.background
                 ) {
                     val rootNavController = rememberNavController()
                     val isOnboardingCompleted by userPreferencesDataStore.isOnboardingCompleted
-                        .collectAsState(initial = false)
+                        .collectAsState(initial = null)
                     val coroutineScope = rememberCoroutineScope()
 
                     // Runtime Notification Permission on Android 13+ (API 33+) with safe fallback on Android 8-12

@@ -11,8 +11,14 @@
 
     <!-- Home Dashboard -->
     <string name="home_greeting">হ্যালো, কমরেড!</string>
+    <string name="home_greeting_morning">শুভ সকাল, কমরেড</string>
+    <string name="home_greeting_afternoon">শুভ অপরাহ্ন, কমরেড</string>
+    <string name="home_greeting_evening">শুভ সন্ধ্যা, কমরেড</string>
+    <string name="home_title_today">আজ</string>
+    <string name="home_future_day_hint">ভবিষ্যতের দিনগুলো শুধুমাত্র দেখার জন্য</string>
+    <string name="home_selected_day_habits">%1$s-এর অভ্যাসসমূহ</string>
     <string name="home_daily_line">আজকের দিনটি একটি নতুন পাতা। দৃঢ় সংকল্পের সাথে আপনার সাফল্য গড়ে তুলুন।</string>
-    <string name="home_todays_progress">আজকের অগ্রগতি</string>
+    <string name="home_todays_progress">দিনের অগ্রগতি</string>
     <string name="home_item_daily_habits">দৈনিক অভ্যাসসমূহ</string>
     <string name="home_item_focus_time">মনোযোগপূর্ণ কাজের সময়</string>
     <string name="home_item_self_control">আত্মনিয়ন্ত্রণ পর্যালোচনা</string>
@@ -32,6 +38,9 @@
     <string name="action_learning">শেখা ও জ্ঞান</string>
 
     <!-- Self-Control Tracker (STEP 4) -->
+    <string name="self_control_empty_title">কোনো সক্রিয় সংকল্প নেই</string>
+    <string name="self_control_empty_desc">আপনার আত্মসংযমের নিয়ন্ত্রণ নিন। আজই আত্মশৃঙ্খলার নতুন যাত্রা শুরু করুন।</string>
+    <string name="self_control_btn_start_commitment">নতুন সংকল্প শুরু করুন</string>
     <string name="self_control_days_clean">%1$d দিন</string>
     <string name="self_control_hours_mins">%1$dঘণ্টা %2$dমিনিট</string>
     <string name="self_control_next_milestone">পরবর্তী মাইলফলক: %1$d দিন</string>
@@ -339,7 +348,10 @@
     <string name="settings_language_en">English (ইংরেজি)</string>
     <string name="settings_language_bn">বাংলা (Bengali)</string>
     <string name="settings_theme_label">থিম</string>
-    <string name="settings_theme_dark">আইরন ডার্ক (ডিফল্ট)</string>
+    <string name="settings_theme_dark">ডার্ক (কালো)</string>
+    <string name="settings_theme_light">লাইট (সাদা)</string>
+    <string name="settings_theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="settings_theme_dialog_title">থিম নির্বাচন করুন</string>
     <string name="settings_accessibility_label">অভিগম্যতা</string>
     <string name="settings_font_size">ফন্ট সাইজ</string>
     <string name="settings_font_normal">সাধারণ</string>

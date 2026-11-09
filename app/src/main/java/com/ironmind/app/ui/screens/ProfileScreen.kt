@@ -73,14 +73,14 @@ fun ProfileScreen(
     }
 
     Scaffold(
-        containerColor = BackgroundDark,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.profile_title),
                 canNavigateBack = false,
                 actions = {
                     IconButton(onClick = onNavigateToSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings", tint = PrimaryGold)
+                        Icon(Icons.Default.Settings, contentDescription = "Settings", tint = MaterialTheme.colorScheme.primary)
                     }
                 }
             )
@@ -111,8 +111,8 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .size(68.dp)
                                 .clip(CircleShape)
-                                .background(SurfaceDark)
-                                .border(2.dp, PrimaryGold, CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape)
                                 .clickable { showAvatarOptions = true },
                             contentAlignment = Alignment.Center
                         ) {
@@ -120,7 +120,7 @@ fun ProfileScreen(
                                 text = "IM",
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Black,
-                                    color = PrimaryGold,
+                                    color = MaterialTheme.colorScheme.primary,
                                     letterSpacing = 1.sp
                                 )
                             )
@@ -155,14 +155,14 @@ fun ProfileScreen(
                         text = stringResource(R.string.profile_title),
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.Black,
-                            color = TextWhite
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     )
 
                     Text(
                         text = "${stringResource(R.string.challenges_level_label)} ${uiState.level} • ${if (isBangla) uiState.currentTier.nameBn else uiState.currentTier.nameEn}",
                         style = MaterialTheme.typography.titleSmall.copy(
-                            color = PrimaryGold,
+                            color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold
                         )
                     )
@@ -258,7 +258,7 @@ fun ProfileScreen(
                                     modifier = Modifier
                                         .size(34.dp)
                                         .background(
-                                            if (item.isPrimary) PrimaryGold.copy(alpha = 0.15f) else SurfaceDark,
+                                            if (item.isPrimary) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant,
                                             RoundedCornerShape(8.dp)
                                         ),
                                     contentAlignment = Alignment.Center
@@ -266,14 +266,14 @@ fun ProfileScreen(
                                     Icon(
                                         imageVector = item.icon,
                                         contentDescription = null,
-                                        tint = if (item.isPrimary) PrimaryGold else TextMuted,
+                                        tint = if (item.isPrimary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
                                 Text(
                                     text = stringResource(item.titleRes),
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = TextWhite,
+                                        color = MaterialTheme.colorScheme.onSurface,
                                         fontWeight = if (item.isPrimary) FontWeight.Bold else FontWeight.Medium
                                     )
                                 )
@@ -285,13 +285,13 @@ fun ProfileScreen(
                                 if (item.badgeTextRes != null) {
                                     Box(
                                         modifier = Modifier
-                                            .background(PrimaryGold.copy(alpha = 0.15f), RoundedCornerShape(100.dp))
-                                            .border(1.dp, PrimaryGold.copy(alpha = 0.4f), RoundedCornerShape(100.dp))
+                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f), RoundedCornerShape(100.dp))
+                                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), RoundedCornerShape(100.dp))
                                             .padding(horizontal = 8.dp, vertical = 2.dp)
                                     ) {
                                         Text(
                                             text = stringResource(item.badgeTextRes),
-                                            color = PrimaryGold,
+                                            color = MaterialTheme.colorScheme.primary,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -300,7 +300,7 @@ fun ProfileScreen(
                                 Icon(
                                     imageVector = Icons.Default.ChevronRight,
                                     contentDescription = null,
-                                    tint = TextMuted,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -308,7 +308,7 @@ fun ProfileScreen(
 
                         if (index < menuItems.size - 1) {
                             Divider(
-                                color = BorderGoldMuted.copy(alpha = 0.35f),
+                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
                                 modifier = Modifier.padding(horizontal = 16.dp)
                             )
                         }
@@ -331,11 +331,11 @@ fun ProfileScreen(
     if (showAvatarOptions) {
         AlertDialog(
             onDismissRequest = { showAvatarOptions = false },
-            containerColor = SurfaceDark,
+            containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
                     text = stringResource(R.string.profile_avatar_change),
-                    color = PrimaryGold,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
             },
@@ -346,27 +346,27 @@ fun ProfileScreen(
                             showAvatarOptions = false
                             imagePicker.launch("image/*")
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryGold),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(R.string.profile_pick_gallery), color = BackgroundDark, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.profile_pick_gallery), color = Color.Black, fontWeight = FontWeight.Bold)
                     }
                     OutlinedButton(
                         onClick = {
                             showAvatarOptions = false
                             viewModel.setAvatarUri(null)
                         },
-                        border = androidx.compose.foundation.BorderStroke(1.dp, BorderGoldMuted),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(R.string.profile_avatar_reset), color = TextWhite)
+                        Text(stringResource(R.string.profile_avatar_reset), color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             },
             confirmButton = {},
             dismissButton = {
                 TextButton(onClick = { showAvatarOptions = false }) {
-                    Text(stringResource(R.string.btn_cancel), color = TextMuted)
+                    Text(stringResource(R.string.btn_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         )
@@ -376,7 +376,7 @@ fun ProfileScreen(
     uiState.celebrationTier?.let { tier ->
         Dialog(onDismissRequest = { viewModel.dismissCelebration() }) {
             Card(
-                colors = CardDefaults.cardColors(containerColor = BackgroundDark),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = CardDefaults.outlinedCardBorder().copy(
                     brush = androidx.compose.ui.graphics.SolidColor(tier.primaryColor.copy(alpha = 0.7f)),
                     width = 2.dp
@@ -404,7 +404,7 @@ fun ProfileScreen(
                     Text(
                         text = if (isBangla) tier.subtitleBn else tier.subtitleEn,
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            color = TextWhite,
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 22.sp
                         )
                     )
@@ -423,18 +423,18 @@ fun ProfileScreen(
     if (showAboutDialog) {
         AlertDialog(
             onDismissRequest = { showAboutDialog = false },
-            containerColor = SurfaceDark,
+            containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
                     text = stringResource(R.string.settings_about_title),
-                    color = PrimaryGold,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Text(
                     text = stringResource(R.string.settings_about_body),
-                    color = TextWhite,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 13.sp,
                     lineHeight = 20.sp
                 )
@@ -442,9 +442,9 @@ fun ProfileScreen(
             confirmButton = {
                 Button(
                     onClick = { showAboutDialog = false },
-                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryGold)
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
-                    Text(stringResource(R.string.common_close), color = BackgroundDark, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_close), color = Color.Black, fontWeight = FontWeight.Bold)
                 }
             }
         )

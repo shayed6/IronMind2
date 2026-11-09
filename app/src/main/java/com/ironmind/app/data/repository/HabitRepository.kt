@@ -19,6 +19,7 @@ interface HabitRepository {
     suspend fun deleteHabit(habit: HabitEntity)
 
     fun getLogsForDate(date: LocalDate): Flow<List<HabitLogEntity>>
+    fun getLogsForDateRange(startDate: LocalDate, endDate: LocalDate): Flow<List<HabitLogEntity>>
     fun getLogsForHabit(habitId: Long): Flow<List<HabitLogEntity>>
     suspend fun logHabit(log: HabitLogEntity): Long
     fun getHabitWithLogs(habitId: Long): Flow<HabitWithLogs?>
@@ -46,6 +47,9 @@ class HabitRepositoryImpl @Inject constructor(
 
     override fun getLogsForDate(date: LocalDate): Flow<List<HabitLogEntity>> =
         habitDao.getHabitLogsForDate(date)
+
+    override fun getLogsForDateRange(startDate: LocalDate, endDate: LocalDate): Flow<List<HabitLogEntity>> =
+        habitDao.getLogsForDateRange(startDate, endDate)
 
     override fun getLogsForHabit(habitId: Long): Flow<List<HabitLogEntity>> =
         habitDao.getLogsForHabit(habitId)

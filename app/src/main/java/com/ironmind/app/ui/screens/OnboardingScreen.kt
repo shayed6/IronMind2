@@ -93,6 +93,7 @@ fun OnboardingScreen(
                     .navigationBarsPadding()
                     .padding(20.dp)
             ) {
+                var isSaving by remember { mutableStateOf(false) }
                 if (currentPage < 2) {
                     GoldButton(
                         text = stringResource(R.string.btn_next),
@@ -101,9 +102,12 @@ fun OnboardingScreen(
                 } else {
                     GoldButton(
                         text = stringResource(R.string.btn_get_started),
-                        enabled = isConfirmedLocalOnly,
+                        enabled = isConfirmedLocalOnly && !isSaving,
                         onClick = {
-                            onCompleteOnboarding(selectedGoals.toSet())
+                            if (!isSaving) {
+                                isSaving = true
+                                onCompleteOnboarding(selectedGoals.toSet())
+                            }
                         }
                     )
                 }

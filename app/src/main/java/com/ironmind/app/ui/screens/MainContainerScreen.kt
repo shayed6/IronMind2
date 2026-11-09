@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -51,62 +52,108 @@ fun MainContainerScreen(
     // Hide bottom bar when inside a sub-screen like habits or quick action detail
     val isBottomBarVisible = currentRoute in Screen.bottomNavItems.map { it.route }
 
+    val isDark = MaterialTheme.colorScheme.background != BgGradientStartLight
+    val primaryGold = MaterialTheme.colorScheme.primary
+
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(BackgroundDark),
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (isBottomBarVisible) {
-                NavigationBar(
-                    containerColor = SurfaceDark,
-                    tonalElevation = 8.dp,
-                    windowInsets = NavigationBarDefaults.windowInsets
-                ) {
-                    Screen.bottomNavItems.forEach { screen ->
-                        val isSelected = currentRoute == screen.route
-                        NavigationBarItem(
-                            selected = isSelected,
-                            onClick = {
-                                if (currentRoute != screen.route) {
-                                    navController.navigate(screen.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
-                                }
-                            },
-                            icon = {
-                                if (screen.icon != null) {
-                                    Icon(
-                                        imageVector = screen.icon,
-                                        contentDescription = stringResource(screen.titleRes)
-                                    )
-                                }
-                            },
-                            label = {
-                                Text(text = stringResource(screen.titleRes))
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = BackgroundDark,
-                                selectedTextColor = PrimaryGold,
-                                indicatorColor = PrimaryGold,
-                                unselectedIconColor = TextSecondary,
-                                unselectedTextColor = TextSecondary
-                            )
+                val navBarBg = if (isDark) {
+                    androidx.compose.ui.graphics.Brush.verticalGradient(listOf(GlassDarkFillTop, GlassDarkFillBottom))
+                } else {
+                    androidx.compose.ui.graphics.Brush.verticalGradient(listOf(GlassLightFillTop, GlassLightFillBottom))
+                }
+                val navBarBorder = if (isDark) {
+                    androidx.compose.ui.graphics.Brush.linearGradient(
+                        listOf(GlassDarkBorderStart, GlassDarkBorderEnd),
+                        start = androidx.compose.ui.geometry.Offset(0f, 0f),
+                        end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f)
+                    )
+                } else {
+                    androidx.compose.ui.graphics.Brush.linearGradient(
+                        listOf(GlassLightBorderStart, GlassLightBorderEnd),
+                        start = androidx.compose.ui.geometry.Offset(0f, 0f),
+                        end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f)
+                    )
+                }
+                val navBarShadow = if (isDark) GlassDarkShadow else GlassLightShadow
+
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .androidx.compose.ui.draw.shadow(
+                            elevation = 8.dp,
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                            spotColor = navBarShadow,
+                            ambientColor = navBarShadow
                         )
+                        .androidx.compose.ui.draw.clip(
+                            androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+                        )
+                        .background(navBarBg)
+                        .androidx.compose.foundation.border(
+                            width = 1.dp,
+                            brush = navBarBorder,
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+                        )
+                ) {
+                    NavigationBar(
+                        containerColor = Color.Transparent,
+                        tonalElevation = 0.dp,
+                        windowInsets = NavigationBarDefaults.windowInsets
+                    ) {
+                        Screen.bottomNavItems.forEach { screen ->
+                            val isSelected = currentRoute == screen.route
+                            NavigationBarItem(
+                                selected = isSelected,
+                                onClick = {
+                                    if (currentRoute != screen.route) {
+                                        navController.navigate(screen.route) {
+                                            popUpTo(navController.graph.findStartDestination().id) {
+                                                saveState = true
+                                            }
+                                            launchSingleTop = true
+                                            restoreState = true
+                                        }
+                                    }
+                                },
+                                icon = {
+                                    if (screen.icon != null) {
+                                        Icon(
+                                            imageVector = screen.icon,
+                                            contentDescription = stringResource(screen.titleRes)
+                                        )
+                                    }
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(screen.titleRes),
+                                        fontWeight = if (isSelected) androidx.compose.ui.text.font.FontWeight.Bold else androidx.compose.ui.text.font.FontWeight.Normal
+                                    )
+                                },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = Color(0xFF1A1A1A),
+                                    selectedTextColor = if (isDark) primaryGold else PrimaryGoldDark,
+                                    indicatorColor = PrimaryGold,
+                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            )
+                        }
                     }
                 }
             }
         }
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = Screen.Home.route,
-            modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
-        ) {
+        com.ironmind.app.ui.components.AppBackground {
+            NavHost(
+                navController = navController,
+                startDestination = Screen.Home.route,
+                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+            ) {
             // Core Bottom Navigation Tabs
             composable(Screen.Home.route) {
                 HomeScreen(
@@ -228,3 +275,5 @@ fun MainContainerScreen(
         }
     }
 }
+}
+
