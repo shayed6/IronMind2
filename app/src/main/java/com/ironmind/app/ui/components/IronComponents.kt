@@ -626,32 +626,55 @@ fun TagChip(
     val backgroundBrush = if (isSelected) {
         Brush.verticalGradient(
             colors = listOf(
-                primaryGold.copy(alpha = if (isDark) 0.3f else 0.2f),
-                primaryGold.copy(alpha = if (isDark) 0.15f else 0.08f)
+                PrimaryGold,
+                if (isDark) PrimaryGold.copy(alpha = 0.85f) else Color(0xFFE5A800)
             )
         )
     } else {
-        Brush.verticalGradient(
-            colors = listOf(
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+        if (isDark) {
+            Brush.verticalGradient(listOf(GlassDarkFillTop, GlassDarkFillBottom))
+        } else {
+            Brush.verticalGradient(listOf(GlassLightFillTop, GlassLightFillBottom))
+        }
+    }
+
+    val borderBrush = if (isSelected) {
+        Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.7f), Color.Transparent))
+    } else {
+        if (isDark) {
+            Brush.linearGradient(
+                listOf(GlassDarkBorderStart, GlassDarkBorderEnd),
+                start = androidx.compose.ui.geometry.Offset(0f, 0f),
+                end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
             )
-        )
+        } else {
+            Brush.linearGradient(
+                listOf(GlassLightBorderStart, GlassLightBorderEnd),
+                start = androidx.compose.ui.geometry.Offset(0f, 0f),
+                end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            )
+        }
+    }
+
+    val chipShadow = if (isSelected) {
+        PrimaryGold.copy(alpha = if (isDark) 0.25f else 0.20f)
+    } else {
+        if (isDark) GlassDarkShadow else GlassLightShadow
     }
 
     Box(
         modifier = modifier
+            .shadow(
+                elevation = if (isSelected) 3.dp else 1.5.dp,
+                shape = chipShape,
+                spotColor = chipShadow,
+                ambientColor = chipShadow
+            )
             .clip(chipShape)
             .background(backgroundBrush)
             .border(
                 width = 1.dp,
-                brush = Brush.verticalGradient(
-                    colors = if (isSelected) {
-                        listOf(primaryGold.copy(alpha = 0.8f), primaryGold.copy(alpha = 0.3f))
-                    } else {
-                        listOf(MaterialTheme.colorScheme.outlineVariant, Color.Transparent)
-                    }
-                ),
+                brush = borderBrush,
                 shape = chipShape
             )
             .then(
@@ -659,13 +682,13 @@ fun TagChip(
                     Modifier.clickable(onClick = onClick)
                 } else Modifier
             )
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 14.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall.copy(
-                color = if (isSelected) primaryGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (isSelected) Color(0xFF1A1A1A) else MaterialTheme.colorScheme.onSurface,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
             )
         )

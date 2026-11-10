@@ -149,6 +149,9 @@ dependencies {
   implementation(libs.play.services.ads)
   implementation(libs.user.messaging.platform)
 
+  // Approximate location for Faith prayer times (one-time fix)
+  implementation(libs.play.services.location)
+
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)

@@ -482,4 +482,141 @@
     <string name="home_btn_customize_actions">অ্যাকশন সাজান</string>
     <string name="actions_quick_header">কুইক অ্যাকশনসমূহ</string>
     <string name="actions_customize_btn">কাস্টমাইজ</string>
+
+    <!-- Track Your Religion Feature - বাংলা -->
+    <string name="faith_feature_title">আপনার ধর্মচর্চা</string>
+    <string name="faith_feature_subtitle">প্রতিদিনের প্রশান্তি ও শৃঙ্খলার জন্য প্রার্থনা ও উপাসনার সময়সূচি</string>
+    <string name="faith_picker_title">আপনার ধর্মাচরণ নির্বাচন করুন</string>
+    <string name="faith_picker_desc">আপনার জন্য উপযোগী প্রার্থনা বা ধ্যানের সময়সূচি নির্ধারণ করতে আপনার ঐতিহ্য বেছে নিন। আপনার পছন্দ আপনার ফোনেই সুরক্ষিত থাকে এবং যেকোনো সময় পরিবর্তন করা যায়।</string>
+    <string name="faith_skip_link">আপাতত এড়িয়ে যান</string>
+
+    <!-- Religions -->
+    <string name="religion_muslim">ইসলাম (মুসলিম)</string>
+    <string name="religion_muslim_desc">পাঁচ ওয়াক্ত নামাজ, তাহাজ্জুদ ও অন্যান্য সুন্নাহ সময়</string>
+    <string name="religion_hindu">সনাতন (হিন্দু)</string>
+    <string name="religion_hindu_desc">সন্ধ্যাবন্দনা, ব্রাহ্ম মুহূর্ত ও নিত্য উপাসনা</string>
+    <string name="religion_christian">খ্রিস্টান</string>
+    <string name="religion_christian_desc">দৈনিক প্রার্থনা ও সাপ্তাহিক রবিবার উপাসনা</string>
+    <string name="religion_buddhist">বৌদ্ধ</string>
+    <string name="religion_buddhist_desc">প্রভাতী ও সান্ধ্য বন্দনা, ধ্যান ও উপোসথ ব্রত</string>
+    <string name="religion_other">অন্যান্য / কাস্টম</string>
+    <string name="religion_other_desc">ব্যক্তিগত আত্মিক অনুধ্যান, সূর্যের ওপর ভিত্তি করে বা নির্দিষ্ট সময়</string>
+
+    <!-- Muslim Prayer Names -->
+    <string name="prayer_tahajjud">তাহাজ্জুদ</string>
+    <string name="prayer_tahajjud_desc">রাত্রির শেষ এক-তৃতীয়াংশ</string>
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_fajr_desc">ভোরের নামাজ</string>
+    <string name="prayer_sunrise">সূর্যোদয়</string>
+    <string name="prayer_sunrise_desc">ফজরের ওয়াক্ত শেষ</string>
+    <string name="prayer_dhuhr">যোহর</string>
+    <string name="prayer_dhuhr_desc">দুপুরের নামাজ</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_asr_desc">বিকেলের নামাজ</string>
+    <string name="prayer_maghrib">মাগরিব</string>
+    <string name="prayer_maghrib_desc">সূর্যাস্তের নামাজ</string>
+    <string name="prayer_isha">ইশা</string>
+    <string name="prayer_isha_desc">রাতের নামাজ</string>
+    <string name="prayer_sunset_label">সূর্যাস্ত</string>
+
+    <!-- Hindu Practice Names -->
+    <string name="practice_brahma_muhurta">ব্রাহ্ম মুহূর্ত</string>
+    <string name="practice_brahma_muhurta_desc">সূর্যোদয়ের পূর্বে ধ্যানের পবিত্র মুহূর্ত (৯৬–৪৮ মিনিট পূর্বে)</string>
+    <string name="practice_pratah_sandhya">প্রাতঃসন্ধ্যা</string>
+    <string name="practice_pratah_sandhya_desc">সূর্যোদয়কালীন বন্দনা ও উপাসনা</string>
+    <string name="practice_madhyahna_sandhya">মধ্যাহ্ন সন্ধ্যা</string>
+    <string name="practice_madhyahna_sandhya_desc">মধ্যাহ্নকালীন উপাসনা</string>
+    <string name="practice_sayam_sandhya">সায়ংসন্ধ্যা</string>
+    <string name="practice_sayam_sandhya_desc">সূর্যাস্তকালীন সান্ধ্য বন্দনা</string>
+
+    <!-- Christian Practice Names -->
+    <string name="practice_morning_prayer">প্রভাতী প্রার্থনা</string>
+    <string name="practice_morning_prayer_desc">ভোরের প্রার্থনা ও ধ্যান</string>
+    <string name="practice_terce">টার্স (সকাল ৯:০০)</string>
+    <string name="practice_terce_desc">পূর্বাহ্নের প্রার্থনা</string>
+    <string name="practice_sext">সেক্সট (দুপুর ১২:০০)</string>
+    <string name="practice_sext_desc">মধ্যাহ্নের প্রার্থনা</string>
+    <string name="practice_none">নান (বিকাল ৩:০০)</string>
+    <string name="practice_none_desc">অপরাহ্নের প্রার্থনা</string>
+    <string name="practice_evening_prayer">সন্ধ্যা প্রার্থনা</string>
+    <string name="practice_evening_prayer_desc">সূর্যাস্তের সময় ভেসপার্স</string>
+    <string name="practice_compline">কম্পলাইন (রাত ৯:০০)</string>
+    <string name="practice_compline_desc">ঘুমানোর পূর্বের নৈশ প্রার্থনা</string>
+    <string name="practice_sunday_service">রবিবার উপাসনা</string>
+    <string name="practice_sunday_service_desc">সাপ্তাহিক উপাসনা সভা</string>
+
+    <!-- Buddhist Practice Names -->
+    <string name="practice_buddhist_morning">প্রভাতী বন্দনা</string>
+    <string name="practice_buddhist_morning_desc">সূর্যোদয়ে সুত্ত পাঠ ও ভাবনা</string>
+    <string name="practice_buddhist_midday">মধ্যাহ্ন ভাবনা</string>
+    <string name="practice_buddhist_midday_desc">মধ্যাহ্নে মানসিক শান্তি ও ধ্যান</string>
+    <string name="practice_buddhist_evening">সান্ধ্য বন্দনা</string>
+    <string name="practice_buddhist_evening_desc">সূর্যাস্তে স্মৃতি ভাবনা ও ধ্যান</string>
+    <string name="practice_uposatha_title">উপোসথ তিথি</string>
+    <string name="practice_uposatha_desc">চন্দ্র তিথির ধর্মপালন দিবস (%1$s)</string>
+
+    <!-- Screen UI Labels -->
+    <string name="faith_today_progress">আজকের সম্পন্ন ধর্মাচরণ</string>
+    <string name="faith_next_label">পরবর্তী ওয়াক্ত/অনুশীলন</string>
+    <string name="faith_calculated_disclaimer">সময়সূচি হিসাব অনুযায়ী প্রদর্শিত। অনুগ্রহ করে স্থানীয় মসজিদ বা সূচির সাথে মিলিয়ে নিন।</string>
+    <string name="faith_change_religion">ধর্ম পরিবর্তন</string>
+    <string name="faith_change_location">স্থান পরিবর্তন</string>
+    <string name="faith_settings">হিসাবের পদ্ধতি ও সেটিংস</string>
+    <string name="faith_seven_day_consistency">গত ৭ দিনের ধারাবাহিকতা</string>
+    <string name="faith_consistency_percent">%1$d%% নিয়মিত</string>
+    <string name="faith_custom_add_item">+ নিজস্ব অনুশীলন যোগ করুন</string>
+    <string name="faith_dialog_location_title">স্থান নির্বাচন করুন</string>
+    <string name="faith_search_location_placeholder">জেলা বা শহরের নাম লিখুন…</string>
+    <string name="faith_manual_coordinates">অথবা অক্ষাংশ / দ্রাঘিমাংশ লিখুন</string>
+    <string name="faith_latitude_hint">অক্ষাংশ (যেমন: ২৩.৮১০৩)</string>
+    <string name="faith_longitude_hint">দ্রাঘিমাংশ (যেমন: ৯০.৪১২৫)</string>
+    <string name="faith_calc_method_title">ইসলামিক হিসাব পদ্ধতি</string>
+    <string name="faith_asr_school_title">আসরের ওয়াক্ত নির্ধারণ পদ্ধতি</string>
+    <string name="faith_asr_hanafi">হানাফি (ছায়ার দৈর্ঘ্য দ্বিগুণ)</string>
+    <string name="faith_asr_shafi">শাফেঈ / সাধারণ (ছায়ার দৈর্ঘ্য সমপরিমাণ)</string>
+    <string name="faith_method_karachi">ইসলামিক বিজ্ঞান বিশ্ববিদ্যালয়, করাচি</string>
+    <string name="faith_method_mwl">মুসলিম ওয়ার্ল্ড লিগ</string>
+    <string name="faith_method_makkah">উম্মুল কুরা, মক্কা</string>
+    <string name="faith_method_egypt">মিশরীয় সাধারণ জরিপ সংস্থা</string>
+    <string name="faith_method_isna">ইসনা (উত্তর আমেরিকা)</string>
+    <string name="faith_lock_screen_names">লক স্ক্রিনে অনুশীলনের নাম প্রদর্শন করুন</string>
+    <string name="faith_lock_screen_names_desc">গোপনীয়তার স্বার্থে বন্ধ রাখুন (নিরপেক্ষ "অনুস্মারক" দেখাবে)</string>
+
+    <!-- Custom Practice Dialog -->
+    <string name="faith_add_custom_title">নিজস্ব অনুশীলন যোগ করুন</string>
+    <string name="faith_custom_name_hint">অনুশীলনের নাম (যেমন: দৈনিক কৃতজ্ঞতা স্বীকার)</string>
+    <string name="faith_custom_time_mode">সময়ের ধরন</string>
+    <string name="faith_mode_fixed">নির্দিষ্ট ঘড়ির সময়</string>
+    <string name="faith_mode_sun">সূর্যভিত্তিক (আপেক্ষিক সময়)</string>
+    <string name="faith_custom_offset_mins">কত মিনিট আগে/পরে (যেমন: সূর্যোদয়ের ৩০ মিনিট আগে হলে -৩০)</string>
+    <string name="faith_custom_save">সংরক্ষণ করুন</string>
+
+    <!-- Notification Strings -->
+    <string name="faith_notification_channel_name">প্রার্থনা ও আধ্যাত্মিক অনুস্মারক</string>
+    <string name="faith_notification_channel_desc">দৈনিক অনুশীলনের শান্ত অনুস্মারক</string>
+    <string name="faith_notification_neutral_title">অনুস্মারক</string>
+    <string name="faith_notification_neutral_body">আপনার নির্ধারিত অনুশীলনের সময় হয়েছে</string>
+    <string name="faith_notification_body_named">%1$s-এর সময় হয়েছে</string>
+
+    <!-- Optional GPS Location Strings (Bangla) -->
+    <string name="faith_use_current_location">আমার বর্তমান অবস্থান ব্যবহার করুন</string>
+    <string name="faith_location_rationale_title">আনুমানিক অবস্থান</string>
+    <string name="faith_location_rationale_desc">IRON MIND আপনার ফোনে শুধুমাত্র প্রার্থনা ও সূর্যের সময় হিসাব করার জন্য একবারের মতো আপনার আনুমানিক অবস্থান ব্যবহার করে। এটি কখনই কাউকে পাঠানো হয় না।</string>
+    <string name="faith_location_rationale_continue">চালিয়ে যান</string>
+    <string name="faith_place_auto_detected_format">%1$s-এর নিকটে (স্বয়ংক্রিয়ভাবে সনাক্ত)</string>
+    <string name="faith_update_location">অবস্থান আপডেট করুন</string>
+    <string name="faith_travel_suggestion_title">অবস্থান পরিবর্তন সনাক্ত হয়েছে</string>
+    <string name="faith_travel_suggestion_desc">আপনার অবস্থান বা সময় অঞ্চল পরিবর্তিত হতে পারে। আপডেট করবেন?</string>
+    <string name="faith_travel_update">আপডেট</string>
+    <string name="faith_travel_dismiss">বাতিল</string>
+    <string name="faith_location_permission_denied">অবস্থানের অনুমতি দেওয়া হয়নি। আপনার নির্বাচিত স্থানটি বহাল রাখা হয়েছে।</string>
+    <string name="faith_location_permission_blocked">সিস্টেম সেটিংসে অবস্থানের অনুমতি বন্ধ রয়েছে। স্বয়ংক্রিয় সনাক্তকরণ ব্যবহার করতে অ্যাপ সেটিংসে অনুমতি চালু করুন।</string>
+    <string name="faith_open_settings">সেটিংস খুলুন</string>
+    <string name="faith_location_disabled">আপনার ডিভাইসে অবস্থান (Location) বন্ধ রয়েছে। অনুগ্রহ করে কুইক সেটিংসে এটি চালু করুন অথবা নিজে স্থান বেছে নিন।</string>
+    <string name="faith_location_timeout">১৫ সেকেন্ডের মধ্যে অবস্থানের সংকেত পাওয়া যায়নি। পূর্বের স্থানটি বহাল রাখা হয়েছে।</string>
+    <string name="faith_locating_progress">আনুমানিক অবস্থান সনাক্ত করা হচ্ছে…</string>
+    <string name="faith_location_updated">অবস্থান আপডেট করা হয়েছে: %1$s</string>
+    <string name="faith_never_use_gps_title">কখনোই জিপিএস ব্যবহার করবেন না</string>
+    <string name="faith_never_use_gps_desc">অবস্থান সনাক্তকরণ লুকায় এবং জিপিএস থেকে প্রাপ্ত অবস্থান মুছে ফেলে।</string>
 </resources>
+

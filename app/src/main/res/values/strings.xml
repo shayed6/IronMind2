@@ -482,4 +482,141 @@
     <string name="home_btn_customize_actions">Customize Actions</string>
     <string name="actions_quick_header">QUICK ACTIONS</string>
     <string name="actions_customize_btn">Customize</string>
+
+    <!-- Track Your Religion Feature -->
+    <string name="faith_feature_title">Track Your Religion</string>
+    <string name="faith_feature_subtitle">Faith &amp; prayer schedule for daily peace and discipline</string>
+    <string name="faith_picker_title">Choose Your Practice</string>
+    <string name="faith_picker_desc">Select your spiritual tradition to set up a personalized prayer or meditation schedule. Your choice is stored privately on your phone and can be changed anytime.</string>
+    <string name="faith_skip_link">Skip for now</string>
+
+    <!-- Religions -->
+    <string name="religion_muslim">Muslim</string>
+    <string name="religion_muslim_desc">Five daily prayers, Tahajjud, and sunnah times</string>
+    <string name="religion_hindu">Hindu</string>
+    <string name="religion_hindu_desc">Sandhya times, Brahma Muhurta, and daily devotion</string>
+    <string name="religion_christian">Christian</string>
+    <string name="religion_christian_desc">Daily prayer hours and weekly Sunday worship</string>
+    <string name="religion_buddhist">Buddhist</string>
+    <string name="religion_buddhist_desc">Morning and evening chanting, meditation, Uposatha</string>
+    <string name="religion_other">Other / Custom</string>
+    <string name="religion_other_desc">Personal spiritual reflections, custom sun/clock times</string>
+
+    <!-- Muslim Prayer Names -->
+    <string name="prayer_tahajjud">Tahajjud</string>
+    <string name="prayer_tahajjud_desc">Last third of the night</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_fajr_desc">Dawn prayer</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_sunrise_desc">End of Fajr time</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_dhuhr_desc">Midday prayer</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_asr_desc">Afternoon prayer</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_maghrib_desc">Sunset prayer</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_isha_desc">Night prayer</string>
+    <string name="prayer_sunset_label">Sunset</string>
+
+    <!-- Hindu Practice Names -->
+    <string name="practice_brahma_muhurta">Brahma Muhurta</string>
+    <string name="practice_brahma_muhurta_desc">Sacred pre-dawn meditation (96–48 min before sunrise)</string>
+    <string name="practice_pratah_sandhya">Pratah Sandhya</string>
+    <string name="practice_pratah_sandhya_desc">Morning prayer at sunrise</string>
+    <string name="practice_madhyahna_sandhya">Madhyahna Sandhya</string>
+    <string name="practice_madhyahna_sandhya_desc">Midday prayer at solar noon</string>
+    <string name="practice_sayam_sandhya">Sayam Sandhya</string>
+    <string name="practice_sayam_sandhya_desc">Evening prayer at sunset</string>
+
+    <!-- Christian Practice Names -->
+    <string name="practice_morning_prayer">Morning Prayer</string>
+    <string name="practice_morning_prayer_desc">Dawn contemplation</string>
+    <string name="practice_terce">Terce (9:00 AM)</string>
+    <string name="practice_terce_desc">Mid-morning prayer</string>
+    <string name="practice_sext">Sext (12:00 PM)</string>
+    <string name="practice_sext_desc">Midday reflection</string>
+    <string name="practice_none">None (3:00 PM)</string>
+    <string name="practice_none_desc">Afternoon prayer</string>
+    <string name="practice_evening_prayer">Evening Prayer</string>
+    <string name="practice_evening_prayer_desc">Vespers at sunset</string>
+    <string name="practice_compline">Compline (9:00 PM)</string>
+    <string name="practice_compline_desc">Night prayer before sleep</string>
+    <string name="practice_sunday_service">Sunday Service</string>
+    <string name="practice_sunday_service_desc">Weekly congregational service</string>
+
+    <!-- Buddhist Practice Names -->
+    <string name="practice_buddhist_morning">Morning Chanting</string>
+    <string name="practice_buddhist_morning_desc">Mindfulness &amp; meditation at sunrise</string>
+    <string name="practice_buddhist_midday">Midday Meditation</string>
+    <string name="practice_buddhist_midday_desc">Mindful pause at solar noon</string>
+    <string name="practice_buddhist_evening">Evening Chanting</string>
+    <string name="practice_buddhist_evening_desc">Reflective meditation at sunset</string>
+    <string name="practice_uposatha_title">Uposatha Observance</string>
+    <string name="practice_uposatha_desc">Lunar day of spiritual renewal (%1$s)</string>
+
+    <!-- Screen UI Labels -->
+    <string name="faith_today_progress">Today\'s Completed Practices</string>
+    <string name="faith_next_label">NEXT IN</string>
+    <string name="faith_calculated_disclaimer">Times are calculated. Please confirm with your local mosque or timetable.</string>
+    <string name="faith_change_religion">Change Religion</string>
+    <string name="faith_change_location">Change Location</string>
+    <string name="faith_settings">Calculation Settings</string>
+    <string name="faith_seven_day_consistency">7-Day Consistency</string>
+    <string name="faith_consistency_percent">%1$d%% consistent</string>
+    <string name="faith_custom_add_item">+ Add Custom Practice</string>
+    <string name="faith_dialog_location_title">Select Location</string>
+    <string name="faith_search_location_placeholder">Search district or city…</string>
+    <string name="faith_manual_coordinates">Or Enter Latitude / Longitude</string>
+    <string name="faith_latitude_hint">Latitude (e.g. 23.8103)</string>
+    <string name="faith_longitude_hint">Longitude (e.g. 90.4125)</string>
+    <string name="faith_calc_method_title">Islamic Calculation Method</string>
+    <string name="faith_asr_school_title">Asr Juristic Method</string>
+    <string name="faith_asr_hanafi">Hanafi (Shadow ratio 2)</string>
+    <string name="faith_asr_shafi">Shafi / Standard (Shadow ratio 1)</string>
+    <string name="faith_method_karachi">Univ. of Islamic Sciences, Karachi</string>
+    <string name="faith_method_mwl">Muslim World League</string>
+    <string name="faith_method_makkah">Umm al-Qura, Makkah</string>
+    <string name="faith_method_egypt">Egyptian General Authority</string>
+    <string name="faith_method_isna">ISNA (North America)</string>
+    <string name="faith_lock_screen_names">Show practice names on lock screen</string>
+    <string name="faith_lock_screen_names_desc">Keep off for privacy (shows neutral "Reminder")</string>
+
+    <!-- Custom Practice Dialog -->
+    <string name="faith_add_custom_title">Add Custom Practice</string>
+    <string name="faith_custom_name_hint">Practice name (e.g. Daily Gratitude)</string>
+    <string name="faith_custom_time_mode">Time Mode</string>
+    <string name="faith_mode_fixed">Clock Time</string>
+    <string name="faith_mode_sun">Sun-based (Relative)</string>
+    <string name="faith_custom_offset_mins">Offset minutes (e.g. -30 for 30m before)</string>
+    <string name="faith_custom_save">Save Practice</string>
+
+    <!-- Notification Strings -->
+    <string name="faith_notification_channel_name">Spiritual &amp; Prayer Reminders</string>
+    <string name="faith_notification_channel_desc">Gentle scheduled reminders for daily practices</string>
+    <string name="faith_notification_neutral_title">Reminder</string>
+    <string name="faith_notification_neutral_body">Time for your scheduled practice</string>
+    <string name="faith_notification_body_named">Time for %1$s</string>
+
+    <!-- Optional GPS Location Strings -->
+    <string name="faith_use_current_location">Use my current location</string>
+    <string name="faith_location_rationale_title">Approximate Location</string>
+    <string name="faith_location_rationale_desc">IRON MIND uses your approximate location once, only to calculate prayer and sun times on your phone. It is never sent to anyone.</string>
+    <string name="faith_location_rationale_continue">Continue</string>
+    <string name="faith_place_auto_detected_format">Near %1$s (auto-detected)</string>
+    <string name="faith_update_location">Update location</string>
+    <string name="faith_travel_suggestion_title">Location Change Detected</string>
+    <string name="faith_travel_suggestion_desc">Your location or time zone may have changed. Update?</string>
+    <string name="faith_travel_update">Update</string>
+    <string name="faith_travel_dismiss">Dismiss</string>
+    <string name="faith_location_permission_denied">Location permission denied. Keeping your selected place.</string>
+    <string name="faith_location_permission_blocked">Location permission is blocked in system settings. To use auto-detection, please enable it in App Settings.</string>
+    <string name="faith_open_settings">Open Settings</string>
+    <string name="faith_location_disabled">Location is turned off on your device. Please turn on Location in quick settings, or select a place manually.</string>
+    <string name="faith_location_timeout">Could not obtain location signal within 15 seconds. Keeping your previous place.</string>
+    <string name="faith_locating_progress">Detecting approximate location…</string>
+    <string name="faith_location_updated">Location updated to %1$s</string>
+    <string name="faith_never_use_gps_title">Never use GPS</string>
+    <string name="faith_never_use_gps_desc">Hides location detection and clears any GPS-derived coordinates.</string>
 </resources>
+

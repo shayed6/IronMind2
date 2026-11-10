@@ -38,6 +38,7 @@ val ALL_AVAILABLE_TOOLS = listOf(
     QuickActionDefinition("habits", R.string.action_habits, Icons.Default.CheckCircle),
     QuickActionDefinition("focus_timer", R.string.action_focus_timer, Icons.Default.Timer),
     QuickActionDefinition("nofap_tracker", R.string.self_control_tracker_title, Icons.Default.Shield),
+    QuickActionDefinition("faith", R.string.faith_feature_title, Icons.Default.SelfImprovement),
     QuickActionDefinition("challenges", R.string.action_challenges, Icons.Default.EmojiEvents),
     QuickActionDefinition("routine", R.string.action_routine, Icons.Default.FormatListBulleted),
     QuickActionDefinition("goals", R.string.action_goals, Icons.Default.Flag),

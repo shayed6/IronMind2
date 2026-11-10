@@ -46,6 +46,7 @@ data class ProfileMenuItem(
 fun ProfileScreen(
     viewModel: ProfileViewModel,
     onNavigateToActions: () -> Unit,
+    onNavigateToFaith: () -> Unit,
     onNavigateToRewards: () -> Unit,
     onNavigateToGoals: () -> Unit,
     onNavigateToSettings: () -> Unit,
@@ -220,6 +221,7 @@ fun ProfileScreen(
             // Menu List
             val menuItems = listOf(
                 ProfileMenuItem(R.string.profile_menu_actions, Icons.Default.Tune, onNavigateToActions, isPrimary = true),
+                ProfileMenuItem(R.string.faith_feature_title, Icons.Default.SelfImprovement, onNavigateToFaith, isPrimary = true),
                 ProfileMenuItem(R.string.profile_menu_rewards, Icons.Default.CardGiftcard, onNavigateToRewards, isPrimary = false, badgeTextRes = R.string.badge_coming_soon),
                 ProfileMenuItem(R.string.profile_menu_goals, Icons.Default.Flag, onNavigateToGoals, isPrimary = true),
                 ProfileMenuItem(R.string.profile_menu_settings, Icons.Default.Settings, onNavigateToSettings, isPrimary = true),

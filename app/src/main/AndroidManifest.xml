@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Optional one-time approximate location only for Faith prayer and sun times (No background, coarse only) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
 
     <!-- Reminders via WorkManager / Inexact AlarmManager -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

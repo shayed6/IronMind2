@@ -1,11 +1,17 @@
 package com.ironmind.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -29,6 +35,7 @@ import com.ironmind.app.ui.viewmodel.ChallengesViewModel
 import com.ironmind.app.ui.viewmodel.LearningViewModel
 import com.ironmind.app.ui.viewmodel.ProfileViewModel
 import com.ironmind.app.ui.viewmodel.ActionsViewModel
+import com.ironmind.app.ui.viewmodel.FaithViewModel
 
 @Composable
 fun MainContainerScreen(
@@ -43,7 +50,8 @@ fun MainContainerScreen(
     challengesViewModel: ChallengesViewModel = hiltViewModel(),
     learningViewModel: LearningViewModel = hiltViewModel(),
     profileViewModel: ProfileViewModel = hiltViewModel(),
-    actionsViewModel: ActionsViewModel = hiltViewModel()
+    actionsViewModel: ActionsViewModel = hiltViewModel(),
+    faithViewModel: FaithViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -81,23 +89,21 @@ fun MainContainerScreen(
                 }
                 val navBarShadow = if (isDark) GlassDarkShadow else GlassLightShadow
 
-                androidx.compose.foundation.layout.Box(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .androidx.compose.ui.draw.shadow(
+                        .shadow(
                             elevation = 8.dp,
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
                             spotColor = navBarShadow,
                             ambientColor = navBarShadow
                         )
-                        .androidx.compose.ui.draw.clip(
-                            androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-                        )
+                        .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                         .background(navBarBg)
-                        .androidx.compose.foundation.border(
+                        .border(
                             width = 1.dp,
                             brush = navBarBorder,
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+                            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
                         )
                 ) {
                     NavigationBar(
@@ -170,6 +176,7 @@ fun MainContainerScreen(
                 ProfileScreen(
                     viewModel = profileViewModel,
                     onNavigateToActions = { navController.navigate("actions") },
+                    onNavigateToFaith = { navController.navigate("faith") },
                     onNavigateToRewards = { navController.navigate("rewards") },
                     onNavigateToGoals = { navController.navigate("goals") },
                     onNavigateToSettings = { navController.navigate("settings") },
@@ -194,6 +201,12 @@ fun MainContainerScreen(
             }
 
             // Quick Action Destinations
+            composable("faith") {
+                FaithScreen(
+                    viewModel = faithViewModel,
+                    onNavigateBack = { navController.popBackStack() }
+                )
+            }
             composable("habits") {
                 HabitTrackerScreen(
                     viewModel = habitViewModel,

@@ -28,7 +28,7 @@ object DatabaseModule {
             AppDatabase::class.java,
             AppDatabase.DATABASE_NAME
         )
-        .fallbackToDestructiveMigration()
+        .addMigrations(com.ironmind.app.data.local.migration.MIGRATION_1_2)
         .build()
     }
 
@@ -75,4 +75,9 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideLessonProgressDao(database: AppDatabase): LessonProgressDao = database.lessonProgressDao()
+
+    @Provides
+    @Singleton
+    fun provideFaithDao(database: AppDatabase): FaithDao = database.faithDao()
 }
+
