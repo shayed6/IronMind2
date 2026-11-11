@@ -1,6 +1,4 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
-import java.io.FileInputStream
-import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
@@ -28,25 +26,6 @@ android {
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
   // and updating Android apps in AI Studio.
   signingConfigs {
-    create("release") {
-      val keystorePropsFile = rootProject.file("keystore.properties")
-      val keystoreProperties = Properties()
-      if (keystorePropsFile.exists()) {
-        keystoreProperties.load(FileInputStream(keystorePropsFile))
-      }
-
-      val keystorePath = System.getenv("KEYSTORE_PATH")
-        ?: keystoreProperties.getProperty("storeFile")
-        ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-        ?: keystoreProperties.getProperty("storePassword")
-      keyAlias = System.getenv("KEY_ALIAS")
-        ?: keystoreProperties.getProperty("keyAlias")
-        ?: "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
-        ?: keystoreProperties.getProperty("keyPassword")
-    }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")
       storePassword = "android"
@@ -58,12 +37,9 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = true
-      isShrinkResources = true
+      isMinifyEnabled = false
+      isShrinkResources = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("release")
     }
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in

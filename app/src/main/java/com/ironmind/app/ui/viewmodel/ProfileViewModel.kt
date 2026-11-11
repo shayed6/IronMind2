@@ -45,7 +45,8 @@ class ProfileViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val userStatsDao: UserStatsDao,
     private val appDatabase: AppDatabase,
-    private val userPreferencesDataStore: com.ironmind.app.data.local.datastore.UserPreferencesDataStore
+    private val userPreferencesDataStore: com.ironmind.app.data.local.datastore.UserPreferencesDataStore,
+    private val languagePreferenceManager: com.ironmind.app.data.local.datastore.LanguagePreferenceManager
 ) : ViewModel() {
 
     private val prefs: SharedPreferences =
@@ -58,6 +59,15 @@ class ProfileViewModel @Inject constructor(
         loadPreferences()
         observeUserStats()
         observeAppTheme()
+        observeLanguage()
+    }
+
+    private fun observeLanguage() {
+        viewModelScope.launch {
+            languagePreferenceManager.currentLanguageCode.collect { lang ->
+                _uiState.update { it.copy(selectedLanguage = lang) }
+            }
+        }
     }
 
     private fun observeAppTheme() {
@@ -162,10 +172,10 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun setLanguage(lang: String) {
-        prefs.edit().putString("pref_app_language", lang).apply()
-        _uiState.update { it.copy(selectedLanguage = lang) }
-        val appLocale = LocaleListCompat.forLanguageTags(lang)
-        AppCompatDelegate.setApplicationLocales(appLocale)
+        viewModelScope.launch {
+            languagePreferenceManager.setLanguage(lang)
+            _uiState.update { it.copy(selectedLanguage = lang) }
+        }
     }
 
     fun setFontSize(size: String) {

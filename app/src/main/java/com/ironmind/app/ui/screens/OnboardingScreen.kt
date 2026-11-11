@@ -29,7 +29,9 @@ import com.ironmind.app.ui.theme.*
 
 @Composable
 fun OnboardingScreen(
-    onCompleteOnboarding: (selectedGoals: Set<String>) -> Unit
+    onCompleteOnboarding: (selectedGoals: Set<String>) -> Unit,
+    onToggleLanguage: (() -> Unit)? = null,
+    currentLanguageCode: String = "en"
 ) {
     var currentPage by remember { mutableIntStateOf(0) }
     val totalPages = 3
@@ -74,14 +76,38 @@ fun OnboardingScreen(
                     }
                 }
 
-                // Skip button (visible on pages 0 and 1)
-                if (currentPage < 2) {
-                    TextButton(onClick = { currentPage = 2 }) {
-                        Text(
-                            text = stringResource(R.string.btn_skip),
-                            color = TextSecondary,
-                            style = MaterialTheme.typography.labelLarge
-                        )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    // Language Toggle Pill
+                    if (onToggleLanguage != null) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = SurfaceDark,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, BorderGoldMuted),
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onToggleLanguage() }
+                        ) {
+                            Text(
+                                text = if (currentLanguageCode == "bn") "English" else "বাংলা",
+                                color = PrimaryGold,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+
+                    // Skip button (visible on pages 0 and 1)
+                    if (currentPage < 2) {
+                        TextButton(onClick = { currentPage = 2 }) {
+                            Text(
+                                text = stringResource(R.string.btn_skip),
+                                color = TextSecondary,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        }
                     }
                 }
             }

@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -82,39 +83,54 @@ fun SettingsScreen(
                         Column {
                             Text(
                                 text = stringResource(R.string.settings_language_label),
-                                style = MaterialTheme.typography.titleSmall.copy(color = TextWhite, fontWeight = FontWeight.Bold)
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Bold
+                                )
                             )
                             Text(
                                 text = if (uiState.selectedLanguage == "bn") stringResource(R.string.settings_language_bn) else stringResource(R.string.settings_language_en),
-                                style = MaterialTheme.typography.bodySmall.copy(color = TextMuted)
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             )
                         }
 
                         Row(
                             modifier = Modifier
-                                .background(SurfaceDark, RoundedCornerShape(12.dp))
-                                .border(1.dp, BorderGoldMuted, RoundedCornerShape(12.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                                 .padding(2.dp)
                         ) {
-                            TextButton(
+                            Button(
                                 onClick = { viewModel.setLanguage("en") },
-                                colors = ButtonDefaults.textButtonColors(
-                                    containerColor = if (uiState.selectedLanguage == "en") PrimaryGold else Color.Transparent,
-                                    contentColor = if (uiState.selectedLanguage == "en") BackgroundDark else TextMuted
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (uiState.selectedLanguage == "en") MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (uiState.selectedLanguage == "en") MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                 ),
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("lang_en_button"),
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                                elevation = null
                             ) {
-                                Text("EN", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text("EN", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
-                            TextButton(
+                            Button(
                                 onClick = { viewModel.setLanguage("bn") },
-                                colors = ButtonDefaults.textButtonColors(
-                                    containerColor = if (uiState.selectedLanguage == "bn") PrimaryGold else Color.Transparent,
-                                    contentColor = if (uiState.selectedLanguage == "bn") BackgroundDark else TextMuted
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (uiState.selectedLanguage == "bn") MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (uiState.selectedLanguage == "bn") MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                 ),
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("lang_bn_button"),
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                                elevation = null
                             ) {
-                                Text("বাংলা", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text("বাংলা", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                         }
                     }

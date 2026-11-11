@@ -55,21 +55,24 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var userPreferencesDataStore: UserPreferencesDataStore
 
+    @Inject
+    lateinit var languagePreferenceManager: com.ironmind.app.data.local.datastore.LanguagePreferenceManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Per-app locale restoration
-        val currentLocales = AppCompatDelegate.getApplicationLocales()
-        if (currentLocales.isEmpty) {
-            val savedLang = getSharedPreferences("iron_mind_profile_prefs", MODE_PRIVATE)
-                .getString("pref_app_language", null)
-            if (savedLang != null) {
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(savedLang))
-            }
-        }
-
         // Android 16 & 15 enforced edge-to-edge
         enableEdgeToEdge()
+
+        // Sync and restore per-app language from DataStore
+        lifecycleScope.launch {
+            languagePreferenceManager.currentLanguageCode.collectLatest { code ->
+                val currentLocales = AppCompatDelegate.getApplicationLocales()
+                if (currentLocales.isEmpty || currentLocales[0]?.language != code) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))
+                }
+            }
+        }
 
         // Privacy Hook: FLAG_SECURE hides screen content from recent apps switcher and blocks screenshots
         lifecycleScope.launch {
@@ -90,13 +93,39 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             val appTheme by userPreferencesDataStore.appTheme.collectAsState(initial = "DARK")
-            IronMindTheme(appThemeSetting = appTheme) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background),
-                    color = MaterialTheme.colorScheme.background
-                ) {
+            val languageCode by languagePreferenceManager.currentLanguageCode.collectAsState(initial = "en")
+
+            val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+            val context = androidx.compose.ui.platform.LocalContext.current
+
+            val localizedContext = remember(languageCode) {
+                val locale = java.util.Locale(languageCode)
+                java.util.Locale.setDefault(locale)
+                val config = android.content.res.Configuration(configuration).apply {
+                    setLocale(locale)
+                    setLayoutDirection(locale)
+                }
+                context.createConfigurationContext(config)
+            }
+            val localizedConfig = remember(languageCode) {
+                android.content.res.Configuration(configuration).apply {
+                    val locale = java.util.Locale(languageCode)
+                    setLocale(locale)
+                    setLayoutDirection(locale)
+                }
+            }
+
+            CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalConfiguration provides localizedConfig,
+                androidx.compose.ui.platform.LocalContext provides localizedContext
+            ) {
+                IronMindTheme(appThemeSetting = appTheme) {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
                     val rootNavController = rememberNavController()
                     val isOnboardingCompleted by userPreferencesDataStore.isOnboardingCompleted
                         .collectAsState(initial = null)
@@ -223,6 +252,12 @@ class MainActivity : AppCompatActivity() {
                             // 2. Onboarding Screen (3 Pages + Mandatory Local Storage Checkbox)
                             composable(Screen.Onboarding.route) {
                                 OnboardingScreen(
+                                    currentLanguageCode = languageCode,
+                                    onToggleLanguage = {
+                                        coroutineScope.launch {
+                                            languagePreferenceManager.toggleLanguage(languageCode)
+                                        }
+                                    },
                                     onCompleteOnboarding = { selectedGoals ->
                                         coroutineScope.launch {
                                             userPreferencesDataStore.saveSelectedFocusAreas(selectedGoals)
@@ -253,6 +288,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
     }
 
     private fun promptBiometricAuthentication(onSuccess: () -> Unit) {

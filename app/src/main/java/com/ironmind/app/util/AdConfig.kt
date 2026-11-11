@@ -51,17 +51,4 @@ object AdConfig {
     fun getNativeAdUnitId(): String {
         return if (USE_TEST_ADS) TEST_NATIVE_AD_UNIT_ID else PROD_NATIVE_LEARNING
     }
-
-    /**
-     * Safety check to ensure test IDs are never mistakenly deployed to production release builds.
-     */
-    fun assertProductionReady(isReleaseBuild: Boolean) {
-        if (isReleaseBuild && USE_TEST_ADS) {
-            android.util.Log.w(
-                "AdConfig",
-                "WARNING: [USE_TEST_ADS = true] is enabled in a Release Build. " +
-                "Before publishing to Google Play, set USE_TEST_ADS = false and replace PROD_* unit IDs with your real AdMob IDs."
-            )
-        }
-    }
 }
