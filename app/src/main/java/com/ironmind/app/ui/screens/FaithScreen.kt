@@ -1,17 +1,14 @@
 package com.ironmind.app.ui.screens
 
 import android.Manifest
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,16 +32,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.app.ActivityCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.ironmind.app.R
+import com.ironmind.app.service.reminder.NotificationHelper
+import com.ironmind.app.service.security.findFragmentActivity
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.FaithUiState
@@ -83,6 +87,66 @@ fun FaithScreen(
     var showRationaleDialog by remember { mutableStateOf(false) }
     var showBlockedPermissionDialog by remember { mutableStateOf(false) }
 
+    // Notification permission flow when user enables a prayer reminder
+    var pendingReminderItem by remember { mutableStateOf<ScheduleItem?>(null) }
+    var showNotificationDeniedDialog by remember { mutableStateOf(false) }
+    var notificationsReady by remember {
+        mutableStateOf(
+            NotificationHelper.hasNotificationPermission(context) &&
+                NotificationHelper.areReminderChannelsEnabled(context)
+        )
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                val readyNow = NotificationHelper.hasNotificationPermission(context) &&
+                    NotificationHelper.areReminderChannelsEnabled(context)
+                if (readyNow && !notificationsReady) {
+                    viewModel.rescheduleActiveReminders()
+                }
+                notificationsReady = readyNow
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        notificationsReady = NotificationHelper.hasNotificationPermission(context) &&
+            NotificationHelper.areReminderChannelsEnabled(context)
+        val target = pendingReminderItem
+        pendingReminderItem = null
+        if (isGranted) {
+            if (target != null && !target.isReminderEnabled) {
+                viewModel.toggleReminder(target)
+            }
+            if (!NotificationHelper.areReminderChannelsEnabled(context)) {
+                showNotificationDeniedDialog = true
+            }
+        } else {
+            showNotificationDeniedDialog = true
+        }
+    }
+
+    val handleReminderToggle: (ScheduleItem) -> Unit = { item ->
+        if (item.isReminderEnabled) {
+            viewModel.toggleReminder(item)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !NotificationHelper.hasNotificationPermission(context)
+        ) {
+            pendingReminderItem = item
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            viewModel.toggleReminder(item)
+            if (!NotificationHelper.areReminderChannelsEnabled(context)) {
+                showNotificationDeniedDialog = true
+            }
+        }
+    }
+
     // Lifecycle-safe permission launcher for ACCESS_COARSE_LOCATION
     val coarsePermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -90,7 +154,7 @@ fun FaithScreen(
         if (isGranted) {
             viewModel.fetchCurrentLocation()
         } else {
-            val activity = context as? Activity
+            val activity = context.findFragmentActivity()
             val isPermanentlyBlocked = activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(
                 activity,
                 Manifest.permission.ACCESS_COARSE_LOCATION
@@ -256,8 +320,10 @@ fun FaithScreen(
                         uiState = uiState,
                         isBangla = isBangla,
                         is24Hour = is24Hour,
+                        notificationsReady = notificationsReady,
+                        onOpenNotificationSettings = { NotificationHelper.openAppNotificationSettings(context) },
                         onToggleDone = { item -> viewModel.toggleItemDone(item) },
-                        onToggleReminder = { item -> viewModel.toggleReminder(item) },
+                        onToggleReminder = handleReminderToggle,
                         onChangeLocation = { showLocationDialog = true },
                         onUpdateLocation = { triggerLocationFlow() },
                         onDismissTravel = { viewModel.dismissTravelSuggestion() },
@@ -431,7 +497,9 @@ fun FaithScreen(
                         )
                     )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -440,7 +508,10 @@ fun FaithScreen(
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
-                            )
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
                         )
                         Switch(
                             checked = uiState.neverUseGps,
@@ -452,7 +523,10 @@ fun FaithScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showGpsSettingsDialog = false }) {
+                TextButton(
+                    onClick = { showGpsSettingsDialog = false },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
                     Text(stringResource(R.string.common_close))
                 }
             }
@@ -482,7 +556,9 @@ fun FaithScreen(
                         )
                     )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -491,7 +567,10 @@ fun FaithScreen(
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
-                            )
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
                         )
                         Switch(
                             checked = uiState.showNamesOnLock,
@@ -503,8 +582,64 @@ fun FaithScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showPrivacyDialog = false }) {
+                TextButton(
+                    onClick = { showPrivacyDialog = false },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
                     Text(stringResource(R.string.common_close))
+                }
+            }
+        )
+    }
+
+    // 7. Notification Permission / Channel Blocked Dialog
+    if (showNotificationDeniedDialog) {
+        AlertDialog(
+            onDismissRequest = { showNotificationDeniedDialog = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.NotificationsOff,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(28.dp)
+                )
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.notification_permission_needed_title),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.notification_permission_needed_desc),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showNotificationDeniedDialog = false
+                        NotificationHelper.openAppNotificationSettings(context)
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                ) {
+                    Text(stringResource(R.string.notification_open_settings))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showNotificationDeniedDialog = false },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
+                    Text(stringResource(R.string.common_cancel))
                 }
             }
         )
@@ -630,13 +765,12 @@ private fun ReligionOptionCard(
     IronCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .testTag(testTag)
+            .testTag(testTag),
+        onClick = onClick,
+        contentPadding = PaddingValues(16.dp)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -687,11 +821,14 @@ private fun ReligionOptionCard(
 /**
  * 2. FAITH DASHBOARD
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FaithDashboardContent(
+internal fun FaithDashboardContent(
     uiState: FaithUiState,
     isBangla: Boolean,
     is24Hour: Boolean,
+    notificationsReady: Boolean,
+    onOpenNotificationSettings: () -> Unit,
     onToggleDone: (ScheduleItem) -> Unit,
     onToggleReminder: (ScheduleItem) -> Unit,
     onChangeLocation: () -> Unit,
@@ -699,29 +836,82 @@ private fun FaithDashboardContent(
     onDismissTravel: () -> Unit,
     onDismissMessage: () -> Unit
 ) {
-    Column(
+    val hasActiveFaithReminders = uiState.items.any { it.isReminderEnabled }
+
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .verticalScroll(rememberScrollState()),
+        contentAlignment = Alignment.TopCenter
     ) {
-        // Location & Timezone Banner Card
-        IronCard {
-            Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 680.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+        // Notification permission / channel warning if user enabled reminders while blocked
+        if (hasActiveFaithReminders && !notificationsReady) {
+            WarningNoticeCard {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.weight(1f)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.NotificationsOff,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.notification_permission_needed_title),
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.notification_permission_needed_desc),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    )
+                    OutlinedButton(
+                        onClick = onOpenNotificationSettings,
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.notification_open_settings))
+                    }
+                }
+            }
+        }
+
+        // Location & Timezone Banner Card (2-Row / FlowRow layout that never squeezes text)
+        IronCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("faith_location_card"),
+            contentPadding = PaddingValues(14.dp)
+        ) {
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val useCompactCustomize = maxWidth < 340.dp || LocalDensity.current.fontScale >= 1.25f
+
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    // Row 1: Place Icon + Place Name (weight 1f, ellipsis) + GPS button + Customize button
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(38.dp)
                                 .clip(CircleShape)
                                 .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
@@ -734,70 +924,117 @@ private fun FaithDashboardContent(
                             )
                         }
 
-                        Column {
-                            Text(
-                                text = uiState.placeName,
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                ),
-                                maxLines = 1
-                            )
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = uiState.timeZoneId,
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontSize = 11.sp
-                                    )
-                                )
-                                if (uiState.sunsetTimeText.isNotBlank()) {
-                                    Text(
-                                        text = "• ${stringResource(R.string.prayer_sunset_label)} ${formatTimeText(uiState.sunsetTimeText, isBangla)}",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontSize = 11.sp
-                                        )
-                                    )
-                                }
-                            }
-                        }
-                    }
+                        Text(
+                            text = uiState.placeName,
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("faith_place_name_text")
+                        )
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
                         if (!uiState.neverUseGps) {
                             IconButton(
                                 onClick = onUpdateLocation,
                                 modifier = Modifier
-                                    .size(36.dp)
+                                    .size(48.dp)
                                     .testTag("faith_update_location_btn")
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.MyLocation,
                                     contentDescription = stringResource(R.string.faith_update_location),
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
 
-                        TextButton(
-                            onClick = onChangeLocation,
-                            modifier = Modifier.height(36.dp)
+                        if (useCompactCustomize) {
+                            IconButton(
+                                onClick = onChangeLocation,
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .testTag("faith_customize_location_btn")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Tune,
+                                    contentDescription = stringResource(R.string.actions_customize_btn),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        } else {
+                            TextButton(
+                                onClick = onChangeLocation,
+                                modifier = Modifier
+                                    .widthIn(min = 48.dp)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("faith_customize_location_btn"),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.actions_customize_btn),
+                                    style = MaterialTheme.typography.labelMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.SemiBold
+                                    ),
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
+                        }
+                    }
+
+                    // Row 2: Timezone & Sunset as separate FlowRow chips (wrap as whole items, never letter-by-letter)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .widthIn(min = 0.dp)
+                                .clip(RoundedCornerShape(100.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+                                .padding(horizontal = 10.dp, vertical = 5.dp)
                         ) {
                             Text(
-                                text = stringResource(R.string.actions_customize_btn),
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontWeight = FontWeight.SemiBold
-                                )
+                                text = uiState.timeZoneId,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontSize = 11.sp
+                                ),
+                                modifier = Modifier.testTag("faith_timezone_chip_text")
                             )
+                        }
+
+                        if (uiState.sunsetTimeText.isNotBlank()) {
+                            Box(
+                                modifier = Modifier
+                                    .widthIn(min = 0.dp)
+                                    .clip(RoundedCornerShape(100.dp))
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                    .border(
+                                        1.dp,
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.30f),
+                                        RoundedCornerShape(100.dp)
+                                    )
+                                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                            ) {
+                                Text(
+                                    text = "${stringResource(R.string.prayer_sunset_label)} ${formatTimeText(uiState.sunsetTimeText, isBangla)}",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 11.sp
+                                    ),
+                                    modifier = Modifier.testTag("faith_sunset_chip_text")
+                                )
+                            }
                         }
                     }
                 }
@@ -872,13 +1109,13 @@ private fun FaithDashboardContent(
 
                     IconButton(
                         onClick = onDismissMessage,
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Dismiss",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                     }
                 }
@@ -887,11 +1124,12 @@ private fun FaithDashboardContent(
 
         // Travel Suggestion Banner (Optional gentle card)
         if (uiState.isPotentialTravelDetected && !uiState.neverUseGps) {
-            IronCard(hasGoldGlow = true) {
+            IronCard(
+                hasGoldGlow = true,
+                contentPadding = PaddingValues(14.dp)
+            ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Row(
@@ -909,7 +1147,8 @@ private fun FaithDashboardContent(
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
-                            )
+                            ),
+                            modifier = Modifier.weight(1f)
                         )
                     }
 
@@ -921,12 +1160,15 @@ private fun FaithDashboardContent(
                         )
                     )
 
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        TextButton(onClick = onDismissTravel) {
+                        TextButton(
+                            onClick = onDismissTravel,
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
                             Text(
                                 text = stringResource(R.string.faith_travel_dismiss),
                                 style = MaterialTheme.typography.labelMedium.copy(
@@ -934,9 +1176,9 @@ private fun FaithDashboardContent(
                                 )
                             )
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = onUpdateLocation,
+                            modifier = Modifier.heightIn(min = 48.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                         ) {
                             Text(stringResource(R.string.faith_travel_update))
@@ -954,12 +1196,12 @@ private fun FaithDashboardContent(
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
                     .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
-                    .padding(horizontal = 14.dp, vertical = 8.dp)
+                    .padding(horizontal = 14.dp, vertical = 10.dp)
             ) {
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -1027,148 +1269,195 @@ private fun FaithDashboardContent(
             val next = uiState.nextItem
             val nextName = if (isBangla) next.nameBnFallback else next.nameEnFallback
 
-            IronCard(hasGoldGlow = true) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(8.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary)
+            IronCard(
+                hasGoldGlow = true,
+                contentPadding = PaddingValues(16.dp)
+            ) {
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                    val stackNextBanner = maxWidth < 330.dp || LocalDensity.current.fontScale >= 1.35f
+
+                    val nextDetails: @Composable (Modifier) -> Unit = { mod ->
+                        Column(modifier = mod) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(8.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary)
+                                )
+                                Text(
+                                    text = stringResource(R.string.faith_next_label),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontSize = 11.sp,
+                                        letterSpacing = 1.sp
+                                    )
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = nextName,
+                                style = MaterialTheme.typography.titleLarge.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                             )
                             Text(
-                                text = stringResource(R.string.faith_next_label),
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontSize = 11.sp,
-                                    letterSpacing = 1.sp
+                                text = formatLocalTime(next.time, is24Hour, isBangla),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             )
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = nextName,
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        )
-                        Text(
-                            text = formatLocalTime(next.time, is24Hour, isBangla),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        )
                     }
 
-                    // Countdown pill
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(100.dp))
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(100.dp))
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = if (isBangla) uiState.nextItemCountdownText.toBanglaDigits() else uiState.nextItemCountdownText,
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.primary
+                    val countdownPill: @Composable () -> Unit = {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(100.dp))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+                                .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(100.dp))
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
+                        ) {
+                            Text(
+                                text = if (isBangla) uiState.nextItemCountdownText.toBanglaDigits() else uiState.nextItemCountdownText,
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    fontWeight = FontWeight.Black,
+                                    color = MaterialTheme.colorScheme.primary
+                                ),
+                                maxLines = 1,
+                                softWrap = false
                             )
-                        )
+                        }
+                    }
+
+                    if (stackNextBanner) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            nextDetails(Modifier.fillMaxWidth())
+                            countdownPill()
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            nextDetails(Modifier.weight(1f).padding(end = 12.dp))
+                            countdownPill()
+                        }
                     }
                 }
             }
         }
 
-        // Progress & 7-Day Consistency Row
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            // Today's Progress Card
-            IronCard(modifier = Modifier.weight(1f)) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+        // Progress & 7-Day Consistency Row (stacks vertically on narrow screens or large font scales)
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val fontScale = LocalDensity.current.fontScale
+            val stackSummaryCards = maxWidth < 330.dp || fontScale >= 1.35f
+            val indicatorSize = (64f * fontScale.coerceIn(1f, 1.45f)).dp
+
+            val todayProgressCard: @Composable (Modifier) -> Unit = { cardModifier ->
+                IronCard(
+                    modifier = cardModifier,
+                    contentPadding = PaddingValues(14.dp)
                 ) {
-                    ProgressRing(
-                        progress = uiState.todayProgressPercent,
-                        size = 64.dp,
-                        strokeWidth = 7.dp,
-                        progressColor = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        val countText = "${uiState.todayCompletedCount}/${uiState.todayTotalCount}"
+                        ProgressRing(
+                            progress = uiState.todayProgressPercent,
+                            size = indicatorSize,
+                            strokeWidth = 7.dp,
+                            progressColor = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            val countText = "${uiState.todayCompletedCount}/${uiState.todayTotalCount}"
+                            Text(
+                                text = if (isBangla) countText.toBanglaDigits() else countText,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            )
+                        }
+
                         Text(
-                            text = if (isBangla) countText.toBanglaDigits() else countText,
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                            text = stringResource(R.string.faith_today_progress),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                fontSize = 11.sp
                             )
                         )
                     }
-
-                    Text(
-                        text = stringResource(R.string.faith_today_progress),
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            fontSize = 11.sp
-                        )
-                    )
                 }
             }
 
-            // 7-Day Consistency Card
-            IronCard(modifier = Modifier.weight(1f)) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+            val consistencyCard: @Composable (Modifier) -> Unit = { cardModifier ->
+                IronCard(
+                    modifier = cardModifier,
+                    contentPadding = PaddingValues(14.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(64.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-                            .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), CircleShape),
-                        contentAlignment = Alignment.Center
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        val pctText = "${uiState.sevenDayConsistencyPercent}%"
+                        Box(
+                            modifier = Modifier
+                                .sizeIn(minWidth = indicatorSize, minHeight = indicatorSize)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), CircleShape)
+                                .padding(horizontal = 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val pctText = "${uiState.sevenDayConsistencyPercent}%"
+                            Text(
+                                text = if (isBangla) pctText.toBanglaDigits() else pctText,
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.Black,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            )
+                        }
+
                         Text(
-                            text = if (isBangla) pctText.toBanglaDigits() else pctText,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.primary
+                            text = stringResource(R.string.faith_seven_day_consistency),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                fontSize = 11.sp
                             )
                         )
                     }
+                }
+            }
 
-                    Text(
-                        text = stringResource(R.string.faith_seven_day_consistency),
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            fontSize = 11.sp
-                        )
-                    )
+            if (stackSummaryCards) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    todayProgressCard(Modifier.fillMaxWidth())
+                    consistencyCard(Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    todayProgressCard(Modifier.weight(1f))
+                    consistencyCard(Modifier.weight(1f))
                 }
             }
         }
@@ -1222,9 +1511,11 @@ private fun FaithDashboardContent(
         }
 
         Spacer(modifier = Modifier.height(24.dp))
+        }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScheduleItemRow(
     item: ScheduleItem,
@@ -1234,118 +1525,155 @@ private fun ScheduleItemRow(
     onToggleReminder: () -> Unit
 ) {
     val name = if (isBangla) item.nameBnFallback else item.nameEnFallback
+    val formattedTime = formatLocalTime(item.time, is24Hour, isBangla)
 
-    IronCard(hasGoldGlow = item.isNext) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            // Checkmark button (interactive, minimum 48dp target)
-            IconButton(
-                onClick = onToggleDone,
-                modifier = Modifier
-                    .size(48.dp)
-                    .testTag("toggle_item_${item.id}")
-            ) {
-                if (item.isDone) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Marked Done",
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(26.dp)
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .border(1.5.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f), CircleShape)
-                    )
-                }
-            }
+    IronCard(
+        hasGoldGlow = item.isNext,
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+    ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val useStackedTime = maxWidth < 340.dp || LocalDensity.current.fontScale >= 1.3f
 
-            // Name, Time, Subtitle
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 8.dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onToggleDone
-                    )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                // Checkmark button (interactive, minimum 48dp target)
+                IconButton(
+                    onClick = onToggleDone,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("toggle_item_${item.id}")
                 ) {
-                    Text(
-                        text = name,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontWeight = if (item.isNext) FontWeight.Bold else FontWeight.SemiBold,
-                            color = if (item.isDone) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                            fontSize = 15.sp
+                    if (item.isDone) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = "Marked Done",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(26.dp)
                         )
-                    )
-                    if (item.isNext) {
+                    } else {
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                        ) {
-                            Text(
-                                text = "NEXT",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            )
-                        }
+                                .size(24.dp)
+                                .clip(CircleShape)
+                                .border(1.5.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f), CircleShape)
+                        )
                     }
                 }
 
-                if (item.subtitle != null) {
-                    Text(
-                        text = item.subtitle,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 11.sp
-                        )
-                    )
-                }
-            }
-
-            // Time & Reminder Bell
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = formatLocalTime(item.time, is24Hour, isBangla),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = if (item.isNext) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                        fontSize = 14.sp
-                    )
-                )
-
-                IconButton(
-                    onClick = onToggleReminder,
+                // Name, Subtitle (and Time below on narrow/large-font screens so text never squeezes)
+                Column(
                     modifier = Modifier
-                        .size(48.dp)
-                        .testTag("toggle_reminder_${item.id}")
+                        .weight(1f)
+                        .testTag("schedule_item_content_${item.id}")
+                        .padding(horizontal = 6.dp)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onToggleDone
+                        )
                 ) {
-                    Icon(
-                        imageVector = if (item.isReminderEnabled) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                        contentDescription = "Toggle Reminder",
-                        tint = if (item.isReminderEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                        modifier = Modifier.size(20.dp)
-                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            text = name,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = if (item.isNext) FontWeight.Bold else FontWeight.SemiBold,
+                                color = if (item.isDone) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                                fontSize = 15.sp
+                            ),
+                            modifier = Modifier.testTag("schedule_item_name_${item.id}")
+                        )
+                        if (item.isNext) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = "NEXT",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
+                        }
+                    }
+
+                    if (useStackedTime) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = formattedTime,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (item.isNext) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                )
+                            )
+                            if (item.subtitle != null) {
+                                Text(
+                                    text = item.subtitle,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontSize = 11.sp
+                                    )
+                                )
+                            }
+                        }
+                    } else if (item.subtitle != null) {
+                        Text(
+                            text = item.subtitle,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 11.sp
+                            )
+                        )
+                    }
+                }
+
+                // Inline Time (on standard/wide screens) & Reminder Bell
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    if (!useStackedTime) {
+                        Text(
+                            text = formattedTime,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = if (item.isNext) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                fontSize = 14.sp
+                            ),
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onToggleReminder,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("toggle_reminder_${item.id}")
+                    ) {
+                        Icon(
+                            imageVector = if (item.isReminderEnabled) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
+                            contentDescription = "Toggle Reminder",
+                            tint = if (item.isReminderEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
         }
@@ -1399,9 +1727,10 @@ private fun LocationSelectionDialog(
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
-                        )
+                        ),
+                        modifier = Modifier.weight(1f)
                     )
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(36.dp)) {
+                    IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
                         Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -1442,7 +1771,10 @@ private fun LocationSelectionDialog(
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
+                            IconButton(
+                                onClick = { searchQuery = "" },
+                                modifier = Modifier.size(48.dp)
+                            ) {
                                 Icon(Icons.Default.Clear, contentDescription = "Clear")
                             }
                         }
@@ -1457,7 +1789,9 @@ private fun LocationSelectionDialog(
                 // Toggle manual coords button
                 TextButton(
                     onClick = { showManualInput = !showManualInput },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                 ) {
                     Text(
                         text = if (showManualInput) "Back to Places List" else stringResource(R.string.faith_manual_coordinates),
@@ -1505,7 +1839,9 @@ private fun LocationSelectionDialog(
                             },
                             enabled = latText.toDoubleOrNull() != null && lngText.toDoubleOrNull() != null,
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
                         ) {
                             Text("Apply Coordinates")
                         }
@@ -1526,6 +1862,7 @@ private fun LocationSelectionDialog(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent)
                                     .clickable { onSelectPlace(place) }
@@ -1533,7 +1870,11 @@ private fun LocationSelectionDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Column {
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(end = 8.dp)
+                                ) {
                                     Text(
                                         text = "$placeName, $countryName",
                                         style = MaterialTheme.typography.bodyMedium.copy(
@@ -1619,9 +1960,10 @@ private fun MuslimSettingsDialog(
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
-                        )
+                        ),
+                        modifier = Modifier.weight(1f)
                     )
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(36.dp)) {
+                    IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
                         Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -1640,6 +1982,7 @@ private fun MuslimSettingsDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .clickable { onSelectMethod(code) }
                             .padding(vertical = 4.dp),
@@ -1655,7 +1998,8 @@ private fun MuslimSettingsDialog(
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 color = MaterialTheme.colorScheme.onSurface
-                            )
+                            ),
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
@@ -1676,6 +2020,7 @@ private fun MuslimSettingsDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .clickable { onSelectAsr(code) }
                             .padding(vertical = 4.dp),
@@ -1691,7 +2036,8 @@ private fun MuslimSettingsDialog(
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 color = MaterialTheme.colorScheme.onSurface
-                            )
+                            ),
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
@@ -1701,7 +2047,9 @@ private fun MuslimSettingsDialog(
                 // Never Use GPS Switch
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1710,7 +2058,10 @@ private fun MuslimSettingsDialog(
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
-                            )
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
                         )
                         Switch(
                             checked = neverUseGps,
@@ -1732,7 +2083,9 @@ private fun MuslimSettingsDialog(
                 Button(
                     onClick = onDismiss,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                 ) {
                     Text(stringResource(R.string.common_close))
                 }

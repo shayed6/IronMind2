@@ -92,4 +92,32 @@ class IronReminderPreferences @Inject constructor(
             currentMinutes >= startMinutes || currentMinutes <= endMinutes
         }
     }
+
+    fun setScheduledFireTime(key: String, triggerAtMillis: Long) {
+        prefs.edit().putLong("fire_time_$key", triggerAtMillis).apply()
+    }
+
+    fun clearScheduledFireTime(key: String) {
+        prefs.edit().remove("fire_time_$key").apply()
+    }
+
+    fun clearDailyScheduledFireTimes() {
+        val editor = prefs.edit()
+        prefs.all.keys.filter { it.startsWith("fire_time_daily_") }.forEach { editor.remove(it) }
+        editor.apply()
+    }
+
+    fun clearFaithScheduledFireTimes() {
+        val editor = prefs.edit()
+        prefs.all.keys.filter { it.startsWith("fire_time_faith_") }.forEach { editor.remove(it) }
+        editor.apply()
+    }
+
+    fun getUpcomingScheduledFireTimes(nowMillis: Long = System.currentTimeMillis()): List<Long> {
+        return prefs.all.entries
+            .filter { it.key.startsWith("fire_time_") }
+            .mapNotNull { it.value as? Long }
+            .filter { it > nowMillis }
+            .sorted()
+    }
 }

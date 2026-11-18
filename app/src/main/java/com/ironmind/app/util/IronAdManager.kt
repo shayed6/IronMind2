@@ -39,8 +39,8 @@ object IronAdManager {
                 .build()
             MobileAds.setRequestConfiguration(requestConfiguration)
             Log.d(TAG, "RequestConfiguration applied: MaxAdContentRating=G")
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to apply RequestConfiguration: ${e.message}")
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to apply RequestConfiguration: ${t.message}")
         }
     }
 
@@ -56,8 +56,8 @@ object IronAdManager {
             MobileAds.initialize(context) { status ->
                 Log.d(TAG, "MobileAds SDK initialized. Adapter status: ${status.adapterStatusMap}")
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "Error initializing MobileAds SDK: ${e.message}")
+        } catch (t: Throwable) {
+            Log.w(TAG, "Error initializing MobileAds SDK: ${t.message}")
         }
     }
 
@@ -84,37 +84,46 @@ object IronAdManager {
      * @param onConsentGathered Callback invoked when consent handling finishes (or fails safely)
      */
     fun requestConsentAndInit(activity: Activity, onConsentGathered: () -> Unit = {}) {
-        val params = ConsentRequestParameters.Builder()
-            .setTagForUnderAgeOfConsent(false)
-            .build()
+        try {
+            val params = ConsentRequestParameters.Builder()
+                .setTagForUnderAgeOfConsent(false)
+                .build()
 
-        val consentInformation: ConsentInformation = UserMessagingPlatform.getConsentInformation(activity)
-        consentInformation.requestConsentInfoUpdate(
-            activity,
-            params,
-            {
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
-                    if (formError != null) {
-                        Log.w(TAG, "Consent form error: ${formError.errorCode}: ${formError.message}")
+            val consentInformation: ConsentInformation = UserMessagingPlatform.getConsentInformation(activity)
+            consentInformation.requestConsentInfoUpdate(
+                activity,
+                params,
+                {
+                    runCatching {
+                        UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
+                            if (formError != null) {
+                                Log.w(TAG, "Consent form error: ${formError.errorCode}: ${formError.message}")
+                            }
+                            if (consentInformation.canRequestAds()) {
+                                initializeMobileAds(activity.applicationContext)
+                            }
+                            onConsentGathered()
+                        }
+                    }.onFailure {
+                        onConsentGathered()
                     }
+                },
+                { requestConsentError ->
+                    Log.w(TAG, "Consent info update error: ${requestConsentError.errorCode}: ${requestConsentError.message}")
                     if (consentInformation.canRequestAds()) {
                         initializeMobileAds(activity.applicationContext)
                     }
                     onConsentGathered()
                 }
-            },
-            { requestConsentError ->
-                Log.w(TAG, "Consent info update error: ${requestConsentError.errorCode}: ${requestConsentError.message}")
-                if (consentInformation.canRequestAds()) {
-                    initializeMobileAds(activity.applicationContext)
-                }
-                onConsentGathered()
-            }
-        )
+            )
 
-        // If consent is already obtained in prior sessions, initialize right away
-        if (consentInformation.canRequestAds()) {
-            initializeMobileAds(activity.applicationContext)
+            // If consent is already obtained in prior sessions, initialize right away
+            if (consentInformation.canRequestAds()) {
+                initializeMobileAds(activity.applicationContext)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "UMP consent unavailable on this device: ${t.message}")
+            onConsentGathered()
         }
     }
 }

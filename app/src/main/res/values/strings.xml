@@ -618,5 +618,129 @@
     <string name="faith_location_updated">Location updated to %1$s</string>
     <string name="faith_never_use_gps_title">Never use GPS</string>
     <string name="faith_never_use_gps_desc">Hides location detection and clears any GPS-derived coordinates.</string>
+
+    <!-- Daily Reminder Notifications & Privacy Masking -->
+    <string name="reminder_channel_name">Daily Discipline Reminders</string>
+    <string name="reminder_channel_desc">Discreet, neutral notifications for habits, routines, focus, and evening reflection</string>
+    <string name="reminder_habits_title">Daily Discipline Check</string>
+    <string name="reminder_habits_body">Time for your daily alignment. Consistent small steps forge character.</string>
+    <string name="reminder_routine_title">Routine Ritual</string>
+    <string name="reminder_routine_body">Your routine is ready. Center your mindset for the next block of the day.</string>
+    <string name="reminder_focus_title">Focus Session Ready</string>
+    <string name="reminder_focus_body">Carve out your deliberate focus block. Eliminate distractions.</string>
+    <string name="reminder_goals_title">Vision Alignment</string>
+    <string name="reminder_goals_body">Review your milestones and keep your long-term compass true.</string>
+    <string name="reminder_reflection_title">Evening Reflection</string>
+    <string name="reminder_reflection_body">A quiet moment to review today\'s lessons, victories, and mindset.</string>
+    <string name="reminder_masked_title">IRON MIND</string>
+    <string name="reminder_masked_body">Time for your scheduled check-in.</string>
+
+    <!-- Notification Permission & Channel State -->
+    <string name="notification_permission_needed_title">Notifications Disabled</string>
+    <string name="notification_permission_needed_desc">Allow notification permission in system settings so your scheduled reminders can arrive on time.</string>
+    <string name="notification_channel_disabled_desc">Notifications or a reminder channel are turned off in system settings.</string>
+    <string name="notification_open_settings">Open Notification Settings</string>
+    <string name="notification_enable_permission">Allow Notifications</string>
+
+    <!-- Settings -> Notifications & Reminder Health Diagnostics -->
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_notifications_subtitle">Delivery checks, test alerts, and battery status</string>
+    <string name="reminder_health_title">Reminder Health</string>
+    <string name="reminder_health_permission">Notification permission</string>
+    <string name="reminder_health_channels">Channels enabled</string>
+    <string name="reminder_health_scheduled">Scheduled reminders</string>
+    <string name="reminder_health_battery">Battery optimization</string>
+    <string name="reminder_health_granted">Granted</string>
+    <string name="reminder_health_denied">Denied</string>
+    <string name="reminder_health_enabled">Enabled</string>
+    <string name="reminder_health_disabled">Disabled</string>
+    <string name="reminder_health_unrestricted">Unrestricted</string>
+    <string name="reminder_health_optimized">Optimized</string>
+    <string name="reminder_health_battery_btn">Battery Settings</string>
+    <string name="reminder_health_scheduled_format">%1$d active • Next: %2$s</string>
+    <string name="reminder_health_none_scheduled">0 active</string>
+    <string name="reminder_health_inexact_note">Note: Reminders may arrive a few minutes late on some phones because exact alarms are not used.</string>
+    <string name="notification_send_test_now">Send test notification now</string>
+    <string name="notification_test_in_1_min">Test in 1 minute</string>
+    <string name="notification_test_title">Test Notification</string>
+    <string name="notification_test_body">Notifications are working properly on this device.</string>
+    <string name="notification_test_sent">Test notification sent.</string>
+    <string name="notification_test_1min_scheduled">1-minute test reminder scheduled.</string>
+    <string name="notification_test_blocked">Notifications are blocked. Enable them in Notification Settings first.</string>
+
+    <!-- Dashboard Weekly Consistency Streak Card -->
+    <string name="home_weekly_streak_title">Weekly Consistency</string>
+    <string name="home_weekly_streak_subtitle">Daily discipline goals • Last 7 days</string>
+    <string name="home_weekly_streak_badge">%1$dd streak</string>
+    <string name="home_weekly_avg_badge">%1$d%% avg</string>
+    <string name="home_weekly_streak_empty_tip">Complete a habit or focus session today to start your 7-day consistency streak.</string>
+    <string name="home_weekly_day_score_label">%1$s • %2$d%%</string>
+    <string name="home_weekly_day_habits_chip">Habits %1$d/%2$d</string>
+    <string name="home_weekly_day_focus_chip">Focus %1$dm</string>
+    <string name="home_weekly_day_clean_chip">Clean day</string>
+    <string name="home_weekly_goal_met">Goal met</string>
+
+    <!-- Biometric Security & Section Lock -->
+    <string name="biometric_prompt_title">Verify Your Identity</string>
+    <string name="biometric_prompt_app_subtitle">Use your fingerprint or device lock to open IRON MIND</string>
+    <string name="biometric_prompt_section_subtitle">Unlock %1$s with your fingerprint or device lock</string>
+    <string name="biometric_prompt_confirm_toggle_subtitle">Verify your fingerprint or device lock to update security settings</string>
+    <string name="biometric_prompt_cancel">Cancel</string>
+    <string name="biometric_unlock_button">Unlock with Fingerprint / PIN</string>
+    <string name="biometric_go_back_button">Go Back</string>
+    <string name="biometric_enroll_button">Set Up Fingerprint / Screen Lock</string>
+    <string name="biometric_status_ready">Fingerprint &amp; screen lock ready</string>
+    <string name="biometric_status_none_enrolled">No fingerprint or screen lock set up on this device</string>
+    <string name="biometric_status_unavailable">Biometric hardware is unavailable on this device</string>
+    <string name="biometric_section_locked_title">%1$s Locked</string>
+    <string name="biometric_section_locked_desc">This sensitive section is protected. Verify with your fingerprint or screen lock to view it.</string>
+    <string name="biometric_locked_sections_title">Lock Sensitive Sections</string>
+    <string name="biometric_locked_sections_desc">Require fingerprint verification each time you open selected sections, even when the app is unlocked.</string>
+    <string name="biometric_lock_now_button">Lock App Now</string>
+    <string name="biometric_auth_cancelled">Authentication cancelled. Tap below to try again.</string>
+    <string name="biometric_auth_failed">Fingerprint not recognized. Try again.</string>
+    <string name="biometric_auth_lockout">Too many attempts. Use your device PIN/pattern or try again shortly.</string>
+    <string name="biometric_setup_required_msg">Please set up a fingerprint or screen lock in Android Settings first.</string>
+
+    <!-- Daily Affirmations & Motivational Quotes -->
+    <string name="action_affirmations">Affirmations</string>
+    <string name="affirmations_title">Daily Affirmations</string>
+    <string name="affirmations_subtitle">Save and reflect on motivational quotes</string>
+    <string name="affirmations_today_spotlight">Today\'s Quote</string>
+    <string name="affirmations_next_quote">Next quote</string>
+    <string name="affirmations_manage_hint">Tap to manage quotes</string>
+    <string name="affirmations_filter_all">All</string>
+    <string name="affirmations_filter_favorites">Favorites</string>
+    <string name="affirmations_cat_discipline">Discipline</string>
+    <string name="affirmations_cat_mindset">Mindset</string>
+    <string name="affirmations_cat_resilience">Resilience</string>
+    <string name="affirmations_cat_focus">Focus</string>
+    <string name="affirmations_cat_custom">Custom</string>
+    <string name="affirmations_add_button">Add Quote</string>
+    <string name="affirmations_load_starter">Load Starter Quotes</string>
+    <string name="affirmations_empty_title">No Saved Quotes Yet</string>
+    <string name="affirmations_empty_desc">Save motivational quotes or daily affirmations to keep your mindset anchored every day.</string>
+    <string name="affirmations_dialog_add_title">Add Motivational Quote</string>
+    <string name="affirmations_dialog_edit_title">Edit Motivational Quote</string>
+    <string name="affirmations_quote_label">Quote or Affirmation</string>
+    <string name="affirmations_quote_placeholder">Discipline equals freedom…</string>
+    <string name="affirmations_author_label">Author (optional)</string>
+    <string name="affirmations_author_placeholder">e.g., Marcus Aurelius</string>
+    <string name="affirmations_category_label">Category</string>
+    <string name="affirmations_mark_favorite">Pin as favorite</string>
+    <string name="affirmations_save_button">Save Quote</string>
+    <string name="affirmations_cancel_button">Cancel</string>
+    <string name="affirmations_favorite_cd">Toggle favorite</string>
+    <string name="affirmations_edit_cd">Edit quote</string>
+    <string name="affirmations_delete_cd">Delete quote</string>
+    <string name="affirmations_saved_count">%1$d saved quotes</string>
+    <string name="affirmations_starter_1_quote">Discipline is choosing between what you want now and what you want most.</string>
+    <string name="affirmations_starter_1_author">Abraham Lincoln</string>
+    <string name="affirmations_starter_2_quote">You have power over your mind — not outside events. Realize this, and you will find strength.</string>
+    <string name="affirmations_starter_2_author">Marcus Aurelius</string>
+    <string name="affirmations_starter_3_quote">Small daily improvements over time lead to extraordinary results.</string>
+    <string name="affirmations_starter_3_author">Robin Sharma</string>
+    <string name="affirmations_starter_4_quote">The secret of getting ahead is getting started.</string>
+    <string name="affirmations_starter_4_author">Mark Twain</string>
 </resources>
 

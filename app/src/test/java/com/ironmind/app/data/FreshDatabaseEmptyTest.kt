@@ -79,5 +79,9 @@ class FreshDatabaseEmptyTest {
         // 7. Verify Badges (all locked, 0 unlocked badges)
         val unlockedCount = database.challengeBadgeDao().getUnlockedBadgesCount().first()
         assertEquals("Fresh database must have 0 unlocked badges", 0, unlockedCount)
+
+        // 8. Verify Daily Affirmations start completely empty
+        val affirmations = database.dailyAffirmationDao().getAllAffirmations().first()
+        assertTrue("Fresh database must contain 0 daily affirmations", affirmations.isEmpty())
     }
 }

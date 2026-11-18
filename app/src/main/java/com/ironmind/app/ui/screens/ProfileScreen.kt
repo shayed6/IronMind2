@@ -52,6 +52,7 @@ fun ProfileScreen(
     onNavigateToSettings: () -> Unit,
     onNavigateToReminders: () -> Unit,
     onNavigateToLearning: () -> Unit,
+    onNavigateToAffirmations: () -> Unit,
     onNavigateToPrivacy: () -> Unit,
     onNavigateToTerms: () -> Unit,
     onReplayOnboarding: () -> Unit
@@ -226,6 +227,7 @@ fun ProfileScreen(
                 ProfileMenuItem(R.string.profile_menu_goals, Icons.Default.Flag, onNavigateToGoals, isPrimary = true),
                 ProfileMenuItem(R.string.profile_menu_settings, Icons.Default.Settings, onNavigateToSettings, isPrimary = true),
                 ProfileMenuItem(R.string.profile_menu_notifications, Icons.Default.Notifications, onNavigateToReminders),
+                ProfileMenuItem(R.string.affirmations_title, Icons.Default.FormatQuote, onNavigateToAffirmations, isPrimary = true),
                 ProfileMenuItem(R.string.profile_menu_learning, Icons.Default.MenuBook, onNavigateToLearning),
                 ProfileMenuItem(R.string.profile_menu_about, Icons.Default.Info, { showAboutDialog = true }),
                 ProfileMenuItem(R.string.profile_menu_share, Icons.Default.Share, {

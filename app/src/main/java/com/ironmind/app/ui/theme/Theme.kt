@@ -1,6 +1,5 @@
 package com.ironmind.app.ui.theme
 
-import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -12,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.ironmind.app.service.security.findFragmentActivity
 
 // Strict design palette: Dark-first premium (Black + Gold + Silver)
 private val IronMindDarkColorScheme = darkColorScheme(
@@ -73,7 +73,7 @@ fun IronMindTheme(
 
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as? Activity)?.window
+            val window = view.context.findFragmentActivity()?.window
             if (window != null) {
                 // In Light theme, top header is deep navy (#0B1F4B), so status bar matches it seamlessly
                 window.statusBarColor = if (darkTheme) PaletteBlack.toArgb() else NavyHeaderStart.toArgb()

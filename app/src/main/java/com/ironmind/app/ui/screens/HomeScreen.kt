@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -71,7 +72,8 @@ fun HomeScreen(
             QuickActionItem("routine", R.string.action_routine, Icons.Default.FormatListBulleted),
             QuickActionItem("goals", R.string.action_goals, Icons.Default.Flag),
             QuickActionItem("journal", R.string.action_journal, Icons.Default.EditNote),
-            QuickActionItem("learning", R.string.action_learning, Icons.Default.MenuBook)
+            QuickActionItem("learning", R.string.action_learning, Icons.Default.MenuBook),
+            QuickActionItem("affirmations", R.string.action_affirmations, Icons.Default.FormatQuote)
         )
     }
 
@@ -101,6 +103,7 @@ fun HomeScreen(
 
     val isDark = MaterialTheme.colorScheme.background != BgGradientStartLight
     val primaryGold = MaterialTheme.colorScheme.primary
+    var selectedStreakDayIndex by remember { mutableIntStateOf(6) }
 
     Column(
         modifier = Modifier
@@ -444,6 +447,20 @@ fun HomeScreen(
         }
 
         // ==========================================
+        // 3B. WEEKLY CONSISTENCY STREAK (Last 7 Days)
+        // ==========================================
+        if (uiState.lastSevenDaysConsistency.isNotEmpty()) {
+            WeeklyConsistencyStreakCard(
+                points = uiState.lastSevenDaysConsistency,
+                streakDays = uiState.weeklyConsistencyStreakDays,
+                averagePercent = uiState.weeklyAveragePercent,
+                selectedIndex = selectedStreakDayIndex,
+                onSelectDay = { index -> selectedStreakDayIndex = index },
+                appLocale = appLocale
+            )
+        }
+
+        // ==========================================
         // 4. SELECTED DAY'S HABITS LIST (Interactive or View-Only)
         // ==========================================
         if (uiState.selectedDateHabits.isNotEmpty()) {
@@ -697,9 +714,14 @@ fun HomeScreen(
         }
 
         // ==========================================
-        // 6. MOTIVATIONAL CARD
+        // 6. MOTIVATIONAL CARD (Daily Affirmation)
         // ==========================================
-        IronCard {
+        val featuredQuote = uiState.featuredAffirmation
+        IronCard(
+            hasGoldGlow = featuredQuote?.isFavorite == true,
+            onClick = { onNavigateTo("affirmations") },
+            modifier = Modifier.testTag("home_affirmation_card")
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
@@ -719,13 +741,40 @@ fun HomeScreen(
                     )
                 }
                 Spacer(modifier = Modifier.width(12.dp))
-                Text(
-                    text = stringResource(R.string.home_quote),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.SemiBold,
-                        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (featuredQuote != null) "“${featuredQuote.quote}”" else stringResource(R.string.home_quote),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontWeight = FontWeight.SemiBold,
+                            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                        )
                     )
+                    if (featuredQuote != null && featuredQuote.author.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "— ${featuredQuote.author}",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = primaryGold,
+                                fontWeight = FontWeight.Bold
+                            )
+                        )
+                    } else {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(R.string.affirmations_manage_hint),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = stringResource(R.string.affirmations_title),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }

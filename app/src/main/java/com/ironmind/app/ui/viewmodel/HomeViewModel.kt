@@ -5,17 +5,23 @@ import androidx.lifecycle.viewModelScope
 import com.ironmind.app.data.local.dao.FocusSessionDao
 import com.ironmind.app.data.local.dao.SelfControlDao
 import com.ironmind.app.data.local.dao.UserStatsDao
+import com.ironmind.app.data.local.entity.DailyAffirmationEntity
+import com.ironmind.app.data.local.entity.FocusSessionEntity
 import com.ironmind.app.data.local.entity.HabitEntity
 import com.ironmind.app.data.local.entity.HabitLogEntity
 import com.ironmind.app.data.local.entity.HabitLogStatus
+import com.ironmind.app.data.local.entity.SelfControlCommitmentEntity
+import com.ironmind.app.data.local.entity.UserStatsEntity
+import com.ironmind.app.data.repository.DailyAffirmationRepository
 import com.ironmind.app.data.repository.HabitRepository
 import com.ironmind.app.util.XpRules
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
-import java.time.DayOfWeek
 import javax.inject.Inject
 
 import com.ironmind.app.data.local.datastore.UserPreferencesDataStore
@@ -34,6 +40,23 @@ data class HomeHabitItem(
     val isDone: Boolean
 )
 
+data class DailyConsistencyPoint(
+    val date: LocalDate,
+    val completionRatio: Float,
+    val habitsDone: Int,
+    val habitsTotal: Int,
+    val focusMinutes: Int,
+    val focusTargetMinutes: Int,
+    val isSelfControlClean: Boolean,
+    val isGoalMet: Boolean
+)
+
+data class SevenDayConsistencySummary(
+    val points: List<DailyConsistencyPoint>,
+    val streakDays: Int,
+    val averagePercent: Int
+)
+
 data class HomeUiState(
     val selectedDate: LocalDate = LocalDate.now(),
     val weekStartDate: LocalDate = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY)),
@@ -46,18 +69,24 @@ data class HomeUiState(
     val hasActiveSelfControlCommitment: Boolean = false,
     val isSelfControlCleanToday: Boolean = false,
     val todayProgressPercent: Float = 0f,
+    val lastSevenDaysConsistency: List<DailyConsistencyPoint> = emptyList(),
+    val weeklyConsistencyStreakDays: Int = 0,
+    val weeklyAveragePercent: Int = 0,
     val currentLevel: Int = 1,
     val totalXp: Int = 0,
+    val featuredAffirmation: DailyAffirmationEntity? = null,
     val isLoading: Boolean = false
 )
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val habitRepository: HabitRepository,
     private val focusSessionDao: FocusSessionDao,
     private val selfControlDao: SelfControlDao,
     private val userStatsDao: UserStatsDao,
-    private val userPreferencesDataStore: UserPreferencesDataStore
+    private val userPreferencesDataStore: UserPreferencesDataStore,
+    private val dailyAffirmationRepository: DailyAffirmationRepository
 ) : ViewModel() {
 
     val homeQuickActions: StateFlow<List<String>> = userPreferencesDataStore.homeQuickActions
@@ -84,35 +113,40 @@ class HomeViewModel @Inject constructor(
 
     private fun observeDashboard() {
         val today = LocalDate.now()
+        val rollingStart = today.minusDays(6)
 
         viewModelScope.launch {
-            val startOfDayEpochMs = today.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
             val datesFlow = combine(_selectedDate, _weekStartDate) { sel, week -> Pair(sel, week) }
 
             combine(
                 datesFlow,
                 habitRepository.getActiveHabits(),
                 userStatsDao.getUserStats(),
-                focusSessionDao.getFocusMinutesSince(startOfDayEpochMs),
+                focusSessionDao.getAllSessions(),
                 selfControlDao.getActiveCommitment()
-            ) { dates, habits, stats, todayFocusMins, commitment ->
+            ) { dates, habits, stats, focusSessions, commitment ->
                 val (selDate, weekStart) = dates
-                HomeCombinedData(selDate, weekStart, habits, stats, todayFocusMins, commitment)
+                HomeCombinedData(selDate, weekStart, habits, stats, focusSessions, commitment)
             }.flatMapLatest { data ->
                 val weekEnd = data.weekStart.plusDays(6)
                 combine(
                     habitRepository.getLogsForDate(data.selectedDate),
-                    habitRepository.getLogsForDateRange(data.weekStart, weekEnd)
-                ) { selectedDayLogs, weekLogs ->
+                    habitRepository.getLogsForDateRange(data.weekStart, weekEnd),
+                    habitRepository.getLogsForDateRange(rollingStart, today),
+                    dailyAffirmationRepository.getDailyFeaturedAffirmation(today)
+                ) { selectedDayLogs, weekLogs, rollingSevenDayLogs, featuredAffirmation ->
                     buildHomeUiState(
+                        today = today,
                         selectedDate = data.selectedDate,
                         weekStartDate = data.weekStart,
                         habits = data.habits,
                         selectedDayLogs = selectedDayLogs,
                         weekLogs = weekLogs,
+                        rollingSevenDayLogs = rollingSevenDayLogs,
                         stats = data.stats,
-                        todayFocusMinutes = data.todayFocusMinutes,
-                        activeCommitment = data.commitment
+                        focusSessions = data.focusSessions,
+                        activeCommitment = data.commitment,
+                        featuredAffirmation = featuredAffirmation
                     )
                 }
             }.collect { state ->
@@ -122,17 +156,22 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun buildHomeUiState(
+        today: LocalDate,
         selectedDate: LocalDate,
         weekStartDate: LocalDate,
         habits: List<HabitEntity>,
         selectedDayLogs: List<HabitLogEntity>,
         weekLogs: List<HabitLogEntity>,
-        stats: com.ironmind.app.data.local.entity.UserStatsEntity?,
-        todayFocusMinutes: Int,
-        activeCommitment: com.ironmind.app.data.local.entity.SelfControlCommitmentEntity?
+        rollingSevenDayLogs: List<HabitLogEntity>,
+        stats: UserStatsEntity?,
+        focusSessions: List<FocusSessionEntity>,
+        activeCommitment: SelfControlCommitmentEntity?,
+        featuredAffirmation: DailyAffirmationEntity?
     ): HomeUiState {
-        val today = LocalDate.now()
         val totalHabits = habits.size
+        val todayFocusMinutes = focusSessions
+            .filter { it.completed && it.startedAt.toLocalDate() == today }
+            .sumOf { it.actualMinutes }
 
         // Build 7-day week summary (Sun to Sat)
         val weekDays = (0..6).map { offset ->
@@ -160,7 +199,7 @@ class HomeViewModel @Inject constructor(
         val habitRatio = if (totalHabits > 0) completedCount.toFloat() / totalHabits.toFloat() else 0f
 
         val isFutureSelected = selectedDate.isAfter(today)
-        val focusTarget = 60
+        val focusTarget = DEFAULT_FOCUS_TARGET_MINUTES
         val focusRatio = if (isFutureSelected || focusTarget <= 0) 0f else (todayFocusMinutes.toFloat() / focusTarget.toFloat()).coerceIn(0f, 1f)
 
         // Self-control: only considered if user has created an active commitment
@@ -185,6 +224,14 @@ class HomeViewModel @Inject constructor(
             }
         }
 
+        val consistencySummary = calculateSevenDayConsistency(
+            today = today,
+            habits = habits,
+            rollingHabitLogs = rollingSevenDayLogs,
+            focusSessions = focusSessions,
+            activeCommitment = activeCommitment
+        )
+
         val xp = stats?.xp ?: 0
         val level = stats?.level ?: XpRules.calculateLevel(xp)
 
@@ -200,8 +247,12 @@ class HomeViewModel @Inject constructor(
             hasActiveSelfControlCommitment = hasCommitment,
             isSelfControlCleanToday = hasCommitment && !isFutureSelected,
             todayProgressPercent = overallPercent.coerceIn(0f, 100f),
+            lastSevenDaysConsistency = consistencySummary.points,
+            weeklyConsistencyStreakDays = consistencySummary.streakDays,
+            weeklyAveragePercent = consistencySummary.averagePercent,
             currentLevel = level,
             totalXp = xp,
+            featuredAffirmation = featuredAffirmation,
             isLoading = false
         )
     }
@@ -250,8 +301,113 @@ class HomeViewModel @Inject constructor(
         val selectedDate: LocalDate,
         val weekStart: LocalDate,
         val habits: List<HabitEntity>,
-        val stats: com.ironmind.app.data.local.entity.UserStatsEntity?,
-        val todayFocusMinutes: Int,
-        val commitment: com.ironmind.app.data.local.entity.SelfControlCommitmentEntity?
+        val stats: UserStatsEntity?,
+        val focusSessions: List<FocusSessionEntity>,
+        val commitment: SelfControlCommitmentEntity?
     )
+
+    companion object {
+        const val DEFAULT_FOCUS_TARGET_MINUTES = 60
+
+        fun calculateSevenDayConsistency(
+            today: LocalDate,
+            habits: List<HabitEntity>,
+            rollingHabitLogs: List<HabitLogEntity>,
+            focusSessions: List<FocusSessionEntity>,
+            activeCommitment: SelfControlCommitmentEntity?,
+            focusTargetMinutes: Int = DEFAULT_FOCUS_TARGET_MINUTES
+        ): SevenDayConsistencySummary {
+            val totalHabits = habits.size
+            val activeHabitIds = habits.map { it.id }.toSet()
+            val commitmentStartDate = activeCommitment?.startDate?.toLocalDate()
+
+            val points = (6 downTo 0).map { daysAgo ->
+                val date = today.minusDays(daysAgo.toLong())
+                val habitsDone = rollingHabitLogs
+                    .asSequence()
+                    .filter {
+                        it.date == date &&
+                            it.status == HabitLogStatus.DONE &&
+                            (activeHabitIds.isEmpty() || it.habitId in activeHabitIds)
+                    }
+                    .map { it.habitId }
+                    .distinct()
+                    .count()
+                    .let { count -> if (totalHabits > 0) count.coerceAtMost(totalHabits) else count }
+
+                val focusMinutes = focusSessions
+                    .asSequence()
+                    .filter { it.completed && it.startedAt.toLocalDate() == date }
+                    .sumOf { it.actualMinutes }
+
+                val isSelfControlClean = commitmentStartDate != null &&
+                    !date.isBefore(commitmentStartDate) &&
+                    !date.isAfter(today)
+
+                val habitRatio = if (totalHabits > 0) {
+                    (habitsDone.toFloat() / totalHabits.toFloat()).coerceIn(0f, 1f)
+                } else {
+                    0f
+                }
+                val focusRatio = if (focusTargetMinutes > 0) {
+                    (focusMinutes.toFloat() / focusTargetMinutes.toFloat()).coerceIn(0f, 1f)
+                } else {
+                    0f
+                }
+                val selfControlRatio = if (isSelfControlClean) 1f else 0f
+
+                val habitWeight = if (totalHabits > 0) 0.5f else 0f
+                val focusWeight = if (focusMinutes > 0) 0.3f else 0f
+                val selfControlWeight = if (isSelfControlClean) 0.2f else 0f
+                val totalWeight = habitWeight + focusWeight + selfControlWeight
+
+                val completionRatio = if (totalWeight > 0f) {
+                    (((habitRatio * habitWeight) + (focusRatio * focusWeight) + (selfControlRatio * selfControlWeight)) / totalWeight)
+                        .coerceIn(0f, 1f)
+                } else {
+                    0f
+                }
+
+                val isGoalMet = completionRatio >= 0.5f || (totalHabits > 0 && habitsDone >= totalHabits)
+
+                DailyConsistencyPoint(
+                    date = date,
+                    completionRatio = completionRatio,
+                    habitsDone = habitsDone,
+                    habitsTotal = totalHabits,
+                    focusMinutes = focusMinutes,
+                    focusTargetMinutes = focusTargetMinutes,
+                    isSelfControlClean = isSelfControlClean,
+                    isGoalMet = isGoalMet
+                )
+            }
+
+            // Consecutive streak ending today, or preserved through yesterday if today is still in progress
+            val startIndex = when {
+                points.isEmpty() -> -1
+                points.last().isGoalMet -> points.lastIndex
+                else -> points.lastIndex - 1
+            }
+            var streak = 0
+            for (idx in startIndex downTo 0) {
+                if (points[idx].isGoalMet) {
+                    streak++
+                } else {
+                    break
+                }
+            }
+
+            val averagePercent = if (points.isNotEmpty()) {
+                (points.sumOf { (it.completionRatio * 100f).toDouble() } / points.size).toInt().coerceIn(0, 100)
+            } else {
+                0
+            }
+
+            return SevenDayConsistencySummary(
+                points = points,
+                streakDays = streak,
+                averagePercent = averagePercent
+            )
+        }
+    }
 }

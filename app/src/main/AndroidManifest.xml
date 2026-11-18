@@ -68,14 +68,20 @@
                 android:value="focus_pomodoro_timer" />
         </service>
 
-        <!-- Neutral lock-screen reminder receiver -->
+        <!-- Neutral lock-screen reminder & rescheduling receiver -->
         <receiver
             android:name=".service.reminder.IronAlarmReceiver"
             android:enabled="true"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="com.ironmind.app.ACTION_DISCREET_REMINDER" />
+                <action android:name="com.ironmind.app.ACTION_FAITH_REMINDER" />
+                <action android:name="com.ironmind.app.ACTION_DIAGNOSTIC_TEST_REMINDER" />
             </intent-filter>
         </receiver>
 

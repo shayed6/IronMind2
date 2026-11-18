@@ -13,9 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -23,6 +25,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.ironmind.app.R
 import com.ironmind.app.navigation.Screen
+import com.ironmind.app.service.security.BiometricAvailability
+import com.ironmind.app.service.security.BiometricPromptHelper
+import com.ironmind.app.service.security.SensitiveSection
+import com.ironmind.app.service.security.findFragmentActivity
+import com.ironmind.app.ui.components.BiometricLockScreen
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.HabitViewModel
 import com.ironmind.app.ui.viewmodel.HomeViewModel
@@ -35,6 +42,7 @@ import com.ironmind.app.ui.viewmodel.ChallengesViewModel
 import com.ironmind.app.ui.viewmodel.LearningViewModel
 import com.ironmind.app.ui.viewmodel.ProfileViewModel
 import com.ironmind.app.ui.viewmodel.ActionsViewModel
+import com.ironmind.app.ui.viewmodel.DailyAffirmationsViewModel
 import com.ironmind.app.ui.viewmodel.FaithViewModel
 
 @Composable
@@ -51,11 +59,54 @@ fun MainContainerScreen(
     learningViewModel: LearningViewModel = hiltViewModel(),
     profileViewModel: ProfileViewModel = hiltViewModel(),
     actionsViewModel: ActionsViewModel = hiltViewModel(),
-    faithViewModel: FaithViewModel = hiltViewModel()
+    faithViewModel: FaithViewModel = hiltViewModel(),
+    dailyAffirmationsViewModel: DailyAffirmationsViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val context = LocalContext.current
+
+    val securityState by profileViewModel.securityState.collectAsStateWithLifecycle()
+    val profileUiState by profileViewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(currentRoute) {
+        profileViewModel.onNavigationRouteChanged(currentRoute)
+    }
+
+    val lockedSection = securityState.lockedSectionForRoute(currentRoute)
+    var sectionAuthError by remember(lockedSection) { mutableStateOf<String?>(null) }
+
+    fun promptSectionUnlock(section: SensitiveSection) {
+        val activity = context.findFragmentActivity() ?: return
+        val sectionTitle = context.getString(section.titleRes)
+        sectionAuthError = null
+        BiometricPromptHelper.launchBiometricPrompt(
+            activity = activity,
+            title = context.getString(R.string.biometric_prompt_title),
+            subtitle = context.getString(R.string.biometric_prompt_section_subtitle, sectionTitle),
+            onPromptVisibilityChanged = { active ->
+                profileViewModel.setBiometricPromptActive(active)
+            },
+            onSuccess = {
+                sectionAuthError = null
+                profileViewModel.unlockSection(section)
+            },
+            onError = { message, _ ->
+                sectionAuthError = message
+                profileViewModel.refreshBiometricAvailability()
+            }
+        )
+    }
+
+    LaunchedEffect(lockedSection) {
+        if (lockedSection != null) {
+            profileViewModel.refreshBiometricAvailability()
+            if (BiometricPromptHelper.checkBiometricAvailability(context) == BiometricAvailability.READY) {
+                promptSectionUnlock(lockedSection)
+            }
+        }
+    }
 
     // Hide bottom bar when inside a sub-screen like habits or quick action detail
     val isBottomBarVisible = currentRoute in Screen.bottomNavItems.map { it.route }
@@ -182,6 +233,7 @@ fun MainContainerScreen(
                     onNavigateToSettings = { navController.navigate("settings") },
                     onNavigateToReminders = { navController.navigate("focus_timer") },
                     onNavigateToLearning = { navController.navigate("learning") },
+                    onNavigateToAffirmations = { navController.navigate("affirmations") },
                     onNavigateToPrivacy = { navController.navigate("privacy") },
                     onNavigateToTerms = { navController.navigate("terms") },
                     onReplayOnboarding = onReplayOnboarding
@@ -268,6 +320,12 @@ fun MainContainerScreen(
                     onNavigateBack = { navController.popBackStack() }
                 )
             }
+            composable("affirmations") {
+                DailyAffirmationsScreen(
+                    viewModel = dailyAffirmationsViewModel,
+                    onNavigateBack = { navController.popBackStack() }
+                )
+            }
             composable("settings") {
                 SettingsScreen(
                     viewModel = profileViewModel,
@@ -286,7 +344,35 @@ fun MainContainerScreen(
                 )
             }
         }
+
+            if (lockedSection != null) {
+                val sectionName = stringResource(lockedSection.titleRes)
+                BiometricLockScreen(
+                    title = stringResource(R.string.biometric_section_locked_title, sectionName),
+                    subtitle = stringResource(R.string.biometric_section_locked_desc),
+                    availability = profileUiState.biometricAvailability,
+                    statusMessage = sectionAuthError,
+                    onUnlockClick = { promptSectionUnlock(lockedSection) },
+                    onOpenSecuritySettings = {
+                        profileViewModel.setBiometricPromptActive(true)
+                        BiometricPromptHelper.openBiometricEnrollSettings(context)
+                    },
+                    onGoBack = {
+                        if (!navController.popBackStack()) {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                            }
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(bottom = innerPadding.calculateBottomPadding())
+                )
+            }
+        }
     }
-}
 }
 

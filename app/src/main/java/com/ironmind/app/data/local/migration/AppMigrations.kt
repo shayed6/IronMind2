@@ -41,3 +41,25 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_custom_faith_items_createdAt` ON `custom_faith_items` (`createdAt`)")
     }
 }
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `daily_affirmations` (
+                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                `quote` TEXT NOT NULL,
+                `author` TEXT NOT NULL,
+                `category` TEXT NOT NULL,
+                `isFavorite` INTEGER NOT NULL,
+                `isUserCreated` INTEGER NOT NULL,
+                `createdAt` INTEGER NOT NULL,
+                `updatedAt` INTEGER NOT NULL
+            )
+            """.trimIndent()
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_daily_affirmations_isFavorite` ON `daily_affirmations` (`isFavorite`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_daily_affirmations_category` ON `daily_affirmations` (`category`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_daily_affirmations_createdAt` ON `daily_affirmations` (`createdAt`)")
+    }
+}

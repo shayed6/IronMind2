@@ -10,7 +10,7 @@ import com.ironmind.app.data.local.entity.CustomFaithItemEntity
 import com.ironmind.app.data.local.entity.FaithLogEntity
 import com.ironmind.app.util.faith.BundledPlaces
 import com.ironmind.app.util.faith.FaithLocationHelper
-import com.ironmind.app.util.faith.FaithReminderWorker
+import com.ironmind.app.util.faith.FaithReminderScheduler
 import com.ironmind.app.util.faith.GeoPlace
 import com.ironmind.app.util.faith.LocationFixResult
 import com.ironmind.app.util.faith.SolarCalculations
@@ -56,7 +56,8 @@ data class FaithUiState(
 class FaithViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val faithDao: FaithDao,
-    private val userPreferencesDataStore: UserPreferencesDataStore
+    private val userPreferencesDataStore: UserPreferencesDataStore,
+    private val faithReminderScheduler: FaithReminderScheduler
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(FaithUiState())
@@ -138,6 +139,8 @@ class FaithViewModel @Inject constructor(
             ZoneId.of("Asia/Dhaka")
         }
 
+        val effectiveDate = LocalDate.now(zoneId)
+
         val calcMethod = when (config2.calcMethod) {
             "MWL" -> SolarCalculations.CalculationMethod.MWL
             "MAKKAH" -> SolarCalculations.CalculationMethod.MAKKAH
@@ -147,7 +150,7 @@ class FaithViewModel @Inject constructor(
         }
 
         val solar = SolarCalculations.calculateSolarTimes(
-            date = today,
+            date = effectiveDate,
             latitude = config1.lat,
             longitude = config1.lng,
             zoneId = zoneId,
@@ -157,7 +160,7 @@ class FaithViewModel @Inject constructor(
         val asrTime = if (config2.asrSchool == "SHAFI") solar.asrShafi else solar.asrHanafi
 
         // Hijri date
-        val (hYear, hMonth, hDay) = SolarCalculations.getHijriDate(today)
+        val (hYear, hMonth, hDay) = SolarCalculations.getHijriDate(effectiveDate)
         val hijriMonths = listOf(
             "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani",
             "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
@@ -243,7 +246,7 @@ class FaithViewModel @Inject constructor(
         val consistencyPercent = ((actualWeeklyCompleted.toFloat() / expectedWeeklyTotal) * 100).toInt().coerceIn(0, 100)
 
         // Uposatha info for Buddhist
-        val uposathaPair = SolarCalculations.getNextUposatha(today)
+        val uposathaPair = SolarCalculations.getNextUposatha(effectiveDate)
         val uposathaSubtitle = "Next: ${uposathaPair.second} on ${uposathaPair.first.monthValue}/${uposathaPair.first.dayOfMonth}"
 
         // Travel detection: if device system timezone != saved place timezone and GPS is allowed
@@ -281,6 +284,7 @@ class FaithViewModel @Inject constructor(
     fun chooseReligion(religion: ReligionType) {
         viewModelScope.launch {
             userPreferencesDataStore.setFaithReligion(religion.name)
+            rescheduleActiveReminders()
         }
     }
 
@@ -383,17 +387,9 @@ class FaithViewModel @Inject constructor(
         }
     }
 
-    private fun rescheduleActiveReminders() {
+    fun rescheduleActiveReminders() {
         viewModelScope.launch {
-            val currentReminders = _uiState.value.items.filter { it.isReminderEnabled }
-            currentReminders.forEach { item ->
-                FaithReminderWorker.scheduleReminder(
-                    context = context,
-                    itemId = item.id,
-                    itemName = item.nameEnFallback,
-                    targetTime = item.time
-                )
-            }
+            faithReminderScheduler.rescheduleAllActiveFaithReminders()
         }
     }
 
@@ -429,14 +425,9 @@ class FaithViewModel @Inject constructor(
             val newEnabled = !item.isReminderEnabled
             userPreferencesDataStore.toggleFaithReminder(item.id, newEnabled)
             if (newEnabled) {
-                FaithReminderWorker.scheduleReminder(
-                    context = context,
-                    itemId = item.id,
-                    itemName = item.nameEnFallback,
-                    targetTime = item.time
-                )
+                faithReminderScheduler.rescheduleAllActiveFaithReminders()
             } else {
-                FaithReminderWorker.cancelReminder(context, item.id)
+                faithReminderScheduler.cancelFaithAlarm(item.id)
             }
         }
     }

@@ -1,11 +1,11 @@
 package com.ironmind.app.ui.components
 
+import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,6 +17,7 @@ import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
+import com.ironmind.app.service.security.findFragmentActivity
 import com.ironmind.app.util.AdConfig
 import com.ironmind.app.util.IronAdManager
 
@@ -51,32 +52,38 @@ fun AdSlot(
         AndroidView(
             modifier = Modifier.fillMaxWidth(),
             factory = { context ->
-                AdView(context).apply {
-                    this.adUnitId = adUnitId
-                    setAdSize(AdSize.BANNER)
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                    )
+                val hostContext = context.findFragmentActivity() ?: context
+                try {
+                    AdView(hostContext).apply {
+                        this.adUnitId = adUnitId
+                        setAdSize(AdSize.BANNER)
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT
+                        )
 
-                    adListener = object : AdListener() {
-                        override fun onAdLoaded() {
-                            isAdLoaded = true
-                            hasError = false
+                        adListener = object : AdListener() {
+                            override fun onAdLoaded() {
+                                isAdLoaded = true
+                                hasError = false
+                            }
+
+                            override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                                // Safe fallback: render nothing
+                                isAdLoaded = false
+                                hasError = true
+                            }
                         }
 
-                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
-                            // Safe fallback: render nothing
-                            isAdLoaded = false
-                            hasError = true
-                        }
+                        // Request strictly non-personalized ad with no user-data
+                        loadAd(IronAdManager.buildPrivacySafeAdRequest())
                     }
-
-                    // Request strictly non-personalized ad with no user-data
-                    loadAd(IronAdManager.buildPrivacySafeAdRequest())
+                } catch (_: Throwable) {
+                    hasError = true
+                    View(hostContext)
                 }
             },
-            update = { adView ->
+            update = { _ ->
                 // AdView handles its own state
             }
         )

@@ -26,9 +26,10 @@ import com.ironmind.app.data.local.entity.*
         UserStatsEntity::class,
         LessonProgressEntity::class,
         FaithLogEntity::class,
-        CustomFaithItemEntity::class
+        CustomFaithItemEntity::class,
+        DailyAffirmationEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 @TypeConverters(DateTimeConverters::class)
@@ -46,6 +47,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun userStatsDao(): UserStatsDao
     abstract fun lessonProgressDao(): LessonProgressDao
     abstract fun faithDao(): FaithDao
+    abstract fun dailyAffirmationDao(): DailyAffirmationDao
 
     companion object {
         const val DATABASE_NAME = "iron_mind_room.db"

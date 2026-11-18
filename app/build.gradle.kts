@@ -68,6 +68,63 @@ android {
     includeInApk = false
     includeInBundle = true
   }
+  lint {
+    // Enforce code quality and best practices across the codebase
+    abortOnError = true
+    warningsAsErrors = false
+    checkReleaseBuilds = true
+    checkDependencies = false
+    ignoreTestSources = true
+    explainIssues = true
+
+    // Generate reports for local inspection and CI
+    htmlReport = true
+    xmlReport = true
+    textReport = true
+
+    // Treat critical security, correctness, localization, and Compose bugs as errors
+    error += setOf(
+      "StopShip",
+      "NewApi",
+      "InlinedApi",
+      "StringFormatInvalid",
+      "StringFormatMatches",
+      "MissingTranslation",
+      "ExtraTranslation",
+      "HardcodedDebugMode",
+      "TrustAllX509TrustManager",
+      "AllowAllHostnameVerifier",
+      "ExportedReceiver",
+      "ExportedService",
+      "ExportedContentProvider",
+      "FullBackupContent",
+      "MutableCollectionMutableState",
+      "UnrememberedMutableState",
+      "CoroutineCreationDuringComposition",
+      "FlowOperatorInvokedInComposition",
+      "StateFlowValueCalledInComposition",
+      "UnusedMaterial3ScaffoldPaddingParameter"
+    )
+
+    // Enable optional Compose, accessibility, and modifier best-practice checks
+    enable += setOf(
+      "ContentDescription",
+      "AutoboxingStateCreation",
+      "AutoboxingStateValueProperty",
+      "RememberReturnType",
+      "ModifierParameter",
+      "ModifierFactoryReturnType",
+      "ModifierFactoryExtensionFunction",
+      "ModifierFactoryUnreferencedReceiver"
+    )
+
+    // Disable noisy dependency version checks since versions are pinned in libs.versions.toml
+    disable += setOf(
+      "GradleDependency",
+      "NewerVersionAvailable",
+      "AndroidGradlePluginVersion"
+    )
+  }
 }
 
 ksp {

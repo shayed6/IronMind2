@@ -70,4 +70,10 @@ abstract class RepositoryModule {
     abstract fun bindLearningRepository(
         impl: LearningRepositoryImpl
     ): LearningRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDailyAffirmationRepository(
+        impl: DailyAffirmationRepositoryImpl
+    ): DailyAffirmationRepository
 }

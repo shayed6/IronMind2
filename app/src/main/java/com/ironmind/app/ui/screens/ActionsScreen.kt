@@ -43,7 +43,8 @@ val ALL_AVAILABLE_TOOLS = listOf(
     QuickActionDefinition("routine", R.string.action_routine, Icons.Default.FormatListBulleted),
     QuickActionDefinition("goals", R.string.action_goals, Icons.Default.Flag),
     QuickActionDefinition("journal", R.string.action_journal, Icons.Default.EditNote),
-    QuickActionDefinition("learning", R.string.action_learning, Icons.Default.MenuBook)
+    QuickActionDefinition("learning", R.string.action_learning, Icons.Default.MenuBook),
+    QuickActionDefinition("affirmations", R.string.action_affirmations, Icons.Default.FormatQuote)
 )
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -28,7 +28,10 @@ object DatabaseModule {
             AppDatabase::class.java,
             AppDatabase.DATABASE_NAME
         )
-        .addMigrations(com.ironmind.app.data.local.migration.MIGRATION_1_2)
+        .addMigrations(
+            com.ironmind.app.data.local.migration.MIGRATION_1_2,
+            com.ironmind.app.data.local.migration.MIGRATION_2_3
+        )
         .build()
     }
 
@@ -79,5 +82,10 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideFaithDao(database: AppDatabase): FaithDao = database.faithDao()
+
+    @Provides
+    @Singleton
+    fun provideDailyAffirmationDao(database: AppDatabase): DailyAffirmationDao =
+        database.dailyAffirmationDao()
 }
 

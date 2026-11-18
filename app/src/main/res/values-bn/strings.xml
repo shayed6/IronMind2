@@ -618,5 +618,129 @@
     <string name="faith_location_updated">অবস্থান আপডেট করা হয়েছে: %1$s</string>
     <string name="faith_never_use_gps_title">কখনোই জিপিএস ব্যবহার করবেন না</string>
     <string name="faith_never_use_gps_desc">অবস্থান সনাক্তকরণ লুকায় এবং জিপিএস থেকে প্রাপ্ত অবস্থান মুছে ফেলে।</string>
+
+    <!-- Daily Reminder Notifications & Privacy Masking (Bangla) -->
+    <string name="reminder_channel_name">দৈনিক শৃঙ্খলা অনুস্মারক</string>
+    <string name="reminder_channel_desc">অভ্যাস, রুটিন, মনোযোগ এবং সন্ধ্যা পর্যালোচনার নিরপেক্ষ অনুস্মারক</string>
+    <string name="reminder_habits_title">দৈনিক শৃঙ্খলা যাচাই</string>
+    <string name="reminder_habits_body">আপনার প্রতিদিনের অভ্যাসের সময় হয়েছে। নিয়মিত ছোট পদক্ষেপ চরিত্র গঠন করে।</string>
+    <string name="reminder_routine_title">রুটিন অনুশীলন</string>
+    <string name="reminder_routine_body">আপনার পরবর্তী রুটিন ব্লকের জন্য প্রস্তুত হোন।</string>
+    <string name="reminder_focus_title">মনোযোগ সেশন প্রস্তুত</string>
+    <string name="reminder_focus_body">বিক্ষেপ দূরে রেখে আপনার নির্ধারিত গভীর মনোযোগের সময় শুরু করুন।</string>
+    <string name="reminder_goals_title">লক্ষ্য পর্যালোচনা</string>
+    <string name="reminder_goals_body">আপনার মাইলফলকগুলো দেখুন এবং দীর্ঘমেয়াদী লক্ষ্যে স্থির থাকুন।</string>
+    <string name="reminder_reflection_title">সন্ধ্যা পর্যালোচনা</string>
+    <string name="reminder_reflection_body">আজকের শিক্ষা, সাফল্য এবং মানসিক অবস্থা পর্যালোচনার শান্ত সময়।</string>
+    <string name="reminder_masked_title">IRON MIND</string>
+    <string name="reminder_masked_body">আপনার নির্ধারিত চেক-ইনের সময় হয়েছে।</string>
+
+    <!-- Notification Permission & Channel State (Bangla) -->
+    <string name="notification_permission_needed_title">বিজ্ঞপ্তি বন্ধ রয়েছে</string>
+    <string name="notification_permission_needed_desc">আপনার নির্ধারিত অনুস্মারক সময়মতো পেতে সিস্টেম সেটিংস থেকে বিজ্ঞপ্তির অনুমতি চালু করুন।</string>
+    <string name="notification_channel_disabled_desc">সিস্টেম সেটিংসে বিজ্ঞপ্তি বা অনুস্মারক চ্যানেল বন্ধ করা আছে।</string>
+    <string name="notification_open_settings">বিজ্ঞপ্তি সেটিংস খুলুন</string>
+    <string name="notification_enable_permission">বিজ্ঞপ্তির অনুমতি দিন</string>
+
+    <!-- Settings -> Notifications & Reminder Health Diagnostics (Bangla) -->
+    <string name="settings_section_notifications">বিজ্ঞপ্তি</string>
+    <string name="settings_notifications_subtitle">ডেলিভারি পরীক্ষা, টেস্ট অ্যালার্ট এবং ব্যাটারি অবস্থা</string>
+    <string name="reminder_health_title">অনুস্মারকের স্বাস্থ্য</string>
+    <string name="reminder_health_permission">বিজ্ঞপ্তির অনুমতি</string>
+    <string name="reminder_health_channels">চ্যানেল সক্রিয়</string>
+    <string name="reminder_health_scheduled">নির্ধারিত অনুস্মারক</string>
+    <string name="reminder_health_battery">ব্যাটারি অপটিমাইজেশন</string>
+    <string name="reminder_health_granted">অনুমোদিত</string>
+    <string name="reminder_health_denied">বাতিলকৃত</string>
+    <string name="reminder_health_enabled">সক্রিয়</string>
+    <string name="reminder_health_disabled">বন্ধ</string>
+    <string name="reminder_health_unrestricted">অবারিত</string>
+    <string name="reminder_health_optimized">অপটিমাইজড</string>
+    <string name="reminder_health_battery_btn">ব্যাটারি সেটিংস</string>
+    <string name="reminder_health_scheduled_format">%1$dটি সক্রিয় • পরবর্তী: %2$s</string>
+    <string name="reminder_health_none_scheduled">০টি সক্রিয়</string>
+    <string name="reminder_health_inexact_note">নোট: সঠিক অ্যালার্ম ব্যবহার না করায় কিছু ফোনে অনুস্মারক কয়েক মিনিট দেরিতে আসতে পারে।</string>
+    <string name="notification_send_test_now">এখনই টেস্ট বিজ্ঞপ্তি পাঠান</string>
+    <string name="notification_test_in_1_min">১ মিনিটে টেস্ট</string>
+    <string name="notification_test_title">টেস্ট বিজ্ঞপ্তি</string>
+    <string name="notification_test_body">এই ডিভাইসে বিজ্ঞপ্তি সঠিকভাবে কাজ করছে।</string>
+    <string name="notification_test_sent">টেস্ট বিজ্ঞপ্তি পাঠানো হয়েছে।</string>
+    <string name="notification_test_1min_scheduled">১ মিনিটের টেস্ট অনুস্মারক নির্ধারণ করা হয়েছে।</string>
+    <string name="notification_test_blocked">বিজ্ঞপ্তি ব্লক করা আছে। প্রথমে বিজ্ঞপ্তি সেটিংস থেকে চালু করুন।</string>
+
+    <!-- Dashboard Weekly Consistency Streak Card (Bangla) -->
+    <string name="home_weekly_streak_title">সাপ্তাহিক ধারাবাহিকতা</string>
+    <string name="home_weekly_streak_subtitle">দৈনিক শৃঙ্খলার লক্ষ্য • গত ৭ দিন</string>
+    <string name="home_weekly_streak_badge">%1$d দিনের ধারা</string>
+    <string name="home_weekly_avg_badge">%1$d%% গড়</string>
+    <string name="home_weekly_streak_empty_tip">৭ দিনের ধারাবাহিকতা শুরু করতে আজ একটি অভ্যাস বা মনোযোগ সেশন সম্পন্ন করুন।</string>
+    <string name="home_weekly_day_score_label">%1$s • %2$d%%</string>
+    <string name="home_weekly_day_habits_chip">অভ্যাস %1$d/%2$d</string>
+    <string name="home_weekly_day_focus_chip">মনোযোগ %1$dমি</string>
+    <string name="home_weekly_day_clean_chip">পরিচ্ছন্ন দিন</string>
+    <string name="home_weekly_goal_met">লক্ষ্য পূর্ণ</string>
+
+    <!-- Biometric Security & Section Lock (বাংলা) -->
+    <string name="biometric_prompt_title">আপনার পরিচয় যাচাই করুন</string>
+    <string name="biometric_prompt_app_subtitle">IRON MIND খুলতে আপনার আঙ্গুলের ছাপ বা ডিভাইস লক ব্যবহার করুন</string>
+    <string name="biometric_prompt_section_subtitle">%1$s আনলক করতে আঙ্গুলের ছাপ বা ডিভাইস লক ব্যবহার করুন</string>
+    <string name="biometric_prompt_confirm_toggle_subtitle">নিরাপত্তা সেটিংস পরিবর্তন করতে আঙ্গুলের ছাপ বা ডিভাইস লক যাচাই করুন</string>
+    <string name="biometric_prompt_cancel">বাতিল</string>
+    <string name="biometric_unlock_button">আঙ্গুলের ছাপ / পিন দিয়ে আনলক করুন</string>
+    <string name="biometric_go_back_button">ফিরে যান</string>
+    <string name="biometric_enroll_button">আঙ্গুলের ছাপ / স্ক্রিন লক সেট করুন</string>
+    <string name="biometric_status_ready">আঙ্গুলের ছাপ ও স্ক্রিন লক প্রস্তুত</string>
+    <string name="biometric_status_none_enrolled">এই ডিভাইসে কোনো আঙ্গুলের ছাপ বা স্ক্রিন লক সেট করা নেই</string>
+    <string name="biometric_status_unavailable">এই ডিভাইসে বায়োমেট্রিক হার্ডওয়্যার পাওয়া যায়নি</string>
+    <string name="biometric_section_locked_title">%1$s লক করা আছে</string>
+    <string name="biometric_section_locked_desc">এই সংবেদনশীল অংশটি সুরক্ষিত। এটি দেখতে আপনার আঙ্গুলের ছাপ বা স্ক্রিন লক যাচাই করুন।</string>
+    <string name="biometric_locked_sections_title">সংবেদনশীল অংশ লক করুন</string>
+    <string name="biometric_locked_sections_desc">অ্যাপ খোলা থাকলেও নির্বাচিত অংশগুলো খোলার সময় প্রতিবার আঙ্গুলের ছাপ যাচাই করতে হবে।</string>
+    <string name="biometric_lock_now_button">এখনই অ্যাপ লক করুন</string>
+    <string name="biometric_auth_cancelled">যাচাইকরণ বাতিল হয়েছে। আবার চেষ্টা করতে নিচে ট্যাপ করুন।</string>
+    <string name="biometric_auth_failed">আঙ্গুলের ছাপ মেলেনি। আবার চেষ্টা করুন।</string>
+    <string name="biometric_auth_lockout">অনেকবার ভুল চেষ্টা হয়েছে। ডিভাইস পিন/প্যাটার্ন ব্যবহার করুন বা কিছুক্ষণ পর চেষ্টা করুন।</string>
+    <string name="biometric_setup_required_msg">প্রথমে অ্যান্ড্রয়েড সেটিংস থেকে আঙ্গুলের ছাপ বা স্ক্রিন লক সেট করুন।</string>
+
+    <!-- Daily Affirmations & Motivational Quotes (বাংলা) -->
+    <string name="action_affirmations">ইতিবাচক বাণী</string>
+    <string name="affirmations_title">দৈনিক ইতিবাচক বাণী</string>
+    <string name="affirmations_subtitle">অনুপ্রেরণামূলক উক্তি সংরক্ষণ ও পাঠ করুন</string>
+    <string name="affirmations_today_spotlight">আজকের অনুপ্রেরণা</string>
+    <string name="affirmations_next_quote">পরবর্তী উক্তি</string>
+    <string name="affirmations_manage_hint">উক্তি পরিচালনা করতে ট্যাপ করুন</string>
+    <string name="affirmations_filter_all">সবগুলো</string>
+    <string name="affirmations_filter_favorites">প্রিয়</string>
+    <string name="affirmations_cat_discipline">শৃঙ্খলা</string>
+    <string name="affirmations_cat_mindset">মানসিকতা</string>
+    <string name="affirmations_cat_resilience">সহনশীলতা</string>
+    <string name="affirmations_cat_focus">মনোযোগ</string>
+    <string name="affirmations_cat_custom">নিজস্ব</string>
+    <string name="affirmations_add_button">উক্তি যোগ করুন</string>
+    <string name="affirmations_load_starter">প্রাথমিক উক্তি যোগ করুন</string>
+    <string name="affirmations_empty_title">এখনও কোনো উক্তি সংরক্ষিত নেই</string>
+    <string name="affirmations_empty_desc">প্রতিদিন আপনার মানসিকতাকে দৃঢ় রাখতে অনুপ্রেরণামূলক উক্তি সংরক্ষণ করুন।</string>
+    <string name="affirmations_dialog_add_title">নতুন অনুপ্রেরণামূলক উক্তি</string>
+    <string name="affirmations_dialog_edit_title">উক্তি সম্পাদনা করুন</string>
+    <string name="affirmations_quote_label">উক্তি বা ইতিবাচক বাণী</string>
+    <string name="affirmations_quote_placeholder">শৃঙ্খলাই প্রকৃত স্বাধীনতা এনে দেয়…</string>
+    <string name="affirmations_author_label">লেখক (ঐচ্ছিক)</string>
+    <string name="affirmations_author_placeholder">যেমন: রবীন্দ্রনাথ ঠাকুর</string>
+    <string name="affirmations_category_label">বিভাগ</string>
+    <string name="affirmations_mark_favorite">প্রিয় হিসেবে চিহ্নিত করুন</string>
+    <string name="affirmations_save_button">সংরক্ষণ করুন</string>
+    <string name="affirmations_cancel_button">বাতিল</string>
+    <string name="affirmations_favorite_cd">প্রিয় তালিকায় যোগ বা বাদ দিন</string>
+    <string name="affirmations_edit_cd">উক্তি সম্পাদনা করুন</string>
+    <string name="affirmations_delete_cd">উক্তি মুছুন</string>
+    <string name="affirmations_saved_count">%1$dটি সংরক্ষিত উক্তি</string>
+    <string name="affirmations_starter_1_quote">আপনি এখন কী চান এবং জীবনে সবচেয়ে বেশি কী চান—এই দুটির মধ্যে সঠিকটি বেছে নেওয়াই শৃঙ্খলা।</string>
+    <string name="affirmations_starter_1_author">আব্রাহাম লিঙ্কন</string>
+    <string name="affirmations_starter_2_quote">বাইরের ঘটনার ওপর নয়, আপনার মনের ওপরই আপনার পূর্ণ নিয়ন্ত্রণ রয়েছে। এটি অনুধাবন করলেই আপনি শক্তি পাবেন।</string>
+    <string name="affirmations_starter_2_author">মার্কাস অরেলিয়াস</string>
+    <string name="affirmations_starter_3_quote">প্রতিদিনের ছোট ছোট উন্নতি সময়ের সাথে অসাধারণ সাফল্য এনে দেয়।</string>
+    <string name="affirmations_starter_3_author">রবিন শর্মা</string>
+    <string name="affirmations_starter_4_quote">এগিয়ে যাওয়ার মূল রহস্য হলো এখনই শুরু করা।</string>
+    <string name="affirmations_starter_4_author">মার্ক টোয়েন</string>
 </resources>
 

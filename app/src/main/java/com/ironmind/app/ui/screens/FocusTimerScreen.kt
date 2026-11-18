@@ -1,5 +1,9 @@
 package com.ironmind.app.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -9,8 +13,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -22,13 +28,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.ironmind.app.R
 import com.ironmind.app.service.FocusTimerService
+import com.ironmind.app.service.reminder.NotificationHelper
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.FocusPreset
@@ -727,13 +739,62 @@ fun ReminderSettingsDialog(
     viewModel: FocusViewModel,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val prefs = remember { viewModel.getReminderPreferences() }
+
     var quietHoursEnabled by remember { mutableStateOf(prefs.isQuietHoursEnabled) }
     var habitsEnabled by remember { mutableStateOf(prefs.isHabitsReminderEnabled) }
     var routineEnabled by remember { mutableStateOf(prefs.isRoutineReminderEnabled) }
     var focusEnabled by remember { mutableStateOf(prefs.isFocusReminderEnabled) }
     var goalsEnabled by remember { mutableStateOf(prefs.isGoalsReminderEnabled) }
     var reflectionEnabled by remember { mutableStateOf(prefs.isReflectionReminderEnabled) }
+
+    var hasPermission by remember { mutableStateOf(NotificationHelper.hasNotificationPermission(context)) }
+    var channelsEnabled by remember { mutableStateOf(NotificationHelper.areReminderChannelsEnabled(context)) }
+    var permissionDeniedExplicitly by remember { mutableStateOf(false) }
+
+    val refreshNotificationStatus = {
+        hasPermission = NotificationHelper.hasNotificationPermission(context)
+        channelsEnabled = NotificationHelper.areReminderChannelsEnabled(context)
+        if (hasPermission && channelsEnabled) {
+            permissionDeniedExplicitly = false
+        }
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                refreshNotificationStatus()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        refreshNotificationStatus()
+        permissionDeniedExplicitly = !isGranted
+        if (isGranted) {
+            viewModel.rescheduleReminders()
+        }
+    }
+
+    val ensurePermissionWhenEnabling: (Boolean) -> Unit = { enabled ->
+        if (enabled) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                !NotificationHelper.hasNotificationPermission(context)
+            ) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                refreshNotificationStatus()
+            }
+        }
+    }
+
+    val anyReminderActive = habitsEnabled || routineEnabled || focusEnabled || goalsEnabled || reflectionEnabled
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -750,7 +811,9 @@ fun ReminderSettingsDialog(
         },
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 // Privacy notice badge
@@ -770,13 +833,55 @@ fun ReminderSettingsDialog(
                     )
                 }
 
+                // Inline permission / channel blocked warning with Settings deep-link
+                if (anyReminderActive && (!hasPermission || !channelsEnabled || permissionDeniedExplicitly)) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f))
+                            .border(
+                                1.dp,
+                                MaterialTheme.colorScheme.error.copy(alpha = 0.4f),
+                                RoundedCornerShape(10.dp)
+                            )
+                            .padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (!hasPermission) R.string.notification_permission_needed_desc
+                                else R.string.notification_channel_disabled_desc
+                            ),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                lineHeight = 16.sp
+                            )
+                        )
+                        OutlinedButton(
+                            onClick = { NotificationHelper.openAppNotificationSettings(context) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("dialog_open_notification_settings_btn")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.notification_open_settings),
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                        }
+                    }
+                }
+
                 // Quiet hours switch
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(
                             text = stringResource(R.string.reminder_quiet_hours_label),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
@@ -792,32 +897,58 @@ fun ReminderSettingsDialog(
                             quietHoursEnabled = it
                             prefs.isQuietHoursEnabled = it
                         },
+                        modifier = Modifier.testTag("switch_quiet_hours"),
                         colors = SwitchDefaults.colors(checkedThumbColor = MaterialTheme.colorScheme.primary)
                     )
                 }
 
-                Divider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 // Per-module toggles
-                ModuleReminderRow("Daily Habits", habitsEnabled) {
+                ModuleReminderRow(
+                    title = "Daily Habits",
+                    checked = habitsEnabled,
+                    testTag = "switch_reminder_habits"
+                ) {
                     habitsEnabled = it
                     prefs.isHabitsReminderEnabled = it
+                    ensurePermissionWhenEnabling(it)
                 }
-                ModuleReminderRow("Routine Ritual", routineEnabled) {
+                ModuleReminderRow(
+                    title = "Routine Ritual",
+                    checked = routineEnabled,
+                    testTag = "switch_reminder_routine"
+                ) {
                     routineEnabled = it
                     prefs.isRoutineReminderEnabled = it
+                    ensurePermissionWhenEnabling(it)
                 }
-                ModuleReminderRow("Focus Session", focusEnabled) {
+                ModuleReminderRow(
+                    title = "Focus Session",
+                    checked = focusEnabled,
+                    testTag = "switch_reminder_focus"
+                ) {
                     focusEnabled = it
                     prefs.isFocusReminderEnabled = it
+                    ensurePermissionWhenEnabling(it)
                 }
-                ModuleReminderRow("Goal Midday Check", goalsEnabled) {
+                ModuleReminderRow(
+                    title = "Goal Midday Check",
+                    checked = goalsEnabled,
+                    testTag = "switch_reminder_goals"
+                ) {
                     goalsEnabled = it
                     prefs.isGoalsReminderEnabled = it
+                    ensurePermissionWhenEnabling(it)
                 }
-                ModuleReminderRow("Evening Reflection", reflectionEnabled) {
+                ModuleReminderRow(
+                    title = "Evening Reflection",
+                    checked = reflectionEnabled,
+                    testTag = "switch_reminder_reflection"
+                ) {
                     reflectionEnabled = it
                     prefs.isReflectionReminderEnabled = it
+                    ensurePermissionWhenEnabling(it)
                 }
             }
         },
@@ -826,8 +957,16 @@ fun ReminderSettingsDialog(
                 text = stringResource(R.string.btn_confirm),
                 onClick = {
                     viewModel.rescheduleReminders()
-                    onDismiss()
-                }
+                    if (anyReminderActive &&
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        !NotificationHelper.hasNotificationPermission(context)
+                    ) {
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        onDismiss()
+                    }
+                },
+                modifier = Modifier.testTag("reminder_dialog_confirm_btn")
             )
         }
     )
@@ -837,20 +976,25 @@ fun ReminderSettingsDialog(
 private fun ModuleReminderRow(
     title: String,
     checked: Boolean,
+    testTag: String,
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+            modifier = Modifier.weight(1f).padding(end = 8.dp)
         )
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
+            modifier = Modifier.testTag(testTag),
             colors = SwitchDefaults.colors(checkedThumbColor = MaterialTheme.colorScheme.primary)
         )
     }

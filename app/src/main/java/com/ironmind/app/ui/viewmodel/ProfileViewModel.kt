@@ -6,12 +6,23 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironmind.app.R
 import com.ironmind.app.data.local.AppDatabase
 import com.ironmind.app.data.local.dao.UserStatsDao
 import com.ironmind.app.data.local.entity.UserStatsEntity
+import com.ironmind.app.service.reminder.IronReminderManager
+import com.ironmind.app.service.reminder.NotificationHelper
+import com.ironmind.app.service.reminder.ReminderHealthSnapshot
+import com.ironmind.app.service.security.AutoLockTimeout
+import com.ironmind.app.service.security.BiometricAvailability
+import com.ironmind.app.service.security.BiometricPromptHelper
+import com.ironmind.app.service.security.BiometricSecurityManager
+import com.ironmind.app.service.security.SecurityLockState
+import com.ironmind.app.service.security.SensitiveSection
 import com.ironmind.app.util.LevelBadgeRules
 import com.ironmind.app.util.LevelTier
 import com.ironmind.app.util.XpRules
+import com.ironmind.app.util.faith.FaithReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +41,8 @@ data class ProfileUiState(
     val celebrationTier: LevelTier? = null,
     val avatarUri: String? = null,
     val isBiometricLockEnabled: Boolean = false,
+    val lockedSections: Set<SensitiveSection> = emptySet(),
+    val biometricAvailability: BiometricAvailability = BiometricAvailability.READY,
     val isFlagSecureEnabled: Boolean = false,
     val isMaskNotificationsEnabled: Boolean = true,
     val autoLockTimeout: String = "IMMEDIATE", // IMMEDIATE, 1MIN, 5MIN
@@ -37,7 +50,9 @@ data class ProfileUiState(
     val fontSize: String = "NORMAL", // NORMAL, LARGE
     val appTheme: String = "DARK", // DARK, LIGHT, SYSTEM
     val isDeleteDataInProgress: Boolean = false,
-    val dataWipedSuccessfully: Boolean = false
+    val dataWipedSuccessfully: Boolean = false,
+    val reminderHealth: ReminderHealthSnapshot? = null,
+    val notificationDiagnosticMessageRes: Int? = null
 )
 
 @HiltViewModel
@@ -46,8 +61,13 @@ class ProfileViewModel @Inject constructor(
     private val userStatsDao: UserStatsDao,
     private val appDatabase: AppDatabase,
     private val userPreferencesDataStore: com.ironmind.app.data.local.datastore.UserPreferencesDataStore,
-    private val languagePreferenceManager: com.ironmind.app.data.local.datastore.LanguagePreferenceManager
+    private val languagePreferenceManager: com.ironmind.app.data.local.datastore.LanguagePreferenceManager,
+    private val reminderManager: IronReminderManager,
+    private val faithReminderScheduler: FaithReminderScheduler,
+    private val biometricSecurityManager: BiometricSecurityManager
 ) : ViewModel() {
+
+    val securityState: StateFlow<SecurityLockState> = biometricSecurityManager.state
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences("iron_mind_profile_prefs", Context.MODE_PRIVATE)
@@ -57,9 +77,26 @@ class ProfileViewModel @Inject constructor(
 
     init {
         loadPreferences()
+        observeSecurityState()
+        refreshBiometricAvailability()
         observeUserStats()
         observeAppTheme()
         observeLanguage()
+        refreshReminderHealth()
+    }
+
+    private fun observeSecurityState() {
+        viewModelScope.launch {
+            biometricSecurityManager.state.collect { security ->
+                _uiState.update {
+                    it.copy(
+                        isBiometricLockEnabled = security.isAppLockEnabled,
+                        lockedSections = security.lockedSections,
+                        autoLockTimeout = security.autoLockTimeout.key
+                    )
+                }
+            }
+        }
     }
 
     private fun observeLanguage() {
@@ -151,13 +188,40 @@ class ProfileViewModel @Inject constructor(
         _uiState.update { it.copy(avatarUri = uriString) }
     }
 
+    fun refreshBiometricAvailability() {
+        val availability = BiometricPromptHelper.checkBiometricAvailability(context)
+        _uiState.update { it.copy(biometricAvailability = availability) }
+    }
+
+    fun setBiometricPromptActive(active: Boolean) {
+        biometricSecurityManager.setBiometricPromptActive(active)
+    }
+
     fun setBiometricLock(enabled: Boolean) {
-        prefs.edit().putBoolean("pref_biometric_lock", enabled).apply()
-        _uiState.update { it.copy(isBiometricLockEnabled = enabled) }
+        biometricSecurityManager.setAppLockEnabled(enabled)
+    }
+
+    fun setSectionLocked(section: SensitiveSection, locked: Boolean) {
+        biometricSecurityManager.setSectionLocked(section, locked)
+    }
+
+    fun unlockSection(section: SensitiveSection) {
+        biometricSecurityManager.unlockSection(section)
+    }
+
+    fun lockAppNow() {
+        biometricSecurityManager.lockAppNow()
+    }
+
+    fun onNavigationRouteChanged(route: String?) {
+        biometricSecurityManager.onRouteChanged(route)
     }
 
     fun setFlagSecure(enabled: Boolean) {
         prefs.edit().putBoolean("pref_flag_secure", enabled).apply()
+        viewModelScope.launch {
+            userPreferencesDataStore.setHideFromRecentApps(enabled)
+        }
         _uiState.update { it.copy(isFlagSecureEnabled = enabled) }
     }
 
@@ -167,8 +231,7 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun setAutoLockTimeout(timeout: String) {
-        prefs.edit().putString("pref_auto_lock_timeout", timeout).apply()
-        _uiState.update { it.copy(autoLockTimeout = timeout) }
+        biometricSecurityManager.setAutoLockTimeout(AutoLockTimeout.fromKey(timeout))
     }
 
     fun setLanguage(lang: String) {
@@ -190,16 +253,86 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
+    fun refreshReminderHealth(rescheduleIfReady: Boolean = false) {
+        viewModelScope.launch {
+            NotificationHelper.ensureChannelsCreated(context, _uiState.value.selectedLanguage)
+            if (rescheduleIfReady &&
+                NotificationHelper.hasNotificationPermission(context) &&
+                NotificationHelper.areReminderChannelsEnabled(context)
+            ) {
+                reminderManager.scheduleAllActiveReminders()
+                faithReminderScheduler.rescheduleAllActiveFaithReminders()
+            }
+            val snapshot = reminderManager.getReminderHealthSnapshot()
+            _uiState.update { it.copy(reminderHealth = snapshot) }
+        }
+    }
+
+    fun sendTestNotificationNow() {
+        viewModelScope.launch {
+            val lang = _uiState.value.selectedLanguage
+            val sent = NotificationHelper.sendImmediateTestNotification(context, lang)
+            val snapshot = reminderManager.getReminderHealthSnapshot()
+            _uiState.update {
+                it.copy(
+                    reminderHealth = snapshot,
+                    notificationDiagnosticMessageRes = if (sent) {
+                        R.string.notification_test_sent
+                    } else {
+                        R.string.notification_test_blocked
+                    }
+                )
+            }
+        }
+    }
+
+    fun scheduleOneMinuteTestNotification() {
+        viewModelScope.launch {
+            NotificationHelper.ensureChannelsCreated(context, _uiState.value.selectedLanguage)
+            if (!NotificationHelper.hasNotificationPermission(context) ||
+                !NotificationHelper.areReminderChannelsEnabled(context)
+            ) {
+                _uiState.update {
+                    it.copy(
+                        reminderHealth = reminderManager.getReminderHealthSnapshot(),
+                        notificationDiagnosticMessageRes = R.string.notification_test_blocked
+                    )
+                }
+                return@launch
+            }
+            val triggerAt = reminderManager.scheduleOneMinuteTestReminder()
+            val snapshot = reminderManager.getReminderHealthSnapshot()
+            _uiState.update {
+                it.copy(
+                    reminderHealth = snapshot,
+                    notificationDiagnosticMessageRes = if (triggerAt != null) {
+                        R.string.notification_test_1min_scheduled
+                    } else {
+                        R.string.notification_test_blocked
+                    }
+                )
+            }
+        }
+    }
+
+    fun clearDiagnosticMessage() {
+        _uiState.update { it.copy(notificationDiagnosticMessageRes = null) }
+    }
+
     fun wipeAllLocalData() {
         viewModelScope.launch {
             _uiState.update { it.copy(isDeleteDataInProgress = true) }
             withContext(Dispatchers.IO) {
                 try {
+                    reminderManager.cancelAllReminders()
+                    faithReminderScheduler.cancelAllFaithReminders()
+
                     // Purge every local database table
                     appDatabase.clearAllTables()
 
-                    // Reset SharedPreferences and DataStore
+                    // Reset SharedPreferences, Security Manager, and DataStore
                     prefs.edit().clear().apply()
+                    biometricSecurityManager.resetAllSecurityPrefs()
                     userPreferencesDataStore.clearPreferences()
 
                     // Re-seed clean guest user stats
@@ -221,6 +354,7 @@ class ProfileViewModel @Inject constructor(
                     avatarUri = null
                 )
             }
+            refreshReminderHealth()
         }
     }
 
