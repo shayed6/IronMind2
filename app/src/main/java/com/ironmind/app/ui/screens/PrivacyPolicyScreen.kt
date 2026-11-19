@@ -105,42 +105,35 @@ fun PrivacyPolicyScreen(
                 body = stringResource(R.string.privacy_biometrics_body)
             )
 
-            // 5. Advertisements
-            PrivacySectionCard(
-                icon = Icons.Default.AdsClick,
-                title = stringResource(R.string.privacy_ads_title),
-                body = stringResource(R.string.privacy_ads_body)
-            )
-
-            // 6. Deleting Your Data
+            // 5. Deleting Your Data
             PrivacySectionCard(
                 icon = Icons.Default.DeleteSweep,
                 title = stringResource(R.string.privacy_delete_title),
                 body = stringResource(R.string.privacy_delete_body)
             )
 
-            // 7. Children
+            // 6. Children
             PrivacySectionCard(
                 icon = Icons.Default.ChildCare,
                 title = stringResource(R.string.privacy_children_title),
                 body = stringResource(R.string.privacy_children_body)
             )
 
-            // 8. Future Features
+            // 7. Future Features
             PrivacySectionCard(
                 icon = Icons.Default.CardGiftcard,
                 title = stringResource(R.string.privacy_future_title),
                 body = stringResource(R.string.privacy_future_body)
             )
 
-            // 9. Changes to This Policy
+            // 8. Changes to This Policy
             PrivacySectionCard(
                 icon = Icons.Default.Update,
                 title = stringResource(R.string.privacy_changes_title),
                 body = stringResource(R.string.privacy_changes_body)
             )
 
-            // 10. Contact (with actionable links)
+            // 9. Contact (with actionable links)
             IronCard(hasGoldGlow = true) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

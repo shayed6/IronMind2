@@ -45,6 +45,7 @@ import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.FocusPreset
 import com.ironmind.app.ui.viewmodel.FocusViewModel
+import com.ironmind.app.util.locale.currentAppLocale
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -497,7 +498,7 @@ fun FocusTimerScreen(
                                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
                                         )
                                         Text(
-                                            text = session.startedAt.format(DateTimeFormatter.ofPattern("MMM dd, HH:mm")),
+                                            text = session.startedAt.format(DateTimeFormatter.ofPattern("MMM dd, HH:mm", currentAppLocale())),
                                             style = MaterialTheme.typography.labelSmall.copy(color = TextMuted)
                                         )
                                     }
@@ -534,7 +535,7 @@ fun FocusTimerScreen(
                 )
             }
 
-            // Post-Session Summary Dialog with AdSlot
+            // Post-Session Summary Dialog
             if (uiState.completedSummary != null && !uiState.showRatingDialog) {
                 FocusSessionSummaryDialog(
                     summary = uiState.completedSummary!!,
@@ -708,10 +709,6 @@ fun FocusSessionSummaryDialog(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
-
-                // Dedicated AdSlot: Light banner on session summary only (never while running)
-                Spacer(modifier = Modifier.height(4.dp))
-                AdSlot(modifier = Modifier.fillMaxWidth())
             }
         },
         confirmButton = {

@@ -121,12 +121,7 @@ class ProfileViewModel @Inject constructor(
         val flagSecure = prefs.getBoolean("pref_flag_secure", false)
         val maskNotifs = prefs.getBoolean("pref_mask_notifications", true)
         val autoLock = prefs.getString("pref_auto_lock_timeout", "IMMEDIATE") ?: "IMMEDIATE"
-        val currentLocales = AppCompatDelegate.getApplicationLocales()
-        val lang = if (!currentLocales.isEmpty) {
-            currentLocales[0]?.language ?: "en"
-        } else {
-            prefs.getString("pref_app_language", "en") ?: "en"
-        }
+        val lang = languagePreferenceManager.initialLanguageCode
         val font = prefs.getString("pref_font_size", "NORMAL") ?: "NORMAL"
 
         _uiState.update {
@@ -235,9 +230,10 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun setLanguage(lang: String) {
+        val safeCode = com.ironmind.app.data.local.datastore.AppLanguage.normalizeCode(lang)
+        _uiState.update { it.copy(selectedLanguage = safeCode) }
         viewModelScope.launch {
-            languagePreferenceManager.setLanguage(lang)
-            _uiState.update { it.copy(selectedLanguage = lang) }
+            languagePreferenceManager.setLanguage(safeCode)
         }
     }
 
@@ -341,6 +337,7 @@ class ProfileViewModel @Inject constructor(
                     e.printStackTrace()
                 }
             }
+            languagePreferenceManager.setLanguage(com.ironmind.app.data.local.datastore.AppLanguage.ENGLISH)
             _uiState.update {
                 it.copy(
                     isDeleteDataInProgress = false,

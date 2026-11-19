@@ -143,9 +143,6 @@ fun RoutinePlannerScreen(
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
-
-                // AdSlot placeholder reserved at bottom of Routine list screen
-                AdSlot()
             }
         }
     }

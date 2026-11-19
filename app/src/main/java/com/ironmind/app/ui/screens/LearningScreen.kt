@@ -28,11 +28,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.ironmind.app.R
+import com.ironmind.app.data.local.datastore.AppLanguage
 import com.ironmind.app.data.repository.LessonWithProgress
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.LearningViewModel
-import java.util.Locale
+import com.ironmind.app.util.locale.currentAppLanguage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,7 +42,7 @@ fun LearningScreen(
     onNavigateBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val isBangla = Locale.getDefault().language == "bn"
+    val isBangla = currentAppLanguage() == AppLanguage.BANGLA
 
     val snackbarHostState = remember { SnackbarHostState() }
     val xpAwardedMsg = stringResource(R.string.learning_xp_awarded)
@@ -283,11 +284,6 @@ fun LearningScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 4.dp, vertical = 6.dp)
                 )
-            }
-
-            // Banner ad slot at bottom of lesson list
-            item {
-                AdSlot(modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
             }
         }
     }
@@ -618,10 +614,7 @@ fun LessonDetailDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Banner ad slot at bottom of lesson detail view
-                AdSlot(modifier = Modifier.padding(bottom = 16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
             }
         }
     }

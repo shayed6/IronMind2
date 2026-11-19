@@ -28,6 +28,7 @@ import com.ironmind.app.data.repository.AnalyticsRange
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.AnalyticsViewModel
+import com.ironmind.app.util.locale.currentAppLocale
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -167,7 +168,8 @@ fun AnalyticsScreen(
                     ) {
                         val firstDate = dataPoints.firstOrNull()?.first
                         val lastDate = dataPoints.lastOrNull()?.first
-                        val formatter = DateTimeFormatter.ofPattern("MMM d")
+                        val appLocale = currentAppLocale()
+                        val formatter = DateTimeFormatter.ofPattern("MMM d", appLocale)
                         Text(
                             text = firstDate?.format(formatter) ?: "",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -291,13 +293,6 @@ fun AnalyticsScreen(
                         lineHeight = 14.sp
                     )
                 }
-            }
-
-            // AdSlot below the report
-            item {
-                com.ironmind.app.ui.components.AdSlot(
-                    modifier = Modifier.padding(top = 8.dp, bottom = 16.dp)
-                )
             }
         }
     }

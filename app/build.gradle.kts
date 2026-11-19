@@ -178,10 +178,6 @@ dependencies {
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
 
-  // Google AdMob & UMP (User Messaging Platform) Consent
-  implementation(libs.play.services.ads)
-  implementation(libs.user.messaging.platform)
-
   // Approximate location for Faith prayer times (one-time fix)
   implementation(libs.play.services.location)
 

@@ -27,11 +27,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.ironmind.app.R
+import com.ironmind.app.data.local.datastore.AppLanguage
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.ProfileViewModel
 import com.ironmind.app.util.LevelBadgeArtwork
-import java.util.Locale
+import com.ironmind.app.util.locale.currentAppLanguage
 
 data class ProfileMenuItem(
     val titleRes: Int,
@@ -54,12 +55,11 @@ fun ProfileScreen(
     onNavigateToLearning: () -> Unit,
     onNavigateToAffirmations: () -> Unit,
     onNavigateToPrivacy: () -> Unit,
-    onNavigateToTerms: () -> Unit,
-    onReplayOnboarding: () -> Unit
+    onNavigateToTerms: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
-    val isBangla = Locale.getDefault().language == "bn"
+    val isBangla = currentAppLanguage() == AppLanguage.BANGLA
 
     // Dialogs for info modals
     var showAboutDialog by remember { mutableStateOf(false) }
@@ -319,13 +319,6 @@ fun ProfileScreen(
                     }
                 }
             }
-
-            // Onboarding Replay Action
-            OutlinedGoldButton(
-                text = stringResource(R.string.profile_replay_onboarding),
-                onClick = onReplayOnboarding,
-                modifier = Modifier.fillMaxWidth()
-            )
 
             Spacer(modifier = Modifier.height(16.dp))
         }

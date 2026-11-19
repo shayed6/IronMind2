@@ -36,12 +36,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ironmind.app.R
+import com.ironmind.app.data.local.datastore.AppLanguage
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.DaySummary
 import com.ironmind.app.ui.viewmodel.HomeViewModel
 import com.ironmind.app.util.LevelBadgeArtwork
 import com.ironmind.app.util.LevelBadgeRules
+import com.ironmind.app.util.locale.currentAppLanguage
+import com.ironmind.app.util.locale.currentAppLocale
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -82,8 +85,8 @@ fun HomeScreen(
     }
 
     val currentTier = LevelBadgeRules.getTierForLevel(uiState.currentLevel)
-    val appLocale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
-    val isBangla = appLocale.language == "bn"
+    val appLocale = currentAppLocale()
+    val isBangla = currentAppLanguage() == AppLanguage.BANGLA
 
     // Time-based greeting ("Good morning / afternoon / evening, Comrade")
     val greetingRes = remember {
@@ -447,20 +450,6 @@ fun HomeScreen(
         }
 
         // ==========================================
-        // 3B. WEEKLY CONSISTENCY STREAK (Last 7 Days)
-        // ==========================================
-        if (uiState.lastSevenDaysConsistency.isNotEmpty()) {
-            WeeklyConsistencyStreakCard(
-                points = uiState.lastSevenDaysConsistency,
-                streakDays = uiState.weeklyConsistencyStreakDays,
-                averagePercent = uiState.weeklyAveragePercent,
-                selectedIndex = selectedStreakDayIndex,
-                onSelectDay = { index -> selectedStreakDayIndex = index },
-                appLocale = appLocale
-            )
-        }
-
-        // ==========================================
         // 4. SELECTED DAY'S HABITS LIST (Interactive or View-Only)
         // ==========================================
         if (uiState.selectedDateHabits.isNotEmpty()) {
@@ -714,6 +703,20 @@ fun HomeScreen(
         }
 
         // ==========================================
+        // 5B. WEEKLY CONSISTENCY STREAK (Last 7 Days)
+        // ==========================================
+        if (uiState.lastSevenDaysConsistency.isNotEmpty()) {
+            WeeklyConsistencyStreakCard(
+                points = uiState.lastSevenDaysConsistency,
+                streakDays = uiState.weeklyConsistencyStreakDays,
+                averagePercent = uiState.weeklyAveragePercent,
+                selectedIndex = selectedStreakDayIndex,
+                onSelectDay = { index -> selectedStreakDayIndex = index },
+                appLocale = appLocale
+            )
+        }
+
+        // ==========================================
         // 6. MOTIVATIONAL CARD (Daily Affirmation)
         // ==========================================
         val featuredQuote = uiState.featuredAffirmation
@@ -778,11 +781,6 @@ fun HomeScreen(
                 )
             }
         }
-
-        // ==========================================
-        // 7. BOTTOM BANNER AD SLOT
-        // ==========================================
-        AdSlot(modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 

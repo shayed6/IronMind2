@@ -186,9 +186,6 @@ fun GoalsScreen(
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
-
-                // AdSlot placeholder at bottom of Goals list screen
-                AdSlot()
             }
         }
     }

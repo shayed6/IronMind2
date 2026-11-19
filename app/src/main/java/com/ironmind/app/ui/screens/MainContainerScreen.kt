@@ -47,7 +47,7 @@ import com.ironmind.app.ui.viewmodel.FaithViewModel
 
 @Composable
 fun MainContainerScreen(
-    onReplayOnboarding: () -> Unit,
+    onDataWiped: () -> Unit,
     homeViewModel: HomeViewModel = hiltViewModel(),
     habitViewModel: HabitViewModel = hiltViewModel(),
     selfControlViewModel: SelfControlViewModel = hiltViewModel(),
@@ -235,8 +235,7 @@ fun MainContainerScreen(
                     onNavigateToLearning = { navController.navigate("learning") },
                     onNavigateToAffirmations = { navController.navigate("affirmations") },
                     onNavigateToPrivacy = { navController.navigate("privacy") },
-                    onNavigateToTerms = { navController.navigate("terms") },
-                    onReplayOnboarding = onReplayOnboarding
+                    onNavigateToTerms = { navController.navigate("terms") }
                 )
             }
             composable("rewards") {
@@ -330,7 +329,7 @@ fun MainContainerScreen(
                 SettingsScreen(
                     viewModel = profileViewModel,
                     onNavigateBack = { navController.popBackStack() },
-                    onDataWiped = onReplayOnboarding
+                    onDataWiped = onDataWiped
                 )
             }
             composable("terms") {

@@ -1,23 +1,16 @@
 package com.ironmind.app
 
-import android.content.Context
-import android.content.ContextWrapper
-import android.content.res.AssetManager
-import android.content.res.Resources
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -28,6 +21,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.ironmind.app.data.local.datastore.UserPreferencesDataStore
 import com.ironmind.app.navigation.Screen
+import com.ironmind.app.service.reminder.NotificationHelper
 import com.ironmind.app.service.security.BiometricAvailability
 import com.ironmind.app.service.security.BiometricPromptHelper
 import com.ironmind.app.service.security.BiometricSecurityManager
@@ -36,18 +30,11 @@ import com.ironmind.app.ui.screens.MainContainerScreen
 import com.ironmind.app.ui.screens.OnboardingScreen
 import com.ironmind.app.ui.screens.SplashScreen
 import com.ironmind.app.ui.theme.IronMindTheme
+import com.ironmind.app.util.locale.ProvideAppLocale
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-private class LocalizedActivityContextWrapper(
-    base: Context,
-    private val localizedResourcesContext: Context
-) : ContextWrapper(base) {
-    override fun getResources(): Resources = localizedResourcesContext.resources
-    override fun getAssets(): AssetManager = localizedResourcesContext.assets
-}
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -79,16 +66,9 @@ class MainActivity : AppCompatActivity() {
         // Android 16 & 15 enforced edge-to-edge
         enableEdgeToEdge()
 
-        // Sync and restore per-app language from DataStore
+        // Reconcile persisted language with Android per-app language settings without clobbering system choice
         lifecycleScope.launch {
-            languagePreferenceManager.currentLanguageCode.collectLatest { code ->
-                runCatching {
-                    val currentLocales = AppCompatDelegate.getApplicationLocales()
-                    if (currentLocales.isEmpty || currentLocales[0]?.language != code) {
-                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))
-                    }
-                }
-            }
+            languagePreferenceManager.syncWithSystemLocale(fromResume = false)
         }
 
         // Privacy Hook: FLAG_SECURE hides screen content from recent apps switcher and blocks screenshots
@@ -105,37 +85,18 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Privacy-first Google AdMob UMP Consent & SDK Initialization
-        com.ironmind.app.util.IronAdManager.requestConsentAndInit(this)
-
         setContent {
             val appTheme by userPreferencesDataStore.appTheme.collectAsState(initial = "DARK")
-            val languageCode by languagePreferenceManager.currentLanguageCode.collectAsState(initial = "en")
+            val languageCode by languagePreferenceManager.currentLanguageCode.collectAsState(
+                initial = languagePreferenceManager.initialLanguageCode
+            )
 
-            val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-            val baseContext = LocalContext.current
-
-            val localizedConfig = remember(languageCode, configuration) {
-                android.content.res.Configuration(configuration).apply {
-                    val locale = java.util.Locale(languageCode)
-                    setLocale(locale)
-                    setLayoutDirection(locale)
-                }
-            }
-            val localizedContext = remember(languageCode, localizedConfig, baseContext) {
-                val locale = java.util.Locale(languageCode)
-                java.util.Locale.setDefault(locale)
-                val resContext = this@MainActivity.createConfigurationContext(localizedConfig)
-                LocalizedActivityContextWrapper(
-                    base = this@MainActivity,
-                    localizedResourcesContext = resContext
-                )
+            LaunchedEffect(languageCode) {
+                NotificationHelper.ensureChannelsCreated(this@MainActivity, languageCode)
             }
 
-            CompositionLocalProvider(
-                androidx.compose.ui.platform.LocalConfiguration provides localizedConfig,
-                androidx.compose.ui.platform.LocalContext provides localizedContext
-            ) {
+            ProvideAppLocale(languageCode = languageCode) {
+                val localizedContext = androidx.compose.ui.platform.LocalContext.current
                 IronMindTheme(appThemeSetting = appTheme) {
                     Surface(
                         modifier = Modifier
@@ -159,6 +120,9 @@ class MainActivity : AppCompatActivity() {
                             val observer = LifecycleEventObserver { _, event ->
                                 if (event == Lifecycle.Event.ON_RESUME) {
                                     biometricAvailability = BiometricPromptHelper.checkBiometricAvailability(this@MainActivity)
+                                    lifecycleScope.launch {
+                                        languagePreferenceManager.syncWithSystemLocale(fromResume = true)
+                                    }
                                 }
                             }
                             lifecycleOwner.lifecycle.addObserver(observer)
@@ -248,7 +212,7 @@ class MainActivity : AppCompatActivity() {
                                 // 3. Main Container (Home | Analytics | Rewards | Profile)
                                 composable(Screen.Main.route) {
                                     MainContainerScreen(
-                                        onReplayOnboarding = {
+                                        onDataWiped = {
                                             coroutineScope.launch {
                                                 userPreferencesDataStore.setOnboardingCompleted(false)
                                                 rootNavController.navigate(Screen.Onboarding.route) {

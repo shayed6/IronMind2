@@ -237,13 +237,16 @@ class UserPreferencesDataStore @Inject constructor(
         }
     }
 
-    val languageCode: Flow<String> = context.dataStore.data
+    val storedLanguageCode: Flow<String?> = context.dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences ->
-            preferences[PreferencesKeys.LANGUAGE_CODE] ?: "en"
+            preferences[PreferencesKeys.LANGUAGE_CODE]
         }
+
+    val languageCode: Flow<String> = storedLanguageCode
+        .map { it ?: "en" }
 
     suspend fun setLanguage(languageCode: String) {
         context.dataStore.edit { preferences ->

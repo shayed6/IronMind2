@@ -83,28 +83,21 @@ fun TermsScreen(
                 isHighlighted = true
             )
 
-            // 4. Advertisements
-            TermsSectionCard(
-                icon = Icons.Default.FeaturedPlayList,
-                title = stringResource(R.string.terms_ads_title),
-                body = stringResource(R.string.terms_ads_body)
-            )
-
-            // 5. Acceptable Use
+            // 4. Acceptable Use
             TermsSectionCard(
                 icon = Icons.Default.VerifiedUser,
                 title = stringResource(R.string.terms_acceptable_use_title),
                 body = stringResource(R.string.terms_acceptable_use_body)
             )
 
-            // 6. Limitation of Liability
+            // 5. Limitation of Liability
             TermsSectionCard(
                 icon = Icons.Default.Gavel,
                 title = stringResource(R.string.terms_liability_title),
                 body = stringResource(R.string.terms_liability_body)
             )
 
-            // 7. Changes to Terms
+            // 6. Changes to Terms
             TermsSectionCard(
                 icon = Icons.Default.Update,
                 title = stringResource(R.string.terms_changes_title),

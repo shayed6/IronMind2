@@ -3,7 +3,6 @@ package com.ironmind.app
 import android.app.Application
 import com.ironmind.app.service.reminder.IronReminderManager
 import com.ironmind.app.service.reminder.NotificationHelper
-import com.ironmind.app.util.IronAdManager
 import com.ironmind.app.util.faith.FaithReminderScheduler
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -25,9 +24,6 @@ class IronMindApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Initialize AdMob RequestConfiguration (Content rating G, sensitive categories blocked)
-        IronAdManager.configureRequestConfiguration()
-
         // Ensure all notification channels exist before any reminder or settings check
         NotificationHelper.ensureChannelsCreated(this)
 

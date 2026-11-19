@@ -174,13 +174,6 @@ fun ChallengesScreen(
             item {
                 BadgesGrid(badges = uiState.badges)
             }
-
-            // AdSlot banner after challenges and achievements section
-            item {
-                com.ironmind.app.ui.components.AdSlot(
-                    modifier = Modifier.padding(top = 10.dp, bottom = 16.dp)
-                )
-            }
         }
     }
 

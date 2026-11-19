@@ -2,10 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Network access strictly for Google AdMob and UMP Consent (No analytics, telemetry or user data) -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
     <!-- Optional one-time approximate location only for Faith prayer and sun times (No background, coarse only) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
@@ -35,16 +31,6 @@
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
         android:theme="@style/Theme.IronMind">
-
-        <!-- Google AdMob Application ID (Official Sample App ID for testing; swap in AdConfig before release) -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
-
-        <!-- Strip out Privacy Sandbox AdServices Configuration to prevent MEASUREMENT_SERVICE binding attempts on emulator -->
-        <property
-            android:name="android.adservices.AD_SERVICES_CONFIG"
-            tools:node="remove" />
 
         <activity
             android:name=".MainActivity"

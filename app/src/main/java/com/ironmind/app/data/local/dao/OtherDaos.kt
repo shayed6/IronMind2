@@ -127,6 +127,9 @@ interface JournalDao {
     @Query("SELECT * FROM journal_entries WHERE date = :date LIMIT 1")
     fun getEntryForDate(date: LocalDate): Flow<JournalEntryEntity?>
 
+    @Query("SELECT * FROM journal_entries WHERE date = :date LIMIT 1")
+    suspend fun getEntryForDateOnce(date: LocalDate): JournalEntryEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertEntry(entry: JournalEntryEntity): Long
 

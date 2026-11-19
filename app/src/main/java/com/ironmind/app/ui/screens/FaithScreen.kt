@@ -47,6 +47,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.ironmind.app.R
+import com.ironmind.app.data.local.datastore.AppLanguage
 import com.ironmind.app.service.reminder.NotificationHelper
 import com.ironmind.app.service.security.findFragmentActivity
 import com.ironmind.app.ui.components.*
@@ -58,6 +59,7 @@ import com.ironmind.app.ui.viewmodel.ScheduleItem
 import com.ironmind.app.util.faith.BundledPlaces
 import com.ironmind.app.util.faith.FaithLocationHelper
 import com.ironmind.app.util.faith.GeoPlace
+import com.ironmind.app.util.locale.currentAppLanguage
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -72,8 +74,7 @@ fun FaithScreen(
 
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
-    val config = LocalConfiguration.current
-    val isBangla = config.locales[0]?.language == "bn"
+    val isBangla = currentAppLanguage() == AppLanguage.BANGLA
     val is24Hour = remember { DateFormat.is24HourFormat(context) }
 
     var showLocationDialog by remember { mutableStateOf(false) }

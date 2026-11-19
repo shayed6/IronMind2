@@ -55,20 +55,30 @@ class JournalRepositoryImpl @Inject constructor(
         guidedPromptQuestion: String,
         guidedPromptAnswer: String
     ): Long {
-        val entry = JournalEntryEntity(
+        val now = System.currentTimeMillis()
+        val existing = journalDao.getEntryForDateOnce(date)
+        val shouldAwardXp = existing == null || (
+            existing.text.isBlank() &&
+                existing.gratitude.isBlank() &&
+                existing.affirmation.isBlank() &&
+                existing.guidedPromptAnswer.isBlank()
+            )
+
+        val entry = (existing ?: JournalEntryEntity(date = date, createdAt = now)).copy(
             date = date,
-            text = text,
+            text = text.trimEnd(),
             mood = mood,
-            moodRating = moodRating,
-            gratitude = gratitude,
-            affirmation = affirmation,
+            moodRating = moodRating.coerceIn(1, 5),
+            gratitude = gratitude.trimEnd(),
+            affirmation = affirmation.trimEnd(),
             guidedPromptQuestion = guidedPromptQuestion,
-            guidedPromptAnswer = guidedPromptAnswer,
-            updatedAt = System.currentTimeMillis()
+            guidedPromptAnswer = guidedPromptAnswer.trimEnd(),
+            updatedAt = now
         )
         val id = journalDao.upsertEntry(entry)
-        // Award local XP for daily self-reflection
-        userStatsDao.incrementXp(XpRules.XP_JOURNAL_DAILY_LOG)
+        if (shouldAwardXp) {
+            userStatsDao.incrementXp(XpRules.XP_JOURNAL_DAILY_LOG)
+        }
         return id
     }
 
@@ -78,16 +88,25 @@ class JournalRepositoryImpl @Inject constructor(
         hard: String,
         nextStep: String
     ): Long {
-        val entry = JournalEntryEntity(
+        val now = System.currentTimeMillis()
+        val existing = journalDao.getEntryForDateOnce(date)
+        val shouldAwardXp = existing == null || (
+            existing.weeklyWentWell.isBlank() &&
+                existing.weeklyHard.isBlank() &&
+                existing.weeklyNextStep.isBlank()
+            )
+
+        val entry = (existing ?: JournalEntryEntity(date = date, createdAt = now)).copy(
             date = date,
-            weeklyWentWell = wentWell,
-            weeklyHard = hard,
-            weeklyNextStep = nextStep,
-            updatedAt = System.currentTimeMillis()
+            weeklyWentWell = wentWell.trimEnd(),
+            weeklyHard = hard.trimEnd(),
+            weeklyNextStep = nextStep.trimEnd(),
+            updatedAt = now
         )
         val id = journalDao.upsertEntry(entry)
-        // Award local XP for completing weekly review
-        userStatsDao.incrementXp(XpRules.XP_WEEKLY_REVIEW)
+        if (shouldAwardXp) {
+            userStatsDao.incrementXp(XpRules.XP_WEEKLY_REVIEW)
+        }
         return id
     }
 

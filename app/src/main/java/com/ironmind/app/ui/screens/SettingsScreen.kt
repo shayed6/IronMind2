@@ -31,6 +31,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.ironmind.app.R
+import com.ironmind.app.data.local.datastore.AppLanguage
 import com.ironmind.app.service.reminder.NotificationHelper
 import com.ironmind.app.service.reminder.ReminderHealthSnapshot
 import com.ironmind.app.service.security.BiometricAvailability
@@ -40,6 +41,8 @@ import com.ironmind.app.service.security.findFragmentActivity
 import com.ironmind.app.ui.components.*
 import com.ironmind.app.ui.theme.*
 import com.ironmind.app.ui.viewmodel.ProfileViewModel
+import com.ironmind.app.util.locale.currentAppLanguage
+import com.ironmind.app.util.locale.currentAppLocale
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -135,7 +138,7 @@ fun SettingsScreen(
             // Section 1: General Preferences
             SectionHeader(
                 title = stringResource(R.string.settings_section_general),
-                subtitle = "Language, display, and typography"
+                subtitle = stringResource(R.string.settings_general_subtitle)
             )
 
             IronCard {
@@ -146,20 +149,38 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_language_label),
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Bold
-                                )
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Language,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
                             )
-                            Text(
-                                text = if (uiState.selectedLanguage == "bn") stringResource(R.string.settings_language_bn) else stringResource(R.string.settings_language_en),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.settings_language_label),
+                                    style = MaterialTheme.typography.titleSmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 )
-                            )
+                                Text(
+                                    text = if (uiState.selectedLanguage == AppLanguage.BANGLA.code) {
+                                        stringResource(R.string.settings_language_bn)
+                                    } else {
+                                        stringResource(R.string.settings_language_en)
+                                    },
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                )
+                            }
                         }
 
                         Row(
@@ -169,10 +190,10 @@ fun SettingsScreen(
                                 .padding(2.dp)
                         ) {
                             Button(
-                                onClick = { viewModel.setLanguage("en") },
+                                onClick = { viewModel.setLanguage(AppLanguage.ENGLISH.code) },
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (uiState.selectedLanguage == "en") MaterialTheme.colorScheme.primary else Color.Transparent,
-                                    contentColor = if (uiState.selectedLanguage == "en") MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                    containerColor = if (uiState.selectedLanguage == AppLanguage.ENGLISH.code) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (uiState.selectedLanguage == AppLanguage.ENGLISH.code) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                 ),
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier
@@ -184,10 +205,10 @@ fun SettingsScreen(
                                 Text("EN", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                             Button(
-                                onClick = { viewModel.setLanguage("bn") },
+                                onClick = { viewModel.setLanguage(AppLanguage.BANGLA.code) },
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (uiState.selectedLanguage == "bn") MaterialTheme.colorScheme.primary else Color.Transparent,
-                                    contentColor = if (uiState.selectedLanguage == "bn") MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                    containerColor = if (uiState.selectedLanguage == AppLanguage.BANGLA.code) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (uiState.selectedLanguage == AppLanguage.BANGLA.code) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                 ),
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier
@@ -201,7 +222,7 @@ fun SettingsScreen(
                         }
                     }
 
-                    Divider(color = BorderGoldMuted.copy(alpha = 0.5f))
+                    HorizontalDivider(color = BorderGoldMuted.copy(alpha = 0.5f))
 
                     // Theme Selector (Dark / Light / System default)
                     Row(
@@ -307,7 +328,7 @@ fun SettingsScreen(
 
             NotificationsDiagnosticSection(
                 health = uiState.reminderHealth,
-                isBangla = uiState.selectedLanguage == "bn",
+                isBangla = currentAppLanguage() == AppLanguage.BANGLA,
                 onRefreshHealth = { viewModel.refreshReminderHealth() },
                 onRequestNotificationPermission = {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -342,7 +363,7 @@ fun SettingsScreen(
             // Section 3: Privacy & Security
             SectionHeader(
                 title = stringResource(R.string.settings_section_privacy),
-                subtitle = "Biometrics, FLAG_SECURE, and local storage guarantees"
+                subtitle = stringResource(R.string.settings_privacy_subtitle)
             )
 
             fun confirmWithBiometricsAndRun(
@@ -700,14 +721,14 @@ fun SettingsScreen(
             // Danger Zone: Wipe All Local Data
             DangerZoneCard {
                 Text(
-                    text = "Data Sovereignty & Reset",
+                    text = stringResource(R.string.settings_danger_title),
                     style = MaterialTheme.typography.titleSmall.copy(
                         color = if (isDarkTheme) Color(0xFFFF6B6B) else DangerCardTextLight,
                         fontWeight = FontWeight.Bold
                     )
                 )
                 Text(
-                    text = "Permanent reset: purge all Room database tables, remove logs and preferences, and restore initial guest state.",
+                    text = stringResource(R.string.settings_danger_desc),
                     style = MaterialTheme.typography.bodySmall.copy(
                         color = if (isDarkTheme) TextMuted else DangerCardTextLight.copy(alpha = 0.85f),
                         fontSize = 11.sp
@@ -973,11 +994,13 @@ private fun NotificationsDiagnosticSection(
                 )
 
                 // 3. Scheduled reminders count + next fire time
+                val activeLocale = currentAppLocale()
                 val scheduledStatusText = if (health.scheduledCount > 0 && health.nextFireTimeMillis != null) {
                     val formattedNext = formatDiagnosticNextTime(
                         context = context,
                         millis = health.nextFireTimeMillis,
-                        isBangla = isBangla
+                        isBangla = isBangla,
+                        appLocale = activeLocale
                     )
                     stringResource(
                         R.string.reminder_health_scheduled_format,
@@ -1150,10 +1173,11 @@ private fun ReminderHealthStatusRow(
 private fun formatDiagnosticNextTime(
     context: Context,
     millis: Long,
-    isBangla: Boolean
+    isBangla: Boolean,
+    appLocale: Locale
 ): String {
     val pattern = if (DateFormat.is24HourFormat(context)) "EEE, HH:mm" else "EEE, hh:mm a"
-    val locale = if (isBangla) Locale("bn") else Locale.getDefault()
+    val locale = if (isBangla) Locale.forLanguageTag("bn") else appLocale
     val formatted = SimpleDateFormat(pattern, locale).format(Date(millis))
     if (!isBangla) return formatted
     val banglaDigits = charArrayOf('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯')

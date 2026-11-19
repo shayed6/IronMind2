@@ -166,7 +166,7 @@
     <string name="goal_select_hint">Select all that align with your personal quest.</string>
     <string name="onboarding_3_title">Your Data Stays on Your Phone</string>
     <string name="onboarding_3_warning_badge">IMPORTANT PRIVACY NOTICE</string>
-    <string name="onboarding_3_body">Your habits, journal, mood, reflections, and trackers are stored only on your phone and never sent to us or to advertisers.\n\nThe app shows non-personalized ads via Google AdMob, which uses the internet and may process device/advertising identifiers under Google\'s policy.\n\nSince records remain local, if this phone is lost or the app is uninstalled, your data cannot be recovered.</string>
+    <string name="onboarding_3_body">Your habits, journal, mood, reflections, and trackers are stored only on your phone and never sent to any external server or third party.\n\nThe app works completely offline with zero ads and zero tracking.\n\nSince records remain local, if this phone is lost or the app is uninstalled, your data cannot be recovered.</string>
     <string name="onboarding_3_checkbox">I understand that personal data is stored on this phone and there is no cloud backup.</string>
 
     <!-- Rewards Screen -->
@@ -182,7 +182,6 @@
     <string name="analytics_empty_desc">Consistency charts and progress trends will populate as you complete your daily habits.</string>
     <string name="profile_placeholder_title">Warrior Profile &amp; Settings</string>
     <string name="profile_guest_badge">Guest Mode (100% Offline)</string>
-    <string name="profile_replay_onboarding">Review Onboarding Walkthrough</string>
 
     <!-- Routine & Daily Planner (Step 5) -->
     <string name="routine_planner_title">Routine &amp; Daily Planner</string>
@@ -250,26 +249,55 @@
     <string name="reminder_module_goals">Goal Midday Review</string>
     <string name="reminder_module_reflection">Evening Reflection</string>
 
-    <!-- Journal & Mood (Step 7) -->
+    <!-- Journal & Mood -->
     <string name="journal_screen_title">Journal &amp; Reflection</string>
-    <string name="journal_medical_disclaimer">Note: This is self-reflection, not medical assessment.</string>
-    <string name="journal_tab_daily">Daily Log</string>
+    <string name="journal_medical_disclaimer">Note: This is private self-reflection saved only on this device, not medical assessment.</string>
+    <string name="journal_tab_daily">Daily Thoughts</string>
     <string name="journal_tab_prompts">Guided Prompt</string>
     <string name="journal_tab_weekly">Weekly Review</string>
     <string name="journal_mood_checkin_title">Current State &amp; Mood</string>
-    <string name="journal_gratitude_title">Gratitude Anchor</string>
+    <string name="journal_mood_struggling">Struggling</string>
+    <string name="journal_mood_heavy">Heavy</string>
+    <string name="journal_mood_steady">Steady</string>
+    <string name="journal_mood_focused">Focused</string>
+    <string name="journal_mood_unstoppable">Unstoppable</string>
+    <string name="journal_thought_title">Daily Thoughts</string>
+    <string name="journal_thought_subtitle">Write freely in English or বাংলা</string>
+    <string name="journal_gratitude_title">Gratitude Anchor (Optional)</string>
     <string name="journal_gratitude_placeholder">3 things you are genuinely grateful for right now...</string>
-    <string name="journal_affirmation_title">Daily Affirmation</string>
+    <string name="journal_affirmation_title">Daily Affirmation (Optional)</string>
     <string name="journal_affirmation_placeholder">I am disciplined, resilient, and in full command of my mind.</string>
-    <string name="journal_entry_placeholder">Write honestly. Your reflections stay entirely on this phone.</string>
+    <string name="journal_entry_placeholder">Write your thoughts clearly in English or বাংলা. Stored safely in Room on this phone.</string>
     <string name="journal_weekly_went_well">What went exceptionally well this week?</string>
     <string name="journal_weekly_hard">What was difficult or tested your discipline?</string>
     <string name="journal_weekly_next_step">What is your single non-negotiable adjustment for next week?</string>
-    <string name="journal_btn_save">Save Journal Entry</string>
+    <string name="journal_btn_save">Save Daily Thought</string>
+    <string name="journal_btn_save_guided">Save Guided Reflection</string>
+    <string name="journal_btn_save_weekly">Complete Weekly Review</string>
     <string name="journal_btn_delete">Delete Entry</string>
     <string name="journal_history_title">Past Reflections</string>
+    <string name="journal_history_count">%1$d entries saved in Room</string>
     <string name="journal_empty_title">No Reflections Yet</string>
-    <string name="journal_empty_desc">Begin your first daily reflection to build mental clarity and stoic resilience.</string>
+    <string name="journal_empty_desc">Begin your first daily thought to build mental clarity and discipline.</string>
+    <string name="journal_today_badge">Today</string>
+    <string name="journal_back_to_today">Write for Today</string>
+    <string name="journal_editing_date">Editing %1$s</string>
+    <string name="journal_tap_to_edit">Tap to edit</string>
+    <string name="journal_saved_snackbar">Daily thought saved locally.</string>
+    <string name="journal_deleted_snackbar">Journal entry deleted.</string>
+    <string name="journal_empty_save_hint">Write a thought, gratitude note, or affirmation before saving.</string>
+    <string name="journal_prompt_badge">DISCIPLINE PROMPT</string>
+    <string name="journal_prompt_shuffle_cd">Next question</string>
+    <string name="journal_prompt_placeholder">Reflect candidly in English or বাংলা...</string>
+    <string name="journal_prompt_q1">What was your single most disciplined choice today?</string>
+    <string name="journal_prompt_q2">Where did you feel internal resistance, and how did you conquer it?</string>
+    <string name="journal_prompt_q3">What uncomfortable truth did you face with honesty today?</string>
+    <string name="journal_prompt_q4">How did your actions today serve the person you aim to become?</string>
+    <string name="journal_mood_summary">Mood: %1$s (%2$d/5)</string>
+    <string name="journal_gratitude_prefix">Gratitude: %1$s</string>
+    <string name="journal_affirmation_prefix">Affirmation: %1$s</string>
+    <string name="journal_prompt_prefix">Prompt: %1$s</string>
+    <string name="journal_weekly_prefix">Weekly: %1$s</string>
 
     <!-- Challenges & Achievements (Step 7) -->
     <string name="challenges_screen_title">Challenges &amp; Rank</string>
@@ -344,6 +372,7 @@
     <!-- Settings (Step 9) -->
     <string name="settings_screen_title">Settings</string>
     <string name="settings_section_general">Preferences</string>
+    <string name="settings_general_subtitle">Language, theme, and typography</string>
     <string name="settings_language_label">Language / ভাষা</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_bn">বাংলা (Bengali)</string>
@@ -357,6 +386,7 @@
     <string name="settings_font_normal">Standard</string>
     <string name="settings_font_large">Enlarged</string>
     <string name="settings_section_privacy">Privacy &amp; Security</string>
+    <string name="settings_privacy_subtitle">Biometrics, FLAG_SECURE, and local storage guarantees</string>
     <string name="settings_app_lock">Biometric App Lock</string>
     <string name="settings_app_lock_desc">Require fingerprint, face, or device PIN to open app</string>
     <string name="settings_flag_secure">Shield Screen &amp; Recent Apps</string>
@@ -368,6 +398,8 @@
     <string name="settings_autolock_1min">After 1 minute</string>
     <string name="settings_autolock_5min">After 5 minutes</string>
     <string name="settings_local_data_notice">Your data exists only on this phone. There is no backup. If you lose the phone or delete the app, the data cannot be recovered.</string>
+    <string name="settings_danger_title">Data Sovereignty &amp; Reset</string>
+    <string name="settings_danger_desc">Permanent reset: purge all local database tables, remove logs and preferences, and restore initial guest state.</string>
     <string name="settings_btn_delete_all">Delete ALL Local Data</string>
     <string name="settings_delete_confirm_title_1">Delete All Data?</string>
     <string name="settings_delete_confirm_msg_1">This will erase all your habits, streaks, focus logs, journals, goals, and XP. This cannot be undone.</string>
@@ -375,52 +407,48 @@
     <string name="settings_delete_confirm_msg_2">Are you absolutely certain? All your progress will be wiped permanently from this phone.</string>
     <string name="settings_btn_confirm_delete">Permanently Wipe Everything</string>
     <string name="settings_about_title">About IRON MIND</string>
-    <string name="settings_about_body">IRON MIND is a self-improvement and discipline companion. Your habits, reflections, journal entries, and self-control data are stored only on your phone and are never sent to us or to advertisers. The app displays non-personalized ads via Google AdMob, which uses the internet and may process device/advertising identifiers under Google\'s privacy policy.\n\nVersion 1.0.0</string>
+    <string name="settings_about_body">IRON MIND is a self-improvement and discipline companion. Your habits, reflections, journal entries, and self-control data are stored only on your phone and are never sent to any external server or third party. The app works completely offline with zero ads.\n\nVersion 1.0.0</string>
     <string name="settings_privacy_policy_title">Privacy Policy</string>
-    <string name="settings_privacy_policy_body">Your Privacy Matters:\n1. Your habits, journal, mood, and trackers are stored only on your phone and never sent to us or to advertisers.\n2. The app shows non-personalized ads via Google AdMob, which uses the internet and may process device/advertising identifiers under Google\'s policy.\n3. There is no remote account or cloud database; deleting the app or wiping data removes your records.\n4. Biometric authentication is handled strictly by Android system security.</string>
+    <string name="settings_privacy_policy_body">Your Privacy Matters:\n1. Your habits, journal, mood, and trackers are stored only on your phone and never leave this device.\n2. The app is completely ad-free and requires no internet connection.\n3. There is no remote account or cloud database; deleting the app or wiping data removes your records.\n4. Biometric authentication is handled strictly by Android system security.</string>
     <string name="settings_terms_title">Terms of Service</string>
-    <string name="settings_terms_body">IRON MIND is provided as a self-improvement motivation utility for personal discipline. It does not provide medical, psychological, or clinical treatment advice. Your personal records are kept on your phone, while non-personalized ads are served through Google AdMob.</string>
+    <string name="settings_terms_body">IRON MIND is provided as a self-improvement motivation utility for personal discipline. It does not provide medical, psychological, or clinical treatment advice. Your personal records are kept strictly on your phone with zero ads.</string>
     <string name="settings_feedback_title">Privacy-Focused Design</string>
-    <string name="settings_feedback_body">IRON MIND is engineered for distraction-free resilience. Your habits, journal, mood, and trackers are stored only on your phone and never sent to us or to advertisers. Non-personalized ads via Google AdMob may process device identifiers under Google\'s policy.</string>
+    <string name="settings_feedback_body">IRON MIND is engineered for distraction-free resilience. Your habits, journal, mood, and trackers are stored only on your phone with no ads and no external tracking.</string>
 
     <!-- Terms of Service Full Screen -->
     <string name="terms_title">Terms of Service</string>
     <string name="terms_purpose_title">1. Purpose</string>
     <string name="terms_purpose_body">IRON MIND is a self-improvement, habit tracking, and personal discipline tool. It does not provide medical, psychological, psychiatric, or clinical advice or treatment. If you require medical or mental health support, always consult a qualified healthcare professional.</string>
     <string name="terms_data_title">2. Your Data</string>
-    <string name="terms_data_body">Your habits, journal, mood, reflections, timers, streaks, and goals are stored only on your phone and never sent to us or to advertisers. You own your data completely. There is no cloud sync, remote backup, or recovery service. Deleting the application or losing your phone permanently deletes all data.</string>
+    <string name="terms_data_body">Your habits, journal, mood, reflections, timers, streaks, and goals are stored only on your phone and never sent to any server or third party. You own your data completely. There is no cloud sync, remote backup, or recovery service. Deleting the application or losing your phone permanently deletes all data.</string>
     <string name="terms_privacy_design_title">3. Privacy-Focused Design</string>
-    <string name="terms_privacy_design_body">IRON MIND is engineered for distraction-free resilience. Your habits, journal, mood, and trackers remain stored only on your phone and are never sent to us or to advertisers.</string>
-    <string name="terms_ads_title">4. Advertisements</string>
-    <string name="terms_ads_body">The app shows non-personalized ads via Google AdMob in selected screens to support development. Google AdMob uses the internet and may process device/advertising identifiers under Google\'s policy. Ads are never displayed during sensitive self-control or emergency urge moments.</string>
-    <string name="terms_acceptable_use_title">5. Acceptable Use</string>
+    <string name="terms_privacy_design_body">IRON MIND is engineered for distraction-free resilience with zero advertisements. Your habits, journal, mood, and trackers remain stored only on your phone and never leave this device.</string>
+    <string name="terms_acceptable_use_title">4. Acceptable Use</string>
     <string name="terms_acceptable_use_body">You agree to use IRON MIND strictly for lawful personal growth and self-betterment. You may not reverse-engineer, exploit, or tamper with the application.</string>
-    <string name="terms_liability_title">6. Limitation of Liability</string>
+    <string name="terms_liability_title">5. Limitation of Liability</string>
     <string name="terms_liability_body">IRON MIND is provided on an \"AS IS\" and \"AS AVAILABLE\" basis without warranties of any kind. Under no circumstances shall the developers be held liable for any loss of data, personal decisions, or indirect damages arising from the use of the app.</string>
-    <string name="terms_changes_title">7. Changes to Terms</string>
+    <string name="terms_changes_title">6. Changes to Terms</string>
     <string name="terms_changes_body">We reserve the right to revise or update these Terms of Service. Any changes will take effect upon the release of an updated application version.</string>
 
     <!-- Privacy Policy Full Screen -->
     <string name="privacy_title">Privacy Policy</string>
     <string name="privacy_collect_title">1. What We Collect</string>
-    <string name="privacy_collect_body">No user account or personal profile is required. We do not collect your name, email address, habits, journal, mood, or reflections. Your habits, journal, mood, and trackers are stored only on your phone and are never sent to us or to advertisers. The app displays non-personalized ads via Google AdMob, which uses the internet and may process device and advertising identifiers under Google\'s privacy policy.</string>
+    <string name="privacy_collect_body">No user account or personal profile is required. We do not collect your name, email address, habits, journal, mood, or reflections. Your habits, journal, mood, and trackers are stored only on your phone, with zero ads and zero external data sharing.</string>
     <string name="privacy_storage_title">2. Where Your Data Lives</string>
     <string name="privacy_storage_body">Your habits, journal entries, mood records, and self-control trackers are stored only on your phone in local storage. There is no cloud backend, server database, remote backup, or restore service.</string>
     <string name="privacy_notifications_title">3. Notifications</string>
     <string name="privacy_notifications_body">All reminders are scheduled locally on your device via standard Android system services. Reminder notifications display neutral, discreet text without sensitive habits, urge details, or personal contents on your lock screen.</string>
     <string name="privacy_biometrics_title">4. Biometrics</string>
     <string name="privacy_biometrics_body">App lock authentication is performed exclusively by Android\'s hardware-backed BiometricPrompt system. Biometric credentials, fingerprints, or face data are never read, stored, or accessed by this application.</string>
-    <string name="privacy_ads_title">5. Advertisements</string>
-    <string name="privacy_ads_body">The app is free and displays non-personalized ads through Google AdMob, which uses internet connectivity and may process device/advertising identifiers under Google\'s privacy policy. No habit, journal, mood, streak, or self-control data is ever shared with advertisers.</string>
-    <string name="privacy_delete_title">6. Deleting Your Data</string>
+    <string name="privacy_delete_title">5. Deleting Your Data</string>
     <string name="privacy_delete_body">You have full control over your records. You can wipe all stored data at any time via Settings -> Reset &amp; Wipe All Data, or by uninstalling the application from your device.</string>
-    <string name="privacy_children_title">7. Children</string>
+    <string name="privacy_children_title">6. Children</string>
     <string name="privacy_children_body">This application is directed to general audiences aged 13 and older. It is not intended for children under 13.</string>
-    <string name="privacy_future_title">8. Future Features</string>
+    <string name="privacy_future_title">7. Future Features</string>
     <string name="privacy_future_body">If optional rewards or loyalty login features are introduced in future releases, only essential account and reward identifiers will be processed—never personal reflections, habits, or self-control entries. This privacy policy will be updated prior to any such addition.</string>
-    <string name="privacy_changes_title">9. Changes to This Policy</string>
+    <string name="privacy_changes_title">8. Changes to This Policy</string>
     <string name="privacy_changes_body">Any revisions to this Privacy Policy will be published directly within the application in subsequent updates.</string>
-    <string name="privacy_contact_title">10. Contact</string>
+    <string name="privacy_contact_title">9. Contact</string>
     <string name="privacy_contact_body">For official inquiries, community discussions, or support, connect with us through our official channels:</string>
     <string name="privacy_contact_telegram_label">Telegram</string>
     <string name="privacy_contact_telegram_handle">t.me/gz_holdings</string>
