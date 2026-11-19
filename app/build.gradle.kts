@@ -14,7 +14,7 @@ android {
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "com.ironmind.app"
+    applicationId = "com.ironmind.shayed.app"
     minSdk = 26
     targetSdk = 36
     versionCode = 1
