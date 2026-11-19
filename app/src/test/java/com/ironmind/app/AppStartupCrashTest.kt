@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.ironmind.app.data.local.datastore.UserPreferencesDataStore
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -29,6 +30,8 @@ class AppStartupCrashTest {
         composeRule.mainClock.advanceTimeBy(2000)
         composeRule.waitForIdle()
         assertNotNull(composeRule.activity)
+        assertEquals("com.ironmind.shayed.app", BuildConfig.APPLICATION_ID)
+        assertEquals("com.ironmind.shayed.app", composeRule.activity.packageName)
     }
 
     @Test
