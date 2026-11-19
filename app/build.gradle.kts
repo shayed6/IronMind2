@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-  namespace = "com.ironmind.app"
+  namespace = "com.ironmind.shayed.app"
   compileSdk = 36
 
   defaultConfig {
