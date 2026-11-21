@@ -11,12 +11,12 @@ plugins {
 
 android {
   namespace = "com.ironmind.shayed.app"
-  compileSdk = 36
+  compileSdk = 37
 
   defaultConfig {
     applicationId = "com.ironmind.shayed.app"
     minSdk = 26
-    targetSdk = 36
+    targetSdk = 37
     versionCode = 1
     versionName = "1.0.0"
 
@@ -180,6 +180,10 @@ dependencies {
 
   // Approximate location for Faith prayer times (one-time fix)
   implementation(libs.play.services.location)
+
+  // Google Mobile Ads (Adaptive Banner only) & User Messaging Platform (Consent)
+  implementation(libs.play.services.ads)
+  implementation(libs.user.messaging.platform)
 
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)

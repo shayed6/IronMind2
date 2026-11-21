@@ -2,6 +2,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Network permissions strictly for non-personalized banner ads & UMP consent -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Opt out of deprecated Privacy Sandbox AdServices APIs (non-personalized ads only) -->
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_TOPICS"
+        tools:node="remove" />
+
     <!-- Optional one-time approximate location only for Faith prayer and sun times (No background, coarse only) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
@@ -35,6 +50,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.IronMind">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -65,9 +81,9 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
-                <action android:name="com.ironmind.app.ACTION_DISCREET_REMINDER" />
-                <action android:name="com.ironmind.app.ACTION_FAITH_REMINDER" />
-                <action android:name="com.ironmind.app.ACTION_DIAGNOSTIC_TEST_REMINDER" />
+                <action android:name="com.ironmind.shayed.app.ACTION_DISCREET_REMINDER" />
+                <action android:name="com.ironmind.shayed.app.ACTION_FAITH_REMINDER" />
+                <action android:name="com.ironmind.shayed.app.ACTION_DIAGNOSTIC_TEST_REMINDER" />
             </intent-filter>
         </receiver>
 
@@ -80,6 +96,11 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Google Mobile Ads Application ID (must match AdConfig.APP_ID) -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-9575263119240521~3455471680" />
 
     </application>
 

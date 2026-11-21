@@ -13,16 +13,16 @@
 #}
 
 # Keep BroadcastReceiver, Foreground Service, WorkManager Workers, and Hilt EntryPoints for reminder reliability
--keep class com.ironmind.app.service.reminder.IronAlarmReceiver { *; }
--keep class com.ironmind.app.service.FocusTimerService { *; }
--keep class com.ironmind.app.util.faith.PrayerReminderWorker {
+-keep class com.ironmind.shayed.app.service.reminder.IronAlarmReceiver { *; }
+-keep class com.ironmind.shayed.app.service.FocusTimerService { *; }
+-keep class com.ironmind.shayed.app.util.faith.PrayerReminderWorker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }
--keep class com.ironmind.app.util.faith.FaithReminderWorker {
+-keep class com.ironmind.shayed.app.util.faith.FaithReminderWorker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }
--keep class com.ironmind.app.util.faith.FaithDailyRecomputeWorker {
+-keep class com.ironmind.shayed.app.util.faith.FaithDailyRecomputeWorker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }
--keep interface com.ironmind.app.service.reminder.ReminderReceiverEntryPoint { *; }
--keep interface com.ironmind.app.util.faith.FaithWorkerEntryPoint { *; }
+-keep interface com.ironmind.shayed.app.service.reminder.ReminderReceiverEntryPoint { *; }
+-keep interface com.ironmind.shayed.app.util.faith.FaithWorkerEntryPoint { *; }
